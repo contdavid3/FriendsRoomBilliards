@@ -3,25 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101211" />
+  <meta name="theme-color" content="#0A0F14" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin | Friends Room Billiards Club</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0A0F14',
+            canvas2: '#0D141B',
+            panel: '#111A22',
+            panel2: '#17222C',
+            line: '#1E2B36',
+            line2: '#2E4050',
+            fg: '#EAF1F6',
+            fg2: '#9AA9B6',
+            fg3: '#637382',
+            felt: '#33A8DD',
+            'felt-hi': '#5BBDEA',
+            'felt-deep': '#0E3550',
+            ok: '#3FA56F'
+          },
+          fontFamily: {
+            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Instrument Sans"', 'system-ui', 'sans-serif']
+          },
+          transitionTimingFunction: {
+            DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)'
+          },
+          transitionDuration: {
+            DEFAULT: '160ms'
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
     :root { color-scheme: dark; }
     body {
-      background-color: #101211;
-      color: #F0F0E9;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0A0F14;
+      color: #EAF1F6;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
     input[type="date"],
     input[type="time"] {
@@ -37,21 +68,21 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#101211] text-[#F0F0E9] selection:bg-[#164D36] selection:text-[#F0F0E9]">
+<body class="min-h-screen bg-canvas text-fg selection:bg-felt/30 selection:text-fg">
 
   <!-- Ecran de autentificare (vizibil INSTANT la deschiderea /admin) -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-[2px] bg-[#191D1B] border border-[#2F3633] p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-[#2F3633]">
+    <div class="w-full max-w-md rounded-lg bg-panel border border-line p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
+      <div class="flex items-center justify-between pb-4 border-b border-line">
         <div>
-          <span class="block text-[10px] uppercase tracking-[0.2em] text-[#9A9E9B]">Friends Room • Acces Restricționat</span>
-          <h1 class="font-display text-xl font-bold text-[#F0F0E9] mt-0.5">
-            Autentificare Admin
+          <span class="block text-xs text-fg2">Friends Room • Acces restricționat</span>
+          <h1 class="font-display text-xl font-semibold text-fg mt-0.5">
+            Autentificare admin
           </h1>
         </div>
         <a
           href="../"
-          class="px-2.5 py-1.5 rounded-[2px] border border-[#2F3633] bg-[#101211] text-xs text-[#9A9E9B] hover:text-[#F0F0E9] transition-colors"
+          class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas text-xs text-fg2 hover:text-fg transition-colors"
         >
           ← Site
         </a>
@@ -59,8 +90,8 @@
 
       <form id="admin-login-form" class="mt-6 space-y-4">
         <div>
-          <label for="login-identifier" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
-            Email Administrator
+          <label for="login-identifier" class="block text-sm text-fg2 mb-2">
+            Email administrator
           </label>
           <input
             id="login-identifier"
@@ -69,12 +100,12 @@
             autofocus
             placeholder="admin@friendsroom.ro"
             autocomplete="username"
-            class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] focus:outline-none focus:border-[#164D36]"
+            class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
           />
         </div>
 
         <div>
-          <label for="login-password" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+          <label for="login-password" class="block text-sm text-fg2 mb-2">
             Parolă
           </label>
           <input
@@ -83,16 +114,16 @@
             required
             placeholder="Introdu parola de administrator"
             autocomplete="current-password"
-            class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] focus:outline-none focus:border-[#164D36]"
+            class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
           />
         </div>
 
-        <p id="login-error-msg" class="hidden text-xs text-[#E57373] bg-[#5B2323]/30 border border-[#5B2323] px-3 py-2 rounded-[2px]"></p>
+        <p id="login-error-msg" class="hidden text-xs text-[#E57373] bg-[#5B2323]/30 border border-[#5B2323] px-3 py-2 rounded-lg"></p>
 
         <button
           id="login-submit-btn"
           type="submit"
-          class="w-full py-3 px-4 rounded-[2px] bg-[#164D36] hover:bg-[#1D6346] text-[#F0F0E9] font-semibold text-sm transition-colors"
+          class="w-full py-3 px-4 rounded-lg bg-felt hover:bg-felt-hi text-canvas font-semibold text-sm transition-colors"
         >
           Intră în panou
         </button>
@@ -103,33 +134,33 @@
   <!-- Panou Administrare (apare imediat după autentificare) -->
   <div id="admin-dashboard" class="hidden py-10 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#2F3633]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
         <div>
           <div class="flex flex-wrap items-center gap-3 mb-1.5">
-            <span class="text-[11px] font-medium uppercase tracking-[0.2em] text-[#9A9E9B]">
+            <span class="text-xs font-medium text-fg2">
               Friends Room Billiards
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] text-[11px] font-medium bg-[#191D1B] border border-[#2F3633] text-[#9A9E9B]">
-              <span id="firebase-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#2E9E6B]"></span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium bg-panel border border-line text-fg2">
+              <span id="firebase-status-dot" class="w-1.5 h-1.5 rounded-full bg-ok"></span>
               <span id="firebase-status-text">Conectat la Firebase Realtime Database</span>
             </span>
           </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F0F0E9]">
-            Panou Administrare Concursuri
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-fg">
+            Administrare concursuri
           </h2>
         </div>
 
         <div class="flex items-center gap-3">
           <a
             href="../"
-            class="px-4 py-2.5 rounded-[2px] border border-[#2F3633] bg-[#191D1B] hover:border-[#4A5550] text-xs font-medium uppercase tracking-[0.12em] text-[#F0F0E9] transition-colors"
+            class="px-4 py-2.5 rounded-lg border border-line bg-panel hover:border-line2 text-xs font-medium text-fg transition-colors"
           >
             Vezi site-ul
           </a>
           <button
             id="admin-logout-btn"
             type="button"
-            class="px-4 py-2.5 rounded-[2px] border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium uppercase tracking-[0.12em] text-[#F2B8B5] hover:text-white transition-colors"
+            class="px-4 py-2.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors"
           >
             Deconectare
           </button>
@@ -138,15 +169,15 @@
 
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Formular adăugare / editare -->
-        <div class="lg:col-span-6 p-6 rounded-[2px] bg-[#191D1B] border border-[#2F3633]">
+        <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
           <div class="flex items-center justify-between mb-5">
-            <h3 id="form-panel-title" class="font-display text-lg font-semibold text-[#F0F0E9]">
+            <h3 id="form-panel-title" class="font-display text-lg font-semibold text-fg">
               Adaugă un concurs nou
             </h3>
             <button
               id="cancel-edit-btn"
               type="button"
-              class="hidden text-xs text-[#9A9E9B] hover:text-[#F0F0E9] underline"
+              class="hidden text-xs text-fg2 hover:text-fg underline"
             >
               Anulează editarea
             </button>
@@ -156,7 +187,7 @@
             <input type="hidden" id="editing-event-id" value="" />
 
             <div>
-              <label for="event-title" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+              <label for="event-title" class="block text-sm text-fg2 mb-2">
                 Titlu concurs *
               </label>
               <input
@@ -164,18 +195,18 @@
                 type="text"
                 required
                 placeholder="Ex: Cupa Friends Room - Bila 9"
-                class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] focus:outline-none focus:border-[#164D36]"
+                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label for="event-type" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+                <label for="event-type" class="block text-sm text-fg2 mb-2">
                   Tip joc *
                 </label>
                 <select
                   id="event-type"
-                  class="w-full px-3.5 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] focus:outline-none focus:border-[#164D36]"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
                 >
                   <option value="Bila 7">Bila 7</option>
                   <option value="Bila 8">Bila 8</option>
@@ -185,19 +216,19 @@
               </div>
 
               <div>
-                <label for="event-date" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+                <label for="event-date" class="block text-sm text-fg2 mb-2">
                   Data *
                 </label>
                 <input
                   id="event-date"
                   type="date"
                   required
-                  class="w-full px-3.5 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] focus:outline-none focus:border-[#164D36]"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
                 />
               </div>
 
               <div>
-                <label for="event-time" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+                <label for="event-time" class="block text-sm text-fg2 mb-2">
                   Ora *
                 </label>
                 <input
@@ -205,50 +236,50 @@
                   type="time"
                   required
                   value="18:00"
-                  class="w-full px-3.5 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] focus:outline-none focus:border-[#164D36]"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label for="event-link" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+              <label for="event-link" class="block text-sm text-fg2 mb-2">
                 Link înscriere / tablou extern (opțional)
               </label>
               <input
                 id="event-link"
                 type="text"
                 placeholder="https://..."
-                class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] focus:outline-none focus:border-[#164D36]"
+                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
               />
             </div>
 
             <div>
-              <label for="event-description" class="block text-xs font-medium uppercase tracking-[0.14em] text-[#9A9E9B] mb-2">
+              <label for="event-description" class="block text-sm text-fg2 mb-2">
                 Descriere / Regulament (opțional)
               </label>
               <textarea
                 id="event-description"
                 rows="3"
                 placeholder="Detalii despre competiție, taxă de participare sau sistem de joc..."
-                class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] focus:outline-none focus:border-[#164D36]"
+                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
               ></textarea>
             </div>
 
-            <p id="form-feedback-msg" class="hidden text-xs text-[#2E9E6B]"></p>
+            <p id="form-feedback-msg" class="hidden text-xs text-ok"></p>
 
             <button
               type="submit"
               id="submit-tournament-btn"
-              class="w-full py-3.5 px-4 rounded-[2px] bg-[#164D36] hover:bg-[#1D6346] text-[#F0F0E9] font-semibold text-sm transition-colors"
+              class="w-full py-3.5 px-4 rounded-lg bg-felt hover:bg-felt-hi text-canvas font-semibold text-sm transition-colors"
             >
               Publică concursul
             </button>
           </form>
 
           <!-- Schimbare parolă -->
-          <div class="mt-8 pt-6 border-t border-[#2F3633]">
-            <h4 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A9E9B] mb-4">
-              Schimbare parolă Administrator
+          <div class="mt-8 pt-6 border-t border-line">
+            <h4 class="text-xs font-semibold text-fg2 mb-4">
+              Schimbare parolă administrator
             </h4>
             <form id="change-password-form" class="space-y-3">
               <input
@@ -257,14 +288,14 @@
                 minlength="6"
                 required
                 placeholder="Parolă nouă (minim 6 caractere)"
-                class="w-full px-4 py-2.5 rounded-[2px] bg-[#101211] border border-[#2F3633] text-[#F0F0E9] placeholder-[#6E7370] text-sm focus:outline-none focus:border-[#164D36]"
+                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 text-sm focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
               />
               <div class="flex items-center justify-between gap-3">
-                <span id="password-change-msg" class="text-xs text-[#9A9E9B]"></span>
+                <span id="password-change-msg" class="text-xs text-fg2"></span>
                 <button
                   id="change-password-btn"
                   type="submit"
-                  class="px-4 py-2 rounded-[2px] border border-[#2F3633] bg-[#101211] hover:border-[#4A5550] text-xs font-medium uppercase tracking-[0.12em] text-[#F0F0E9] transition-colors shrink-0"
+                  class="px-4 py-2 rounded-lg border border-line bg-canvas hover:border-line2 text-xs font-medium text-fg transition-colors shrink-0"
                 >
                   Actualizează parola
                 </button>
@@ -274,21 +305,21 @@
         </div>
 
         <!-- Lista concursurilor -->
-        <div class="lg:col-span-6 p-6 rounded-[2px] bg-[#191D1B] border border-[#2F3633]">
+        <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
           <div class="flex items-center justify-between gap-3 mb-5">
-            <h3 class="font-display text-lg font-semibold text-[#F0F0E9]">
+            <h3 class="font-display text-lg font-semibold text-fg">
               Concursuri publicate (<span id="admin-tournaments-count">0</span>)
             </h3>
             <button
               id="seed-demo-btn"
               type="button"
-              class="hidden px-3 py-1.5 rounded-[2px] border border-[#2F3633] bg-[#101211] hover:border-[#164D36] text-[11px] uppercase tracking-[0.1em] text-[#9A9E9B] hover:text-[#F0F0E9] transition-colors"
+              class="hidden px-3 py-1.5 rounded-lg border border-line bg-canvas hover:border-felt text-xs text-fg2 hover:text-fg transition-colors"
             >
               + Adaugă exemple
             </button>
           </div>
           <div id="admin-tournaments-list" class="space-y-3">
-            <p class="text-sm text-[#9A9E9B]">Se încarcă lista concursurilor...</p>
+            <p class="text-sm text-fg2">Se încarcă lista concursurilor...</p>
           </div>
         </div>
       </div>
@@ -566,31 +597,31 @@
       else seedBtn.classList.add('hidden');
 
       if (!sortedAll.length) {
-        listEl.innerHTML = '<p class="text-sm text-[#9A9E9B]">Nu există concursuri publicate momentan. Poți adăuga unul din formular sau poți apăsa „+ Adaugă exemple”.</p>';
+        listEl.innerHTML = '<p class="text-sm text-fg2">Nu există concursuri publicate momentan. Poți adăuga unul din formular sau poți apăsa „+ Adaugă exemple”.</p>';
         return;
       }
 
       listEl.innerHTML = sortedAll.map((ev) => {
         const isConfirming = pendingDeleteId === ev.id;
         return `
-          <div class="p-4 rounded-[2px] bg-[#101211] border border-[#2F3633] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 rounded-lg bg-canvas border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2 text-xs text-[#9A9E9B] mb-1">
-                <span class="text-[#F0F0E9] font-medium">${escapeHtml(ev.gameType || 'Bila 8')}</span>
+              <div class="flex items-center gap-2 text-xs text-fg2 mb-1">
+                <span class="text-fg font-medium">${escapeHtml(ev.gameType || 'Bila 8')}</span>
                 <span>•</span>
                 <span>${escapeHtml(formatDateRo(ev.date))}${ev.time ? ' (' + escapeHtml(ev.time) + ')' : ''}</span>
               </div>
-              <h4 class="text-sm font-semibold text-[#F0F0E9]">${escapeHtml(ev.title || 'Concurs Friends Room')}</h4>
+              <h4 class="text-sm font-semibold text-fg">${escapeHtml(ev.title || 'Concurs Friends Room')}</h4>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-edit-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-[2px] border border-[#2F3633] bg-[#191D1B] hover:border-[#4A5550] text-xs text-[#F0F0E9] transition-colors">
+              <button type="button" data-edit-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-line bg-panel hover:border-line2 text-xs text-fg transition-colors">
                 Editează
               </button>
               ${isConfirming
-                ? `<button type="button" data-confirm-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-[2px] bg-[#7A2828] hover:bg-[#963232] text-xs font-medium text-[#F0F0E9] transition-colors">Confirmă ștergerea</button>
-                   <button type="button" data-cancel-delete="1" class="px-2.5 py-1.5 rounded-[2px] border border-[#2F3633] text-xs text-[#9A9E9B]">Anulează</button>`
-                : `<button type="button" data-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-[2px] border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs text-[#F2B8B5] hover:text-white transition-colors">Șterge</button>`}
+                ? `<button type="button" data-confirm-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg bg-[#7A2828] hover:bg-[#963232] text-xs font-medium text-fg transition-colors">Confirmă ștergerea</button>
+                   <button type="button" data-cancel-delete="1" class="px-2.5 py-1.5 rounded-lg border border-line text-xs text-fg2">Anulează</button>`
+                : `<button type="button" data-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs text-[#F2B8B5] hover:text-white transition-colors">Șterge</button>`}
             </div>
           </div>`;
       }).join('');
@@ -605,7 +636,7 @@
 
     function showFormFeedback(msg, isError = false) {
       formFeedbackMsg.textContent = msg;
-      formFeedbackMsg.className = isError ? 'text-xs text-[#E57373]' : 'text-xs text-[#2E9E6B]';
+      formFeedbackMsg.className = isError ? 'text-xs text-[#E57373]' : 'text-xs text-ok';
       formFeedbackMsg.classList.remove('hidden');
       setTimeout(() => formFeedbackMsg.classList.add('hidden'), 4500);
     }
@@ -792,7 +823,7 @@
     onValue(
       tournamentsRef,
       (snapshot) => {
-        document.getElementById('firebase-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-[#2E9E6B]';
+        document.getElementById('firebase-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-ok';
         document.getElementById('firebase-status-text').textContent = 'Conectat la Firebase Realtime Database';
         const val = snapshot.val();
         tournamentsState = val
