@@ -973,6 +973,73 @@
     </div>
   </footer>
 
+  <!-- Fereastră cu detaliile unui concurs -->
+  <div
+    id="event-modal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="event-modal-title"
+  >
+    <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-panel border border-line shadow-[0_24px_64px_rgba(2,8,14,0.6)]">
+      <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-5 border-b border-line">
+        <div class="min-w-0">
+          <div id="event-modal-type" class="flex items-center gap-2 text-sm text-fg2 mb-3"></div>
+          <h3 id="event-modal-title" class="text-xl sm:text-2xl font-medium text-fg leading-snug"></h3>
+        </div>
+        <button
+          id="event-modal-close"
+          type="button"
+          aria-label="Închide"
+          class="w-9 h-9 shrink-0 rounded-lg border border-line text-fg2 hover:text-fg hover:border-line2 flex items-center justify-center transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-px bg-line border-b border-line">
+        <div class="bg-panel px-6 py-4">
+          <dt class="text-xs text-fg3 mb-1">Data</dt>
+          <dd id="event-modal-date" class="text-sm text-fg tabular"></dd>
+        </div>
+        <div class="bg-panel px-6 py-4">
+          <dt class="text-xs text-fg3 mb-1">Ora</dt>
+          <dd id="event-modal-time" class="text-sm text-fg tabular"></dd>
+        </div>
+      </dl>
+
+      <div class="px-6 py-5">
+        <p class="text-xs text-fg3 mb-2">Descriere și regulament</p>
+        <p id="event-modal-description" class="text-sm text-fg2 leading-relaxed whitespace-pre-line"></p>
+      </div>
+
+      <div class="px-6 pb-6 flex flex-col sm:flex-row gap-3">
+        <a
+          id="event-modal-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:flex-1 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg whitespace-nowrap bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold transition-colors"
+        >
+          <span id="event-modal-link-label">Înscrie-te online</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M19 5l-8 8M10 7H6a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1v-4" />
+          </svg>
+        </a>
+        <a
+          id="event-modal-contact"
+          href="#contact"
+          class="sm:flex-1 inline-flex items-center justify-center h-11 px-5 rounded-lg whitespace-nowrap border border-line2 text-fg text-sm font-medium hover:border-felt/60 hover:bg-felt/10 transition-colors"
+        >
+          Înscriere la bar
+        </a>
+      </div>
+      <p id="event-modal-linktext" class="hidden px-6 pb-6 -mt-3 text-xs text-fg3 break-all"></p>
+    </div>
+  </div>
+
   <!-- Modal autentificare admin (se deschide la accesarea linkului cu #admin / /admin) -->
   <div
     id="admin-login-modal"
@@ -1370,15 +1437,15 @@
                 </h3>
 
                 ${ev.description
-                  ? `<p class="text-sm text-fg2 leading-relaxed mb-5">${escapeHtml(ev.description)}</p>`
+                  ? `<p class="text-sm text-fg2 leading-relaxed mb-5 line-clamp-3">${escapeHtml(ev.description)}</p>`
                   : `<p class="text-sm text-fg3 mb-5">Detalii disponibile la bar</p>`}
               </div>
 
               <div>
                 <div class="pt-4 border-t border-line flex items-center justify-end">
-                  ${safeLink
-                    ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-felt hover:text-felt-hi transition-colors">Înscriere și detalii →</a>`
-                    : `<a href="#contact" class="text-sm text-fg2 hover:text-fg transition-colors">Info la club →</a>`}
+                  <button type="button" data-details-id="${escapeHtml(ev.id)}" class="text-sm font-medium text-felt hover:text-felt-hi transition-colors">
+                    ${safeLink ? 'Înscriere și detalii →' : 'Detalii →'}
+                  </button>
                 </div>
                 ${adminCardControls}
               </div>
@@ -1769,6 +1836,63 @@
           seedDemoBtn.disabled = false;
           seedDemoBtn.textContent = originalText;
         }
+      });
+
+      // --- Fereastra cu detaliile concursului ---
+      const eventModal = document.getElementById('event-modal');
+      let lastFocusBeforeEventModal = null;
+
+      function openEventModal(id) {
+        const ev = tournamentsState.find((item) => item.id === id);
+        if (!ev || !eventModal) return;
+        const gameType = ev.gameType || 'Bila 8';
+        const safeLink = normalizeExternalUrl(ev.externalLink);
+
+        document.getElementById('event-modal-type').innerHTML = `${renderBallGraphic(gameType)}<span>${escapeHtml(gameType)}</span>`;
+        document.getElementById('event-modal-title').textContent = ev.title || 'Concurs Friends Room';
+        document.getElementById('event-modal-date').textContent = formatDateRo(ev.date);
+        document.getElementById('event-modal-time').textContent = ev.time || '—';
+        document.getElementById('event-modal-description').textContent = ev.description || 'Detalii disponibile la bar.';
+
+        const linkBtn = document.getElementById('event-modal-link');
+        const linkText = document.getElementById('event-modal-linktext');
+        if (safeLink) {
+          linkBtn.href = safeLink;
+          document.getElementById('event-modal-link-label').textContent =
+            /cuescore\./i.test(safeLink) ? 'Înscrie-te pe CueScore' : 'Înscrie-te online';
+          linkBtn.classList.remove('hidden');
+          linkText.textContent = safeLink;
+          linkText.classList.remove('hidden');
+        } else {
+          linkBtn.removeAttribute('href');
+          linkBtn.classList.add('hidden');
+          linkText.classList.add('hidden');
+        }
+
+        lastFocusBeforeEventModal = document.activeElement;
+        eventModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('event-modal-close').focus();
+      }
+
+      function closeEventModal() {
+        if (!eventModal || eventModal.classList.contains('hidden')) return;
+        eventModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastFocusBeforeEventModal) lastFocusBeforeEventModal.focus();
+      }
+
+      document.getElementById('event-modal-close')?.addEventListener('click', closeEventModal);
+      document.getElementById('event-modal-contact')?.addEventListener('click', closeEventModal);
+      eventModal?.addEventListener('click', (e) => {
+        if (e.target === eventModal) closeEventModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeEventModal();
+      });
+      document.getElementById('tournaments-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-details-id]');
+        if (btn) openEventModal(btn.getAttribute('data-details-id'));
       });
 
       async function handleTournamentActionClick(e) {
