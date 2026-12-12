@@ -954,7 +954,7 @@
 
         <div id="footer-admin-controls" class="hidden inline-flex items-center gap-2">
           <a
-            href="#admin-panel"
+            href="admin/"
             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line bg-panel hover:border-line2 text-xs font-medium text-fg transition-colors"
           >
             <span class="w-1.5 h-1.5 rounded-full bg-ok"></span>
@@ -1492,13 +1492,9 @@
       const panel = document.getElementById('admin-panel');
       const footerAdminControls = document.getElementById('footer-admin-controls');
 
-      if (loggedIn) {
-        panel.classList.remove('hidden');
-        if (footerAdminControls) footerAdminControls.classList.remove('hidden');
-      } else {
-        panel.classList.add('hidden');
-        if (footerAdminControls) footerAdminControls.classList.add('hidden');
-      }
+      // Administrarea se face doar pe pagina /admin, panoul nu apare pe site
+      panel.classList.add('hidden');
+      if (footerAdminControls) footerAdminControls.classList.toggle('hidden', !loggedIn);
 
       renderTournaments();
     }
@@ -1661,12 +1657,10 @@
 
       function handleAdminUrlAccess() {
         if (!isAdminRouteRequested()) return;
-        if (isAdminAuthenticated()) {
-          clearAdminRouteFromUrl();
-          document.getElementById('admin-panel')?.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          openLoginModal();
-        }
+        // Linkurile vechi (#admin, ?admin) duc la pagina de administrare
+        const path = window.location.pathname.replace(/\/+$/, '');
+        if (path.toLowerCase().endsWith('/admin')) return;
+        window.location.href = path.replace(/\/index\.html$/i, '') + '/admin/';
       }
 
       window.addEventListener('hashchange', handleAdminUrlAccess);
