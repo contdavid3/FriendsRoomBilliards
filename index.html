@@ -1362,7 +1362,6 @@
       const loadingBox = document.getElementById('tournaments-loading');
       const grid = document.getElementById('tournaments-grid');
       const emptyBox = document.getElementById('tournaments-empty');
-      const loggedIn = isAdminAuthenticated();
 
       if (!hasLoadedTournaments && SHOW_PUBLIC_TOURNAMENTS) {
         if (loadingBox) loadingBox.classList.remove('hidden');
@@ -1405,19 +1404,6 @@
           const safeLink = normalizeExternalUrl(ev.externalLink);
           const isConfirming = pendingDeleteId === ev.id;
 
-          const adminCardControls = loggedIn
-            ? `<div class="mt-4 pt-3 border-t border-line flex items-center justify-between gap-2">
-                <button type="button" data-edit-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-line bg-canvas hover:border-line2 text-xs font-medium text-fg transition-colors">
-                  Editează
-                </button>
-                <div class="flex items-center gap-1.5">
-                  ${isConfirming
-                    ? `<button type="button" data-confirm-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg bg-[#7A2828] hover:bg-[#963232] text-xs font-semibold text-fg transition-colors">Da, șterge</button>
-                       <button type="button" data-cancel-delete="1" class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas text-xs text-fg2 hover:text-fg">Nu</button>`
-                    : `<button type="button" data-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors">Șterge concursul</button>`}
-                </div>
-              </div>`
-            : '';
 
           return `
             <article class="p-5 sm:p-6 rounded-xl bg-panel border border-line hover:border-felt/40 transition-colors flex flex-col justify-between">
@@ -1447,7 +1433,6 @@
                     ${safeLink ? 'Înscriere și detalii →' : 'Detalii →'}
                   </button>
                 </div>
-                ${adminCardControls}
               </div>
             </article>`;
         }).join('');
