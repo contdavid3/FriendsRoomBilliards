@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A0F14" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Admin | Friends Room Billiards Club</title>
+  <title>Friends Room Billiards Club | Biliard &amp; Darts Ploiești</title>
+  <meta name="description" content="Club de biliard și darts în Ploiești. Mese de joc pentru Bila 7, Bila 8, Bila 9 și Bila 10, antrenament liber, bar și concursuri locale." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:title" content="Friends Room Billiards Club | Ploiești" />
+  <meta property="og:description" content="Mese de biliard, darts și turnee de Bila 7, 8, 9 și 10 în Ploiești." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    "name": "Friends Room Billiards Club",
+    "description": "Club de biliard și darts în Ploiești pentru Bila 7, Bila 8, Bila 9 și Bila 10.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ploiești",
+      "addressRegion": "Prahova",
+      "addressCountry": "RO"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 44.9406617,
+      "longitude": 26.0248011
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "11:00",
+      "closes": "02:00"
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,46 +86,919 @@
     };
   </script>
 
+  <script>
+    window.handleClubImageFallback = function (img, labelText) {
+      if (!img) return;
+      var extensions = ['.jpeg', '.jpg', '.png', '.webp', '.JPEG', '.JPG', '.PNG'];
+      var baseName = img.getAttribute('data-base') || '';
+      var attempt = parseInt(img.getAttribute('data-attempt') || '0', 10);
+
+      if (baseName && attempt + 1 < extensions.length) {
+        var nextAttempt = attempt + 1;
+        img.setAttribute('data-attempt', String(nextAttempt));
+        img.src = baseName + extensions[nextAttempt];
+        return;
+      }
+
+      img.onerror = null;
+      img.style.display = 'none';
+      var parent = img.parentElement;
+      if (parent && !parent.querySelector('.img-fallback-box')) {
+        var isCompact = img.getAttribute('data-compact') === 'true';
+        var fallback = document.createElement('div');
+        if (isCompact) {
+          fallback.className = 'img-fallback-box w-full h-full flex items-center justify-center bg-panel text-xs font-display font-semibold tracking-wider text-fg';
+        } else {
+          fallback.className = 'img-fallback-box w-full h-full min-h-[220px] flex flex-col items-center justify-center bg-canvas2 border border-line rounded-lg px-6 py-10 text-center';
+        }
+        var span = document.createElement('span');
+        span.className = isCompact
+          ? 'text-xs font-semibold text-fg'
+          : 'text-sm sm:text-lg font-medium text-fg2';
+        span.textContent = labelText || 'Friends Room Billiards';
+        fallback.appendChild(span);
+        parent.appendChild(fallback);
+      }
+    };
+  </script>
+
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+    }
+
     body {
       background-color: #0A0F14;
       color: #EAF1F6;
       font-family: 'Instrument Sans', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid #33A8DD;
+      outline-offset: 2px;
+    }
+
     input[type="date"],
     input[type="time"] {
       color-scheme: dark;
+      position: relative;
     }
+
     input[type="date"]::-webkit-calendar-picker-indicator,
     input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(1) brightness(1.3);
-      background-color: rgba(240, 240, 233, 0.14);
-      padding: 5px;
-      border-radius: 3px;
+      filter: invert(1);
+      opacity: 0.6;
       cursor: pointer;
+      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0F14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2B36;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2E4050;
+    }
+
+    /* Fundal hero: lumina lămpii peste o masă văzută de sus */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      color: #33A8DD;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -360px;
+      width: 1280px;
+      height: 820px;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(51, 168, 221, 0.17), rgba(51, 168, 221, 0.05) 60%, transparent);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(154, 211, 240, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
+    }
+    .hero-table {
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      width: max(1240px, 100%);
+      transform: translateX(-50%);
+      opacity: 0.2;
+      stroke-width: 1.25;
+      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+      mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+    }
+    @media (max-width: 767px) {
+      .hero-table { width: 980px; top: 24px; opacity: 0.16; }
+    }
+
+    /* Reperul în formă de romb de pe manta, folosit ca marcaj */
+    .sight {
+      display: inline-block;
+      width: 0.4em;
+      height: 0.4em;
+      min-width: 6px;
+      min-height: 6px;
+      border-radius: 1px;
+      background: currentColor;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Harta în ton cu site-ul (inversare care păstrează culorile reperelor) */
+    .map-dark {
+      filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.92) contrast(0.95);
+    }
+
+    /* Bilele de biliard folosite la formate și concursuri */
+    .ball {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--ball);
+      box-shadow: inset -3px -4px 6px rgba(0, 0, 0, 0.35), inset 2px 2px 4px rgba(255, 255, 255, 0.18);
+    }
+    .ball.is-striped {
+      background: linear-gradient(to bottom, #EDEAE2 0 22%, var(--ball) 22% 78%, #EDEAE2 78% 100%);
+    }
+    .ball > span {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #F4F2EC;
+      color: #111315;
+      font: 600 9px/15px 'Instrument Sans', system-ui, sans-serif;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
-<body class="min-h-screen bg-canvas text-fg selection:bg-felt/30 selection:text-fg">
+<body class="bg-canvas text-fg selection:bg-felt/30 selection:text-fg">
 
-  <!-- Ecran de autentificare (vizibil INSTANT la deschiderea /admin) -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#acasa" class="flex items-center gap-3 group rounded-lg">
+        <div class="w-10 h-10 rounded-lg overflow-hidden border border-line bg-black flex items-center justify-center shrink-0">
+          <img
+            src="logo.jpeg"
+            data-base="logo"
+            data-attempt="0"
+            data-compact="true"
+            alt="Friends Room Logo"
+            class="w-full h-full object-cover"
+            onerror="window.handleClubImageFallback(this, 'FR')"
+          />
+        </div>
+        <div class="leading-tight">
+          <span class="block text-[15px] font-semibold text-fg">Friends Room</span>
+          <span class="block text-xs text-fg3">Billiards Club · Ploiești</span>
+        </div>
+      </a>
+
+      <nav aria-label="Meniu principal" class="hidden md:flex items-center gap-7">
+        <a href="#acasa" class="text-sm text-fg2 hover:text-fg transition-colors">Acasă</a>
+        <a href="#club" class="text-sm text-fg2 hover:text-fg transition-colors">Club &amp; Facilități</a>
+        <a href="#comunitate" class="text-sm text-fg2 hover:text-fg transition-colors">Comunitate</a>
+        <a href="#concursuri" class="text-sm text-fg2 hover:text-fg transition-colors">Concursuri</a>
+        <a href="#contact" class="text-sm text-fg2 hover:text-fg transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Deschide meniul"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-panel text-fg hover:border-line2 transition-colors"
+        >
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-canvas">
+      <nav aria-label="Meniu mobil" class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+        <a href="#acasa" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Acasă</a>
+        <a href="#club" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Club &amp; Facilități</a>
+        <a href="#comunitate" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Comunitate</a>
+        <a href="#concursuri" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Concursuri</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Acasă -->
+    <section id="acasa" class="relative isolate overflow-hidden border-b border-line">
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="hero-table" viewBox="0 0 1200 640" fill="none" aria-hidden="true" focusable="false">
+          <rect x="20" y="20" width="1160" height="600" rx="44" stroke="currentColor" stroke-opacity=".55" />
+          <rect x="70" y="70" width="1060" height="500" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="70" cy="70" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="600" cy="66" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="1130" cy="70" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="70" cy="570" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="600" cy="574" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <circle cx="1130" cy="570" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
+          <path d="M202.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M202.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M732.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M732.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M45 190l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M1155 190l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M335 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M335 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M865 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M865 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M45 315l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M1155 315l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M467.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M467.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M997.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M997.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M45 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <path d="M1155 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
+          <line x1="335" y1="70" x2="335" y2="570" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 8" />
+          <circle cx="865" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="886.4" cy="307.7" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="886.4" cy="332.3" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="907.8" cy="295.4" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="907.8" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="907.8" cy="344.6" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="929.2" cy="283.1" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="929.2" cy="307.7" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="929.2" cy="332.3" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="929.2" cy="356.9" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="950.5" cy="270.8" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="950.5" cy="295.4" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="950.5" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="950.5" cy="344.6" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="950.5" cy="369.2" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle cx="295" cy="366" r="12" fill="currentColor" fill-opacity=".5" />
+          <line x1="307" y1="365" x2="829.1" y2="322.9" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="2 7" stroke-linecap="round" />
+          <circle cx="841.1" cy="321.9" r="12" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-20 lg:pt-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-fg leading-[1.05] mb-6">
+              Club de biliard și darts în Ploiești
+            </h1>
+
+            <p class="text-base sm:text-lg text-fg2 leading-relaxed max-w-xl mb-8">
+              La <span class="text-fg">Friends Room</span> poți veni la joc liber cu prietenii, la antrenament sau la concursurile periodice de Bila 7, Bila 8, Bila 9 și Bila 10.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="#concursuri"
+                class="inline-flex items-center justify-center h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold transition-colors active:scale-[0.98]"
+              >
+                Concursuri programate
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center h-11 px-5 rounded-lg text-fg text-sm font-medium border border-line2 bg-canvas/60 hover:border-felt/60 hover:bg-felt/10 transition-colors"
+              >
+                Cum ajungi la club
+              </a>
+            </div>
+          </div>
+
+          <!-- Card „azi la club”: program live + următorul concurs din baza de date -->
+          <aside class="lg:col-span-5" aria-label="Azi la Friends Room">
+            <div class="rounded-2xl border border-line bg-panel/85 backdrop-blur-md overflow-hidden shadow-[0_24px_64px_rgba(2,8,14,0.5)]">
+              <div class="px-5 pt-5 pb-4 flex items-center gap-3 border-b border-line">
+                <div class="w-9 h-9 rounded-lg overflow-hidden bg-black shrink-0">
+                  <img src="logo.jpeg" alt="" class="w-full h-full object-cover" />
+                </div>
+                <div class="leading-tight">
+                  <p class="text-sm font-medium text-fg">Azi la Friends Room</p>
+                  <p class="flex items-center gap-1.5 text-xs text-fg3">
+                    <span data-open-dot class="w-1.5 h-1.5 rounded-full bg-fg3"></span>
+                    <span data-open-status>Program 11:00 – 02:00</span>
+                  </p>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-line">
+                <div class="px-5 py-4 flex items-center justify-between gap-4">
+                  <dt class="text-sm text-fg2">Program azi</dt>
+                  <dd class="text-sm text-fg tabular">11:00 – 02:00</dd>
+                </div>
+                <div class="px-5 py-4">
+                  <dt class="text-sm text-fg2 mb-3">Următorul concurs</dt>
+                  <dd id="hero-next-event" class="flex items-center gap-3 min-h-[28px]">
+                    <span class="text-sm text-fg3">Se încarcă…</span>
+                  </dd>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between gap-4">
+                  <dt class="text-sm text-fg2">Joc liber &amp; turnee</dt>
+                  <dd class="flex items-center gap-1.5" aria-label="Bila 7, 8, 9 și 10">
+                    <span class="ball" style="--ball:#7A2430"><span>7</span></span>
+                    <span class="ball" style="--ball:#0B0C0D"><span>8</span></span>
+                    <span class="ball is-striped" style="--ball:#E0AE36"><span>9</span></span>
+                    <span class="ball is-striped" style="--ball:#2C5BA6"><span>10</span></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <dl class="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-8 border-t border-line">
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Mese &amp; echipament</dt>
+            <dd class="text-sm text-fg2 leading-relaxed">Postav schimbat periodic, bile de turneu și tacuri la dispoziție</dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Turnee locale</dt>
+            <dd class="text-sm text-fg2 leading-relaxed">Ediții regulate de Bila 7, 8, 9 și 10 cu înscriere la bar sau online</dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Zonă lounge</dt>
+            <dd class="text-sm text-fg2 leading-relaxed">Mese pentru însoțitori, cafea, băuturi reci și gustări</dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Program</dt>
+            <dd class="text-sm text-fg2 leading-relaxed">Deschis în fiecare zi, de la 11:00 până la 02:00</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Club & Facilități -->
+    <section id="club" class="py-16 sm:py-24 border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
+          <div>
+            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
+              <span class="sight" aria-hidden="true"></span>
+              Sala de joc
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em]">
+              Club &amp; Facilități
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-fg2 max-w-xl">
+            Spațiu aerisit, distanță bună între mese și o zonă separată unde poți sta între partide.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <div class="w-full h-[240px] sm:h-[400px] lg:h-[460px] rounded-xl overflow-hidden border border-line bg-panel">
+            <img
+              src="imaginelounge.jpeg"
+              data-base="imaginelounge"
+              data-attempt="0"
+              alt="Friends Room Lounge și mese de biliard"
+              class="w-full h-full object-cover"
+              onerror="window.handleClubImageFallback(this, 'Friends Room - imaginelounge.jpeg')"
+            />
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-panel border border-line">
+            <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
+              Mesele de biliard și condițiile de joc
+            </h3>
+            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-4">
+              Fiecare masă are lumină dedicată deasupra suprafeței de joc și loc suficient pe margini pentru loviturile din mantă, fără să te încurci cu jucătorii de la masa vecină.
+            </p>
+            <p class="text-sm text-fg2 leading-relaxed">
+              Dacă nu ai tacul tău la tine, găsești tacuri drepte la rastel, cretă și triunghiuri pregătite la fiecare masă.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-xl bg-panel border border-line flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
+                Bar, lounge și acces
+              </h3>
+              <p class="text-sm text-fg2 leading-relaxed mb-4">
+                Poți veni singur pentru antrenament sau cu grupul de prieteni. Nu este nevoie de abonament: plătești doar timpul jucat la masă.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between text-sm">
+              <span class="text-fg2">Program zilnic</span>
+              <span class="text-fg tabular">11:00 – 02:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comunitate -->
+    <section id="comunitate" class="py-16 sm:py-24 border-b border-line bg-canvas2">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="w-full h-[240px] sm:h-[360px] rounded-xl overflow-hidden border border-line bg-panel">
+              <img
+                src="masa10.jpeg"
+                data-base="masa10"
+                data-attempt="0"
+                alt="Jucători la masa de biliard în Friends Room"
+                class="w-full h-full object-cover"
+                onerror="window.handleClubImageFallback(this, 'Friends Room - masa10.jpeg')"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
+              <span class="sight" aria-hidden="true"></span>
+              Jucători &amp; turnee
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-5">
+              Comunitate
+            </h2>
+            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-4">
+              La Friends Room se strâng atât jucători care joacă de plăcere după muncă sau facultate, cât și pasionați din Ploiești care participă regulat la turnee locale.
+            </p>
+            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-6">
+              Concursurile sunt deschise oricui vrea să își testeze jocul în format de competiție, iar înscrierile se fac simplu, direct la bar sau prin linkul afișat la fiecare eveniment.
+            </p>
+
+            <div class="mb-7">
+              <a
+                href="https://www.facebook.com/p/Friends-Room-61579668841613/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 h-10 px-4 rounded-lg bg-panel hover:bg-panel2 border border-line text-sm font-medium text-fg transition-colors"
+              >
+                <svg class="w-4 h-4 text-fg2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+                <span>Fotografii și noutăți pe Facebook</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-5 border-t border-line">
+              <div>
+                <span class="block text-lg font-medium text-fg">Bila 7, 8, 9 &amp; 10</span>
+                <span class="text-sm text-fg2">Toate cele 4 formate jucate în club</span>
+              </div>
+              <div>
+                <span class="block text-lg font-medium text-fg">Tablou deschis</span>
+                <span class="text-sm text-fg2">Înscrieri libere pentru amatori și avansați</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concursuri -->
+    <section id="concursuri" class="py-16 sm:py-24 border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-24">
+              <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
+                <span class="sight" aria-hidden="true"></span>
+                Program competiții
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-6">
+                Concursuri
+              </h2>
+
+              <div id="tournament-filters" class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filtrează concursurile">
+                <button type="button" data-filter="Toate" class="filter-btn h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors">
+                  Toate
+                </button>
+                <button type="button" data-filter="Bila 7" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
+                  Bila 7
+                </button>
+                <button type="button" data-filter="Bila 8" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
+                  Bila 8
+                </button>
+                <button type="button" data-filter="Bila 9" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
+                  Bila 9
+                </button>
+                <button type="button" data-filter="Bila 10" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
+                  Bila 10
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col">
+            <div id="tournaments-loading" class="p-8 rounded-xl bg-panel border border-line text-center">
+              <p class="text-sm text-fg2">Se încarcă lista concursurilor…</p>
+            </div>
+
+            <div id="tournaments-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <div id="tournaments-empty" class="hidden lg:h-full rounded-xl border border-line bg-panel overflow-hidden flex flex-col">
+              <div class="flex-1 flex items-center justify-center px-6 py-16 sm:py-20 bg-[radial-gradient(ellipse_at_50%_45%,rgba(51,168,221,0.12),transparent_65%)]">
+                <span class="text-7xl sm:text-8xl font-medium text-felt leading-none select-none" aria-hidden="true">:(</span>
+              </div>
+              <div class="px-6 py-5 sm:px-8 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p id="tournaments-empty-title" class="text-base font-medium text-fg">Nu sunt concursuri programate momentan</p>
+                  <p class="text-sm text-fg2 mt-1">Revino în curând sau întreabă la bar.</p>
+                </div>
+                <a
+                  href="https://www.facebook.com/p/Friends-Room-61579668841613/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-line2 text-sm text-fg hover:border-felt/60 hover:bg-felt/10 transition-colors shrink-0 self-start sm:self-auto"
+                >
+                  Anunțuri pe Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panou administrare (Vizibil DOAR după autentificare) -->
+    <section id="admin-panel" class="hidden py-16 sm:py-20 border-b border-line bg-canvas2">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-1.5">
+              <span class="text-xs font-medium text-fg2">
+                Administrare club
+              </span>
+              <span id="firebase-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium bg-panel border border-line text-fg2">
+                <span id="firebase-status-dot" class="w-1.5 h-1.5 rounded-full bg-ok"></span>
+                <span id="firebase-status-text">Conectat la Firebase Realtime Database</span>
+              </span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-fg">
+              Administrare concursuri
+            </h2>
+          </div>
+
+          <button
+            id="admin-logout-btn"
+            type="button"
+            class="self-start sm:self-auto px-4 py-2.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors"
+          >
+            Deconectare
+          </button>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
+            <div class="flex items-center justify-between mb-5">
+              <h3 id="form-panel-title" class="font-display text-lg font-semibold text-fg">
+                Adaugă un concurs nou
+              </h3>
+              <button
+                id="cancel-edit-btn"
+                type="button"
+                class="hidden text-xs text-fg2 hover:text-fg underline"
+              >
+                Anulează editarea
+              </button>
+            </div>
+
+            <form id="tournament-form" class="space-y-4">
+              <input type="hidden" id="editing-event-id" value="" />
+
+              <div>
+                <label for="event-title" class="block text-sm text-fg2 mb-2">
+                  Titlu concurs *
+                </label>
+                <input
+                  id="event-title"
+                  type="text"
+                  required
+                  placeholder="Ex: Cupa Friends Room - Bila 9"
+                  class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="event-type" class="block text-sm text-fg2 mb-2">
+                    Tip joc *
+                  </label>
+                  <select
+                    id="event-type"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                  >
+                    <option value="Bila 7">Bila 7</option>
+                    <option value="Bila 8">Bila 8</option>
+                    <option value="Bila 9" selected>Bila 9</option>
+                    <option value="Bila 10">Bila 10</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="event-date" class="block text-sm text-fg2 mb-2">
+                    Data *
+                  </label>
+                  <input
+                    id="event-date"
+                    type="date"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="event-time" class="block text-sm text-fg2 mb-2">
+                    Ora *
+                  </label>
+                  <input
+                    id="event-time"
+                    type="time"
+                    required
+                    value="18:00"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="event-link" class="block text-sm text-fg2 mb-2">
+                  Link înscriere / tablou extern (opțional)
+                </label>
+                <input
+                  id="event-link"
+                  type="text"
+                  placeholder="https://..."
+                  class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="event-description" class="block text-sm text-fg2 mb-2">
+                  Descriere / Regulament (opțional)
+                </label>
+                <textarea
+                  id="event-description"
+                  rows="3"
+                  placeholder="Detalii despre competiție, taxă de participare sau sistem de joc..."
+                  class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                ></textarea>
+              </div>
+
+              <p id="form-feedback-msg" class="hidden text-xs text-ok"></p>
+
+              <button
+                type="submit"
+                id="submit-tournament-btn"
+                class="w-full py-3.5 px-4 rounded-lg bg-felt hover:bg-felt-hi text-canvas font-semibold text-sm transition-colors"
+              >
+                Publică concursul
+              </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-line">
+              <h4 class="text-xs font-semibold text-fg2 mb-4">
+                Schimbare parolă administrator
+              </h4>
+              <form id="change-password-form" class="space-y-3">
+                <input
+                  id="new-admin-password"
+                  type="password"
+                  minlength="6"
+                  required
+                  placeholder="Parolă nouă (minim 6 caractere)"
+                  class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 text-sm focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
+                />
+                <div class="flex items-center justify-between gap-3">
+                  <span id="password-change-msg" class="text-xs text-fg2"></span>
+                  <button
+                    id="change-password-btn"
+                    type="submit"
+                    class="px-4 py-2 rounded-lg border border-line bg-canvas hover:border-line2 text-xs font-medium text-fg transition-colors shrink-0"
+                  >
+                    Actualizează parola
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <h3 class="font-display text-lg font-semibold text-fg">
+                Concursuri publicate (<span id="admin-tournaments-count">0</span>)
+              </h3>
+              <button
+                id="seed-demo-btn"
+                type="button"
+                class="hidden px-3 py-1.5 rounded-lg border border-line bg-canvas hover:border-felt text-xs text-fg2 hover:text-fg transition-colors"
+              >
+                + Adaugă exemple
+              </button>
+            </div>
+            <div id="admin-tournaments-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact și locație -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
+              <span class="sight" aria-hidden="true"></span>
+              Unde ne găsești
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-5">
+              Contact și locație
+            </h2>
+            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-8">
+              Ne găsești în Ploiești. Poți veni direct în programul de funcționare pentru o masă liberă sau pentru înscrierea la concursurile anunțate.
+            </p>
+
+            <div class="space-y-5 border-t border-line pt-6">
+              <div>
+                <span class="block text-sm text-fg3 mb-1">Locație</span>
+                <p class="text-sm sm:text-base font-medium text-fg">
+                  Friends Room Billiards, Ploiești, Prahova
+                </p>
+              </div>
+
+              <div>
+                <span class="block text-sm text-fg3 mb-1">Program</span>
+                <p class="text-sm sm:text-base text-fg">
+                  Luni – duminică, <span class="tabular">11:00 – 02:00</span>
+                </p>
+              </div>
+
+              <div>
+                <span class="block text-sm text-fg3 mb-1.5">Social media</span>
+                <a
+                  href="https://www.facebook.com/p/Friends-Room-61579668841613/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 text-sm font-medium text-fg hover:text-fg2 transition-colors"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                  </svg>
+                  <span>Friends Room pe Facebook</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="pt-2">
+                <a
+                  href="https://www.google.com/maps/place/Friends+Room+Billiards/@44.9406617,25.6789825,10z/data=!4m10!1m2!2m1!1sbilliards!3m6!1s0x40b249ded848c84d:0x36b24d03ace5e5cd!8m2!3d44.9406617!4d26.0248011!15sCgliaWxsaWFyZHNaCyIJYmlsbGlhcmRzkgEJcG9vbF9oYWxsmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJreFJsVXdUazFpUmxKTFdUQjRWR1Z1UlhkTVdFSlNWakJzZVV4VlJSQULgAQD6AQQIABBG!16s%2Fg%2F11z18h4gb7?hl=en_gb&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold transition-colors active:scale-[0.98]"
+                >
+                  <span>Deschide în Google Maps</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="relative w-full h-[320px] sm:h-[420px] rounded-xl overflow-hidden border border-line bg-panel">
+              <div class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-fg3" aria-hidden="true">
+                <span class="sight text-felt"></span>
+                Harta se încarcă…
+              </div>
+              <iframe
+                title="Harta Friends Room Billiards Club Ploiești"
+                src="https://maps.google.com/maps?q=Friends+Room+Billiards,+Ploie%C8%99ti&ftid=0x40b249ded848c84d:0x36b24d03ace5e5cd&z=17&output=embed"
+                class="map-dark relative w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Fără buton Admin pentru vizitatori; controalele apar doar când ești autentificat) -->
+  <footer class="border-t border-line bg-canvas">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fg2">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="font-medium text-fg">
+          Friends Room Billiards Club
+        </span>
+        <span class="text-fg3">·</span>
+        <span>Ploiești</span>
+        <span class="text-fg3">·</span>
+        <span>© <span id="current-year"></span></span>
+      </div>
+
+      <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
+        <a href="#acasa" class="hover:text-fg transition-colors">Acasă</a>
+        <a href="#club" class="hover:text-fg transition-colors">Club</a>
+        <a href="#comunitate" class="hover:text-fg transition-colors">Comunitate</a>
+        <a href="#concursuri" class="hover:text-fg transition-colors">Concursuri</a>
+        <a href="#contact" class="hover:text-fg transition-colors">Contact</a>
+        <a
+          href="https://www.facebook.com/p/Friends-Room-61579668841613/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-fg transition-colors"
+        >
+          Facebook
+        </a>
+
+        <div id="footer-admin-controls" class="hidden inline-flex items-center gap-2">
+          <a
+            href="#admin-panel"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line bg-panel hover:border-line2 text-xs font-medium text-fg transition-colors"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-ok"></span>
+            <span>Panou Admin</span>
+          </a>
+          <button
+            id="nav-logout-btn"
+            type="button"
+            title="Deconectare"
+            class="px-2.5 py-1 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors"
+          >
+            Ieșire
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal autentificare admin (se deschide la accesarea linkului cu #admin / /admin) -->
+  <div
+    id="admin-login-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-login-title"
+  >
     <div class="w-full max-w-md rounded-lg bg-panel border border-line p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
       <div class="flex items-center justify-between pb-4 border-b border-line">
         <div>
-          <span class="block text-xs text-fg2">Friends Room • Acces restricționat</span>
-          <h1 class="font-display text-xl font-semibold text-fg mt-0.5">
+          <span class="block text-xs text-fg2">Acces restricționat</span>
+          <h3 id="modal-login-title" class="font-display text-xl font-semibold text-fg mt-0.5">
             Autentificare admin
-          </h1>
+          </h3>
         </div>
-        <a
-          href="../"
-          class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas text-xs text-fg2 hover:text-fg transition-colors"
+        <button
+          id="close-login-modal-btn"
+          type="button"
+          aria-label="Închide fereastra"
+          class="w-8 h-8 rounded-lg border border-line bg-canvas text-fg2 hover:text-fg flex items-center justify-center transition-colors"
         >
-          ← Site
-        </a>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
 
       <form id="admin-login-form" class="mt-6 space-y-4">
@@ -97,7 +1010,6 @@
             id="login-identifier"
             type="email"
             required
-            autofocus
             placeholder="admin@friendsroom.ro"
             autocomplete="username"
             class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
@@ -131,201 +1043,7 @@
     </div>
   </div>
 
-  <!-- Panou Administrare (apare imediat după autentificare) -->
-  <div id="admin-dashboard" class="hidden py-10 sm:py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
-        <div>
-          <div class="flex flex-wrap items-center gap-3 mb-1.5">
-            <span class="text-xs font-medium text-fg2">
-              Friends Room Billiards
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium bg-panel border border-line text-fg2">
-              <span id="firebase-status-dot" class="w-1.5 h-1.5 rounded-full bg-ok"></span>
-              <span id="firebase-status-text">Conectat la Firebase Realtime Database</span>
-            </span>
-          </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-fg">
-            Administrare concursuri
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <a
-            href="../"
-            class="px-4 py-2.5 rounded-lg border border-line bg-panel hover:border-line2 text-xs font-medium text-fg transition-colors"
-          >
-            Vezi site-ul
-          </a>
-          <button
-            id="admin-logout-btn"
-            type="button"
-            class="px-4 py-2.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors"
-          >
-            Deconectare
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Formular adăugare / editare -->
-        <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
-          <div class="flex items-center justify-between mb-5">
-            <h3 id="form-panel-title" class="font-display text-lg font-semibold text-fg">
-              Adaugă un concurs nou
-            </h3>
-            <button
-              id="cancel-edit-btn"
-              type="button"
-              class="hidden text-xs text-fg2 hover:text-fg underline"
-            >
-              Anulează editarea
-            </button>
-          </div>
-
-          <form id="tournament-form" class="space-y-4">
-            <input type="hidden" id="editing-event-id" value="" />
-
-            <div>
-              <label for="event-title" class="block text-sm text-fg2 mb-2">
-                Titlu concurs *
-              </label>
-              <input
-                id="event-title"
-                type="text"
-                required
-                placeholder="Ex: Cupa Friends Room - Bila 9"
-                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label for="event-type" class="block text-sm text-fg2 mb-2">
-                  Tip joc *
-                </label>
-                <select
-                  id="event-type"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-                >
-                  <option value="Bila 7">Bila 7</option>
-                  <option value="Bila 8">Bila 8</option>
-                  <option value="Bila 9" selected>Bila 9</option>
-                  <option value="Bila 10">Bila 10</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="event-date" class="block text-sm text-fg2 mb-2">
-                  Data *
-                </label>
-                <input
-                  id="event-date"
-                  type="date"
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label for="event-time" class="block text-sm text-fg2 mb-2">
-                  Ora *
-                </label>
-                <input
-                  id="event-time"
-                  type="time"
-                  required
-                  value="18:00"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-fg focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="event-link" class="block text-sm text-fg2 mb-2">
-                Link înscriere / tablou extern (opțional)
-              </label>
-              <input
-                id="event-link"
-                type="text"
-                placeholder="https://..."
-                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label for="event-description" class="block text-sm text-fg2 mb-2">
-                Descriere / Regulament (opțional)
-              </label>
-              <textarea
-                id="event-description"
-                rows="3"
-                placeholder="Detalii despre competiție, taxă de participare sau sistem de joc..."
-                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-              ></textarea>
-            </div>
-
-            <p id="form-feedback-msg" class="hidden text-xs text-ok"></p>
-
-            <button
-              type="submit"
-              id="submit-tournament-btn"
-              class="w-full py-3.5 px-4 rounded-lg bg-felt hover:bg-felt-hi text-canvas font-semibold text-sm transition-colors"
-            >
-              Publică concursul
-            </button>
-          </form>
-
-          <!-- Schimbare parolă -->
-          <div class="mt-8 pt-6 border-t border-line">
-            <h4 class="text-xs font-semibold text-fg2 mb-4">
-              Schimbare parolă administrator
-            </h4>
-            <form id="change-password-form" class="space-y-3">
-              <input
-                id="new-admin-password"
-                type="password"
-                minlength="6"
-                required
-                placeholder="Parolă nouă (minim 6 caractere)"
-                class="w-full px-4 py-2.5 rounded-lg bg-canvas border border-line text-fg placeholder-fg3 text-sm focus:outline-none focus:border-felt focus:ring-2 focus:ring-felt/25 transition-colors"
-              />
-              <div class="flex items-center justify-between gap-3">
-                <span id="password-change-msg" class="text-xs text-fg2"></span>
-                <button
-                  id="change-password-btn"
-                  type="submit"
-                  class="px-4 py-2 rounded-lg border border-line bg-canvas hover:border-line2 text-xs font-medium text-fg transition-colors shrink-0"
-                >
-                  Actualizează parola
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- Lista concursurilor -->
-        <div class="lg:col-span-6 p-6 rounded-lg bg-panel border border-line">
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <h3 class="font-display text-lg font-semibold text-fg">
-              Concursuri publicate (<span id="admin-tournaments-count">0</span>)
-            </h3>
-            <button
-              id="seed-demo-btn"
-              type="button"
-              class="hidden px-3 py-1.5 rounded-lg border border-line bg-canvas hover:border-felt text-xs text-fg2 hover:text-fg transition-colors"
-            >
-              + Adaugă exemple
-            </button>
-          </div>
-          <div id="admin-tournaments-list" class="space-y-3">
-            <p class="text-sm text-fg2">Se încarcă lista concursurilor...</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <!-- Firebase App Check, Auth & Realtime Database -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
     import {
@@ -370,13 +1088,15 @@
         isTokenAutoRefreshEnabled: true
       });
     } catch (err) {
-      console.warn('App Check indisponibil:', err);
+      console.warn('App Check indisponibil în acest browser:', err);
     }
 
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseRtdb = getDatabase(firebaseApp);
 
-    setPersistence(firebaseAuth, browserSessionPersistence).catch(() => {});
+    setPersistence(firebaseAuth, browserSessionPersistence).catch((err) => {
+      console.error('Eroare configurare persistență sesiune:', err);
+    });
 
     const DEFAULT_TOURNAMENTS = [
       {
@@ -411,10 +1131,11 @@
       const clean = String(dateStr || '').trim();
       const match = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!match) return clean || 'Dată nestabilită';
+      const year = match[1];
       const monthIdx = parseInt(match[2], 10) - 1;
       const day = parseInt(match[3], 10);
       if (monthIdx < 0 || monthIdx > 11 || isNaN(day)) return clean;
-      return `${day} ${RO_MONTHS_SHORT[monthIdx]} ${match[1]}`;
+      return `${day} ${RO_MONTHS_SHORT[monthIdx]} ${year}`;
     }
 
     function normalizeExternalUrl(rawUrl) {
@@ -440,6 +1161,61 @@
         .replace(/'/g, '&#39;');
     }
 
+    // Concursurile publicate rămân în baza de date și în panoul de admin,
+    // dar pe site nu se afișează până când acest comutator devine true.
+    const SHOW_PUBLIC_TOURNAMENTS = true;
+
+    const BALL_STYLES = {
+      'Bila 7': { num: '7', color: '#7A2430', striped: false },
+      'Bila 8': { num: '8', color: '#0B0C0D', striped: false },
+      'Bila 9': { num: '9', color: '#E0AE36', striped: true },
+      'Bila 10': { num: '10', color: '#2C5BA6', striped: true }
+    };
+
+    function renderBallGraphic(gameType) {
+      const ball = BALL_STYLES[String(gameType || 'Bila 8')] || BALL_STYLES['Bila 8'];
+      return `<span class="ball${ball.striped ? ' is-striped' : ''}" style="--ball:${ball.color}" aria-hidden="true"><span>${ball.num}</span></span>`;
+    }
+
+    function todayIsoBucharest() {
+      // Data curentă în ora României, ca YYYY-MM-DD
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date());
+    }
+
+    function renderOpenStatus() {
+      const hour = parseInt(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Bucharest', hour: '2-digit', hour12: false
+      }).format(new Date()), 10) % 24;
+      const isOpen = hour >= 11 || hour < 2;
+      const label = isOpen ? 'Deschis acum · închide la 02:00' : 'Închis acum · deschide la 11:00';
+
+      document.querySelectorAll('[data-open-dot]').forEach((dot) => {
+        dot.className = 'w-1.5 h-1.5 rounded-full ' + (isOpen ? 'bg-felt' : 'bg-fg3');
+      });
+      document.querySelectorAll('[data-open-status]').forEach((el) => {
+        el.textContent = label;
+      });
+    }
+
+    function renderHeroNextEvent(sortedAll) {
+      const box = document.getElementById('hero-next-event');
+      if (!box) return;
+      const today = todayIsoBucharest();
+      const next = sortedAll.find((ev) => (ev.date || '') >= today);
+
+      if (!next) {
+        box.innerHTML = '<span class="text-sm text-fg2">Niciun concurs anunțat încă. Întreabă la bar.</span>';
+        return;
+      }
+
+      box.innerHTML = `
+        ${renderBallGraphic(next.gameType)}
+        <a href="#concursuri" class="min-w-0 group">
+          <span class="block text-sm font-medium text-fg truncate group-hover:text-felt transition-colors">${escapeHtml(next.title || 'Concurs Friends Room')}</span>
+          <span class="block text-xs text-fg2 tabular">${escapeHtml(formatDateRo(next.date))}${next.time ? ' · ' + escapeHtml(next.time) : ''}</span>
+        </a>`;
+    }
+
     function translateFirebaseError(code) {
       switch (code) {
         case 'auth/invalid-email':
@@ -457,144 +1233,174 @@
         case 'auth/firebase-app-check-token-is-invalid':
           return 'Verificarea de securitate App Check a eșuat. Reîncarcă pagina.';
         case 'PERMISSION_DENIED':
-          return 'Acces refuzat de regulile Realtime Database.';
+          return 'Acces refuzat de regulile Realtime Database (verifică UID-ul în Rules).';
         default:
           return 'Eroare la conectare. Verifică datele sau regulile Firebase.';
       }
     }
 
+    function isAdminRouteRequested() {
+      const hash = (window.location.hash || '').toLowerCase();
+      const search = (window.location.search || '').toLowerCase();
+      const path = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
+      return (
+        hash === '#admin' ||
+        hash.startsWith('#admin?') ||
+        /(?:^\?|&)admin(?:=|&|$)/.test(search) ||
+        path.endsWith('/admin')
+      );
+    }
+
+    function clearAdminRouteFromUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.hash.toLowerCase().startsWith('#admin')) {
+          url.hash = '';
+        }
+        if (url.searchParams.has('admin')) {
+          url.searchParams.delete('admin');
+        }
+        if (url.pathname.replace(/\/+$/, '').toLowerCase().endsWith('/admin')) {
+          url.pathname = url.pathname.replace(/\/admin\/?$/i, '/');
+        }
+        window.history.replaceState({}, document.title, url.toString());
+      } catch (e) {}
+    }
+
     let tournamentsState = [];
+    let hasLoadedTournaments = false;
+    let activeFilter = 'Toate';
     let pendingDeleteId = null;
     let currentAdminUser = null;
+    let onLogoutCleanup = null;
 
-    const loginScreen = document.getElementById('login-screen');
-    const adminDashboard = document.getElementById('admin-dashboard');
-    const loginForm = document.getElementById('admin-login-form');
-    const loginError = document.getElementById('login-error-msg');
-    const loginSubmitBtn = document.getElementById('login-submit-btn');
-    const userInput = document.getElementById('login-identifier');
-    const passInput = document.getElementById('login-password');
+    function isAdminAuthenticated() {
+      return Boolean(currentAdminUser);
+    }
 
-    // Protecție încercări greșite
-    const LOCKOUT_STORAGE_KEY = 'fr_admin_login_guard';
-    let lockoutTimer = null;
-
-    function getLockoutState() {
-      try {
-        const raw = localStorage.getItem(LOCKOUT_STORAGE_KEY);
-        if (!raw) return { fails: 0, lockUntil: 0, penaltyStep: 0 };
-        const parsed = JSON.parse(raw);
-        return {
-          fails: Number(parsed.fails) || 0,
-          lockUntil: Number(parsed.lockUntil) || 0,
-          penaltyStep: Number(parsed.penaltyStep) || 0
-        };
-      } catch (e) {
-        return { fails: 0, lockUntil: 0, penaltyStep: 0 };
+    function setFirebaseConnectionStatus(connected, customText) {
+      const dot = document.getElementById('firebase-status-dot');
+      const text = document.getElementById('firebase-status-text');
+      if (!dot || !text) return;
+      if (connected) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-ok';
+        text.textContent = customText || 'Conectat la Firebase Realtime Database';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#E57373]';
+        text.textContent = customText || 'Eroare conexiune Realtime Database';
       }
     }
 
-    function saveLockoutState(state) {
-      try { localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
+    function renderTournaments() {
+      const loadingBox = document.getElementById('tournaments-loading');
+      const grid = document.getElementById('tournaments-grid');
+      const emptyBox = document.getElementById('tournaments-empty');
+      const loggedIn = isAdminAuthenticated();
 
-    function clearLockoutState() {
-      try { localStorage.removeItem(LOCKOUT_STORAGE_KEY); } catch (e) {}
-      if (lockoutTimer) {
-        clearInterval(lockoutTimer);
-        lockoutTimer = null;
+      if (!hasLoadedTournaments && SHOW_PUBLIC_TOURNAMENTS) {
+        if (loadingBox) loadingBox.classList.remove('hidden');
+        grid.classList.add('hidden');
+        emptyBox.classList.add('hidden');
+        return;
       }
-    }
 
-    function updateLockoutUI() {
-      const state = getLockoutState();
-      const now = Date.now();
-      if (state.lockUntil > now) {
-        const remainingSec = Math.ceil((state.lockUntil - now) / 1000);
-        loginSubmitBtn.disabled = true;
-        loginSubmitBtn.textContent = `Blocat (${remainingSec}s)`;
-        loginError.textContent = `Prea multe încercări greșite. Mai așteaptă ${remainingSec} secunde.`;
-        loginError.classList.remove('hidden');
+      if (loadingBox) loadingBox.classList.add('hidden');
 
-        if (!lockoutTimer) {
-          lockoutTimer = setInterval(() => {
-            const current = getLockoutState();
-            if (current.lockUntil <= Date.now()) {
-              clearInterval(lockoutTimer);
-              lockoutTimer = null;
-              loginSubmitBtn.disabled = false;
-              loginSubmitBtn.textContent = 'Intră în panou';
-              loginError.classList.add('hidden');
-            } else {
-              const sec = Math.ceil((current.lockUntil - Date.now()) / 1000);
-              loginSubmitBtn.textContent = `Blocat (${sec}s)`;
-              loginError.textContent = `Prea multe încercări greșite. Mai așteaptă ${sec} secunde.`;
-            }
-          }, 500);
-        }
-        return true;
-      }
-      return false;
-    }
-
-    updateLockoutUI();
-
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (updateLockoutUI()) return;
-
-      loginError.classList.add('hidden');
-      const emailVal = userInput.value.trim();
-      const passVal = passInput.value;
-
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = 'Se verifică...';
-      try {
-        await setPersistence(firebaseAuth, browserSessionPersistence);
-        await signInWithEmailAndPassword(firebaseAuth, emailVal, passVal);
-        clearLockoutState();
-        passInput.value = '';
-      } catch (err) {
-        const state = getLockoutState();
-        const nextFails = state.fails + 1;
-        if (nextFails >= 3) {
-          const nextStep = state.penaltyStep + 1;
-          const durationMs = 30000 * Math.pow(2, nextStep - 1);
-          saveLockoutState({
-            fails: 0,
-            lockUntil: Date.now() + durationMs,
-            penaltyStep: nextStep
-          });
-          updateLockoutUI();
-        } else {
-          saveLockoutState({
-            fails: nextFails,
-            lockUntil: 0,
-            penaltyStep: state.penaltyStep
-          });
-          const remainingTries = 3 - nextFails;
-          loginError.textContent = `${translateFirebaseError(err.code)} (Mai ai ${remainingTries} ${remainingTries === 1 ? 'încercare' : 'încercări'}.)`;
-          loginError.classList.remove('hidden');
-          loginSubmitBtn.disabled = false;
-          loginSubmitBtn.textContent = 'Intră în panou';
-        }
-      }
-    });
-
-    const tournamentsRef = ref(firebaseRtdb, 'tournaments');
-
-    function renderAdminList() {
-      const listEl = document.getElementById('admin-tournaments-list');
-      const countEl = document.getElementById('admin-tournaments-count');
-      const seedBtn = document.getElementById('seed-demo-btn');
-
-      const sortedAll = tournamentsState.slice().sort((a, b) =>
+      const sorted = tournamentsState.slice().sort((a, b) =>
         `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`)
       );
 
+      const visible = SHOW_PUBLIC_TOURNAMENTS ? sorted : [];
+      const filtered = activeFilter === 'Toate'
+        ? visible
+        : visible.filter((item) => (item.gameType || 'Bila 8') === activeFilter);
+
+      const filtersEl = document.getElementById('tournament-filters');
+      if (filtersEl) filtersEl.classList.toggle('hidden', !visible.length);
+
+      const emptyTitle = document.getElementById('tournaments-empty-title');
+      if (emptyTitle) {
+        emptyTitle.textContent = visible.length
+          ? 'Nu sunt concursuri programate la această categorie momentan'
+          : 'Nu sunt concursuri programate momentan';
+      }
+
+      if (!filtered.length) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.innerHTML = filtered.map((ev) => {
+          const gameType = ev.gameType || 'Bila 8';
+          const title = ev.title || 'Concurs Friends Room';
+          const safeLink = normalizeExternalUrl(ev.externalLink);
+          const isConfirming = pendingDeleteId === ev.id;
+
+          const adminCardControls = loggedIn
+            ? `<div class="mt-4 pt-3 border-t border-line flex items-center justify-between gap-2">
+                <button type="button" data-edit-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-line bg-canvas hover:border-line2 text-xs font-medium text-fg transition-colors">
+                  Editează
+                </button>
+                <div class="flex items-center gap-1.5">
+                  ${isConfirming
+                    ? `<button type="button" data-confirm-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg bg-[#7A2828] hover:bg-[#963232] text-xs font-semibold text-fg transition-colors">Da, șterge</button>
+                       <button type="button" data-cancel-delete="1" class="px-2.5 py-1.5 rounded-lg border border-line bg-canvas text-xs text-fg2 hover:text-fg">Nu</button>`
+                    : `<button type="button" data-delete-id="${escapeHtml(ev.id)}" class="px-3 py-1.5 rounded-lg border border-[#5B2323] bg-[#5B2323]/25 hover:bg-[#5B2323] text-xs font-medium text-[#F2B8B5] hover:text-white transition-colors">Șterge concursul</button>`}
+                </div>
+              </div>`
+            : '';
+
+          return `
+            <article class="p-5 sm:p-6 rounded-xl bg-panel border border-line hover:border-felt/40 transition-colors flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="inline-flex items-center gap-2">
+                    ${renderBallGraphic(gameType)}
+                    <span class="text-sm text-fg2">${escapeHtml(gameType)}</span>
+                  </div>
+                  <span class="text-xs text-fg2 tabular">
+                    ${escapeHtml(formatDateRo(ev.date))}${ev.time ? ' · ' + escapeHtml(ev.time) : ''}
+                  </span>
+                </div>
+
+                <h3 class="text-lg font-medium text-fg leading-snug mb-2">
+                  ${escapeHtml(title)}
+                </h3>
+
+                ${ev.description
+                  ? `<p class="text-sm text-fg2 leading-relaxed mb-5">${escapeHtml(ev.description)}</p>`
+                  : `<p class="text-sm text-fg3 mb-5">Detalii disponibile la bar</p>`}
+              </div>
+
+              <div>
+                <div class="pt-4 border-t border-line flex items-center justify-end">
+                  ${safeLink
+                    ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-felt hover:text-felt-hi transition-colors">Înscriere și detalii →</a>`
+                    : `<a href="#contact" class="text-sm text-fg2 hover:text-fg transition-colors">Info la club →</a>`}
+                </div>
+                ${adminCardControls}
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      renderHeroNextEvent(visible);
+      renderAdminList(sorted);
+    }
+
+    function renderAdminList(sortedAll) {
+      const listEl = document.getElementById('admin-tournaments-list');
+      const countEl = document.getElementById('admin-tournaments-count');
+      const seedBtn = document.getElementById('seed-demo-btn');
+      if (!listEl || !countEl) return;
+
       countEl.textContent = String(sortedAll.length);
-      if (sortedAll.length === 0) seedBtn.classList.remove('hidden');
-      else seedBtn.classList.add('hidden');
+      if (seedBtn) {
+        if (sortedAll.length === 0) seedBtn.classList.remove('hidden');
+        else seedBtn.classList.add('hidden');
+      }
 
       if (!sortedAll.length) {
         listEl.innerHTML = '<p class="text-sm text-fg2">Nu există concursuri publicate momentan. Poți adăuga unul din formular sau poți apăsa „+ Adaugă exemple”.</p>';
@@ -603,15 +1409,17 @@
 
       listEl.innerHTML = sortedAll.map((ev) => {
         const isConfirming = pendingDeleteId === ev.id;
+        const gameType = ev.gameType || 'Bila 8';
+        const title = ev.title || 'Concurs Friends Room';
         return `
           <div class="p-4 rounded-lg bg-canvas border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 text-xs text-fg2 mb-1">
-                <span class="text-fg font-medium">${escapeHtml(ev.gameType || 'Bila 8')}</span>
+                <span class="text-fg font-medium">${escapeHtml(gameType)}</span>
                 <span>•</span>
                 <span>${escapeHtml(formatDateRo(ev.date))}${ev.time ? ' (' + escapeHtml(ev.time) + ')' : ''}</span>
               </div>
-              <h4 class="text-sm font-semibold text-fg">${escapeHtml(ev.title || 'Concurs Friends Room')}</h4>
+              <h4 class="text-sm font-semibold text-fg">${escapeHtml(title)}</h4>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -627,215 +1435,468 @@
       }).join('');
     }
 
-    const tournamentForm = document.getElementById('tournament-form');
-    const editingIdInput = document.getElementById('editing-event-id');
-    const formPanelTitle = document.getElementById('form-panel-title');
-    const submitTournamentBtn = document.getElementById('submit-tournament-btn');
-    const cancelEditBtn = document.getElementById('cancel-edit-btn');
-    const formFeedbackMsg = document.getElementById('form-feedback-msg');
+    function syncAdminUI() {
+      const loggedIn = isAdminAuthenticated();
+      const panel = document.getElementById('admin-panel');
+      const footerAdminControls = document.getElementById('footer-admin-controls');
 
-    function showFormFeedback(msg, isError = false) {
-      formFeedbackMsg.textContent = msg;
-      formFeedbackMsg.className = isError ? 'text-xs text-[#E57373]' : 'text-xs text-ok';
-      formFeedbackMsg.classList.remove('hidden');
-      setTimeout(() => formFeedbackMsg.classList.add('hidden'), 4500);
-    }
-
-    function resetTournamentForm() {
-      editingIdInput.value = '';
-      tournamentForm.reset();
-      document.getElementById('event-type').value = 'Bila 9';
-      document.getElementById('event-time').value = '18:00';
-      formPanelTitle.textContent = 'Adaugă un concurs nou';
-      submitTournamentBtn.textContent = 'Publică concursul';
-      cancelEditBtn.classList.add('hidden');
-    }
-
-    cancelEditBtn.addEventListener('click', resetTournamentForm);
-
-    tournamentForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentAdminUser) return;
-
-      const rawLink = document.getElementById('event-link').value.trim();
-      let normalizedLink = '';
-      if (rawLink) {
-        normalizedLink = normalizeExternalUrl(rawLink);
-        if (!normalizedLink) {
-          showFormFeedback('Link-ul introdus nu este valid (folosește https://...).', true);
-          return;
-        }
-      }
-
-      const payload = {
-        title: document.getElementById('event-title').value.trim(),
-        gameType: document.getElementById('event-type').value,
-        date: document.getElementById('event-date').value,
-        time: document.getElementById('event-time').value,
-        externalLink: normalizedLink,
-        description: document.getElementById('event-description').value.trim()
-      };
-
-      if (!payload.title || !payload.date || !payload.time) return;
-
-      const editId = editingIdInput.value;
-      submitTournamentBtn.disabled = true;
-      submitTournamentBtn.textContent = 'Se salvează...';
-
-      try {
-        if (editId) {
-          await update(ref(firebaseRtdb, `tournaments/${editId}`), payload);
-          showFormFeedback('Concursul a fost actualizat.');
-        } else {
-          await push(tournamentsRef, { ...payload, createdAt: serverTimestamp() });
-          showFormFeedback('Concursul a fost publicat live.');
-        }
-        resetTournamentForm();
-      } catch (err) {
-        showFormFeedback(translateFirebaseError(err.code), true);
-      } finally {
-        submitTournamentBtn.disabled = false;
-        submitTournamentBtn.textContent = editingIdInput.value ? 'Salvează modificările' : 'Publică concursul';
-      }
-    });
-
-    const seedDemoBtn = document.getElementById('seed-demo-btn');
-    seedDemoBtn.addEventListener('click', async () => {
-      if (!currentAdminUser || seedDemoBtn.disabled) return;
-      seedDemoBtn.disabled = true;
-      seedDemoBtn.textContent = 'Se adaugă...';
-      try {
-        for (const item of DEFAULT_TOURNAMENTS) {
-          await push(tournamentsRef, { ...item, createdAt: serverTimestamp() });
-        }
-        showFormFeedback('Concursurile demonstrative au fost adăugate.');
-      } catch (err) {
-        showFormFeedback(translateFirebaseError(err.code), true);
-      } finally {
-        seedDemoBtn.disabled = false;
-        seedDemoBtn.textContent = '+ Adaugă exemple';
-      }
-    });
-
-    document.getElementById('admin-tournaments-list').addEventListener('click', async (e) => {
-      if (!currentAdminUser) return;
-      const target = e.target.closest('button');
-      if (!target) return;
-
-      const editId = target.getAttribute('data-edit-id');
-      if (editId) {
-        pendingDeleteId = null;
-        const item = tournamentsState.find((ev) => ev.id === editId);
-        if (item) {
-          editingIdInput.value = item.id;
-          document.getElementById('event-title').value = item.title || '';
-          document.getElementById('event-type').value = item.gameType || 'Bila 9';
-          document.getElementById('event-date').value = item.date || '';
-          document.getElementById('event-time').value = item.time || '18:00';
-          document.getElementById('event-link').value = item.externalLink || '';
-          document.getElementById('event-description').value = item.description || '';
-          formPanelTitle.textContent = 'Editează concursul';
-          submitTournamentBtn.textContent = 'Salvează modificările';
-          cancelEditBtn.classList.remove('hidden');
-          renderAdminList();
-          tournamentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        return;
-      }
-
-      const deleteId = target.getAttribute('data-delete-id');
-      if (deleteId) {
-        pendingDeleteId = deleteId;
-        renderAdminList();
-        return;
-      }
-
-      if (target.getAttribute('data-cancel-delete')) {
-        pendingDeleteId = null;
-        renderAdminList();
-        return;
-      }
-
-      const confirmDeleteId = target.getAttribute('data-confirm-delete-id');
-      if (confirmDeleteId) {
-        target.disabled = true;
-        pendingDeleteId = null;
-        try {
-          await remove(ref(firebaseRtdb, `tournaments/${confirmDeleteId}`));
-          if (editingIdInput.value === confirmDeleteId) resetTournamentForm();
-        } catch (err) {
-          showFormFeedback(translateFirebaseError(err.code), true);
-        }
-      }
-    });
-
-    const changePasswordForm = document.getElementById('change-password-form');
-    const changePasswordBtn = document.getElementById('change-password-btn');
-    changePasswordForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!firebaseAuth.currentUser || changePasswordBtn.disabled) return;
-      const newPassInput = document.getElementById('new-admin-password');
-      const msgEl = document.getElementById('password-change-msg');
-      const newPass = newPassInput.value;
-
-      if (!newPass || newPass.length < 6) {
-        msgEl.textContent = 'Minim 6 caractere.';
-        return;
-      }
-
-      changePasswordBtn.disabled = true;
-      changePasswordBtn.textContent = 'Se salvează...';
-      try {
-        await updatePassword(firebaseAuth.currentUser, newPass);
-        newPassInput.value = '';
-        msgEl.textContent = 'Parola a fost actualizată.';
-      } catch (err) {
-        msgEl.textContent = translateFirebaseError(err.code);
-      } finally {
-        changePasswordBtn.disabled = false;
-        changePasswordBtn.textContent = 'Actualizează parola';
-      }
-      setTimeout(() => { msgEl.textContent = ''; }, 4000);
-    });
-
-    document.getElementById('admin-logout-btn').addEventListener('click', async () => {
-      pendingDeleteId = null;
-      resetTournamentForm();
-      await signOut(firebaseAuth);
-    });
-
-    onAuthStateChanged(firebaseAuth, (user) => {
-      currentAdminUser = user;
-      if (user) {
-        loginScreen.classList.add('hidden');
-        adminDashboard.classList.remove('hidden');
+      if (loggedIn) {
+        panel.classList.remove('hidden');
+        if (footerAdminControls) footerAdminControls.classList.remove('hidden');
       } else {
-        adminDashboard.classList.add('hidden');
-        loginScreen.classList.remove('hidden');
-        if (!updateLockoutUI()) {
+        panel.classList.add('hidden');
+        if (footerAdminControls) footerAdminControls.classList.add('hidden');
+      }
+
+      renderTournaments();
+    }
+
+    async function performAdminLogout() {
+      pendingDeleteId = null;
+      if (typeof onLogoutCleanup === 'function') onLogoutCleanup();
+      clearAdminRouteFromUrl();
+      await signOut(firebaseAuth);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const tournamentsRef = ref(firebaseRtdb, 'tournaments');
+
+    async function createTournament(data) {
+      await push(tournamentsRef, {
+        ...data,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    async function editTournament(id, data) {
+      await update(ref(firebaseRtdb, `tournaments/${id}`), data);
+    }
+
+    async function removeTournament(id) {
+      await remove(ref(firebaseRtdb, `tournaments/${id}`));
+    }
+
+    function initAppUI() {
+      renderOpenStatus();
+      renderTournaments();
+      setInterval(renderOpenStatus, 60 * 1000);
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      mobileToggle.addEventListener('click', () => {
+        setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'Toate';
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'filter-btn h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors'
+              : 'filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors';
+          });
+          renderTournaments();
+        });
+      });
+
+      const loginModal = document.getElementById('admin-login-modal');
+      const closeModalBtn = document.getElementById('close-login-modal-btn');
+      const loginForm = document.getElementById('admin-login-form');
+      const loginError = document.getElementById('login-error-msg');
+      const loginSubmitBtn = document.getElementById('login-submit-btn');
+      const userInput = document.getElementById('login-identifier');
+
+      const LOCKOUT_STORAGE_KEY = 'fr_admin_login_guard';
+      let lockoutTimer = null;
+
+      function getLockoutState() {
+        try {
+          const raw = localStorage.getItem(LOCKOUT_STORAGE_KEY);
+          if (!raw) return { fails: 0, lockUntil: 0, penaltyStep: 0 };
+          const parsed = JSON.parse(raw);
+          return {
+            fails: Number(parsed.fails) || 0,
+            lockUntil: Number(parsed.lockUntil) || 0,
+            penaltyStep: Number(parsed.penaltyStep) || 0
+          };
+        } catch (e) {
+          return { fails: 0, lockUntil: 0, penaltyStep: 0 };
+        }
+      }
+
+      function saveLockoutState(state) {
+        try {
+          localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function clearLockoutState() {
+        try {
+          localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+        } catch (e) {}
+        if (lockoutTimer) {
+          clearInterval(lockoutTimer);
+          lockoutTimer = null;
+        }
+      }
+
+      function updateLockoutUI() {
+        const state = getLockoutState();
+        const now = Date.now();
+        if (state.lockUntil > now) {
+          const remainingSec = Math.ceil((state.lockUntil - now) / 1000);
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.textContent = `Blocat (${remainingSec}s)`;
+          loginError.textContent = `Prea multe încercări greșite. Mai așteaptă ${remainingSec} secunde.`;
+          loginError.classList.remove('hidden');
+
+          if (!lockoutTimer) {
+            lockoutTimer = setInterval(() => {
+              const current = getLockoutState();
+              if (current.lockUntil <= Date.now()) {
+                clearInterval(lockoutTimer);
+                lockoutTimer = null;
+                loginSubmitBtn.disabled = false;
+                loginSubmitBtn.textContent = 'Intră în panou';
+                loginError.classList.add('hidden');
+              } else {
+                const sec = Math.ceil((current.lockUntil - Date.now()) / 1000);
+                loginSubmitBtn.textContent = `Blocat (${sec}s)`;
+                loginError.textContent = `Prea multe încercări greșite. Mai așteaptă ${sec} secunde.`;
+              }
+            }, 500);
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function openLoginModal() {
+        loginError.classList.add('hidden');
+        loginModal.classList.remove('hidden');
+        const isLocked = updateLockoutUI();
+        if (!isLocked) {
           loginSubmitBtn.disabled = false;
           loginSubmitBtn.textContent = 'Intră în panou';
         }
-        userInput.focus();
+        const passInput = document.getElementById('login-password');
+        if (passInput) {
+          passInput.value = '';
+          setTimeout(() => userInput.focus(), 50);
+        }
       }
-    });
 
-    onValue(
-      tournamentsRef,
-      (snapshot) => {
-        document.getElementById('firebase-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-ok';
-        document.getElementById('firebase-status-text').textContent = 'Conectat la Firebase Realtime Database';
-        const val = snapshot.val();
-        tournamentsState = val
-          ? Object.keys(val).map((key) => ({ id: key, ...val[key] }))
-          : [];
-        renderAdminList();
-      },
-      () => {
-        document.getElementById('firebase-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-[#E57373]';
-        document.getElementById('firebase-status-text').textContent = 'Eroare conexiune Realtime Database';
+      function closeLoginModal(cleanUrl = true) {
+        loginModal.classList.add('hidden');
+        if (cleanUrl) clearAdminRouteFromUrl();
       }
-    );
+
+      function handleAdminUrlAccess() {
+        if (!isAdminRouteRequested()) return;
+        if (isAdminAuthenticated()) {
+          clearAdminRouteFromUrl();
+          document.getElementById('admin-panel')?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openLoginModal();
+        }
+      }
+
+      window.addEventListener('hashchange', handleAdminUrlAccess);
+      window.addEventListener('popstate', handleAdminUrlAccess);
+
+      closeModalBtn.addEventListener('click', () => closeLoginModal(true));
+      loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal) closeLoginModal(true);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) closeLoginModal(true);
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (updateLockoutUI()) return;
+
+        loginError.classList.add('hidden');
+        const emailVal = userInput.value.trim();
+        const passVal = document.getElementById('login-password').value;
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Se verifică...';
+        try {
+          await setPersistence(firebaseAuth, browserSessionPersistence);
+          await signInWithEmailAndPassword(firebaseAuth, emailVal, passVal);
+          clearLockoutState();
+          closeLoginModal(true);
+          setTimeout(() => {
+            document.getElementById('admin-panel')?.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        } catch (err) {
+          const state = getLockoutState();
+          const nextFails = state.fails + 1;
+          if (nextFails >= 3) {
+            const nextStep = state.penaltyStep + 1;
+            const durationMs = 30000 * Math.pow(2, nextStep - 1);
+            saveLockoutState({
+              fails: 0,
+              lockUntil: Date.now() + durationMs,
+              penaltyStep: nextStep
+            });
+            updateLockoutUI();
+          } else {
+            saveLockoutState({
+              fails: nextFails,
+              lockUntil: 0,
+              penaltyStep: state.penaltyStep
+            });
+            const remainingTries = 3 - nextFails;
+            loginError.textContent = `${translateFirebaseError(err.code)} (Mai ai ${remainingTries} ${remainingTries === 1 ? 'încercare' : 'încercări'} înainte de blocare temporară.)`;
+            loginError.classList.remove('hidden');
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.textContent = 'Intră în panou';
+          }
+        }
+      });
+
+      document.getElementById('admin-logout-btn')?.addEventListener('click', performAdminLogout);
+      document.getElementById('nav-logout-btn')?.addEventListener('click', performAdminLogout);
+
+      const tournamentForm = document.getElementById('tournament-form');
+      const editingIdInput = document.getElementById('editing-event-id');
+      const formPanelTitle = document.getElementById('form-panel-title');
+      const submitTournamentBtn = document.getElementById('submit-tournament-btn');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const formFeedbackMsg = document.getElementById('form-feedback-msg');
+
+      function showFormFeedback(msg, isError = false) {
+        formFeedbackMsg.textContent = msg;
+        formFeedbackMsg.className = isError
+          ? 'text-xs text-[#E57373]'
+          : 'text-xs text-ok';
+        formFeedbackMsg.classList.remove('hidden');
+        setTimeout(() => formFeedbackMsg.classList.add('hidden'), 4500);
+      }
+
+      function resetTournamentForm() {
+        editingIdInput.value = '';
+        tournamentForm.reset();
+        document.getElementById('event-type').value = 'Bila 9';
+        document.getElementById('event-time').value = '18:00';
+        formPanelTitle.textContent = 'Adaugă un concurs nou';
+        submitTournamentBtn.textContent = 'Publică concursul';
+        cancelEditBtn.classList.add('hidden');
+      }
+
+      onLogoutCleanup = resetTournamentForm;
+      cancelEditBtn.addEventListener('click', resetTournamentForm);
+
+      tournamentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdminAuthenticated()) return;
+
+        const rawLink = document.getElementById('event-link').value.trim();
+        let normalizedLink = '';
+        if (rawLink) {
+          normalizedLink = normalizeExternalUrl(rawLink);
+          if (!normalizedLink) {
+            showFormFeedback('Link-ul introdus nu este valid. Folosește o adresă web completă (ex: https://...).', true);
+            return;
+          }
+        }
+
+        const payload = {
+          title: document.getElementById('event-title').value.trim(),
+          gameType: document.getElementById('event-type').value,
+          date: document.getElementById('event-date').value,
+          time: document.getElementById('event-time').value,
+          externalLink: normalizedLink,
+          description: document.getElementById('event-description').value.trim()
+        };
+
+        if (!payload.title || !payload.date || !payload.time) return;
+
+        const editId = editingIdInput.value;
+        submitTournamentBtn.disabled = true;
+        submitTournamentBtn.textContent = 'Se salvează...';
+
+        try {
+          if (editId) {
+            await editTournament(editId, payload);
+            showFormFeedback('Concursul a fost actualizat în Realtime Database.');
+          } else {
+            await createTournament(payload);
+            showFormFeedback('Concursul a fost publicat live.');
+          }
+          resetTournamentForm();
+        } catch (err) {
+          console.error(err);
+          showFormFeedback(translateFirebaseError(err.code), true);
+        } finally {
+          submitTournamentBtn.disabled = false;
+          submitTournamentBtn.textContent = editingIdInput.value ? 'Salvează modificările' : 'Publică concursul';
+        }
+      });
+
+      const seedDemoBtn = document.getElementById('seed-demo-btn');
+      seedDemoBtn?.addEventListener('click', async () => {
+        if (!isAdminAuthenticated() || seedDemoBtn.disabled) return;
+        seedDemoBtn.disabled = true;
+        const originalText = seedDemoBtn.textContent;
+        seedDemoBtn.textContent = 'Se adaugă...';
+        try {
+          for (const item of DEFAULT_TOURNAMENTS) {
+            await createTournament(item);
+          }
+          showFormFeedback('Concursurile demonstrative au fost adăugate.');
+        } catch (err) {
+          showFormFeedback(translateFirebaseError(err.code), true);
+        } finally {
+          seedDemoBtn.disabled = false;
+          seedDemoBtn.textContent = originalText;
+        }
+      });
+
+      async function handleTournamentActionClick(e) {
+        if (!isAdminAuthenticated()) return;
+        const target = e.target.closest('button');
+        if (!target) return;
+
+        const editId = target.getAttribute('data-edit-id');
+        if (editId) {
+          pendingDeleteId = null;
+          const item = tournamentsState.find((ev) => ev.id === editId);
+          if (item) {
+            editingIdInput.value = item.id;
+            document.getElementById('event-title').value = item.title || '';
+            document.getElementById('event-type').value = item.gameType || 'Bila 9';
+            document.getElementById('event-date').value = item.date || '';
+            document.getElementById('event-time').value = item.time || '18:00';
+            document.getElementById('event-link').value = item.externalLink || '';
+            document.getElementById('event-description').value = item.description || '';
+            formPanelTitle.textContent = 'Editează concursul';
+            submitTournamentBtn.textContent = 'Salvează modificările';
+            cancelEditBtn.classList.remove('hidden');
+            renderTournaments();
+            tournamentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        const deleteId = target.getAttribute('data-delete-id');
+        if (deleteId) {
+          pendingDeleteId = deleteId;
+          renderTournaments();
+          return;
+        }
+
+        if (target.getAttribute('data-cancel-delete')) {
+          pendingDeleteId = null;
+          renderTournaments();
+          return;
+        }
+
+        const confirmDeleteId = target.getAttribute('data-confirm-delete-id');
+        if (confirmDeleteId) {
+          target.disabled = true;
+          pendingDeleteId = null;
+          try {
+            await removeTournament(confirmDeleteId);
+            if (editingIdInput.value === confirmDeleteId) resetTournamentForm();
+          } catch (err) {
+            showFormFeedback(translateFirebaseError(err.code), true);
+          }
+        }
+      }
+
+      document.getElementById('tournaments-grid').addEventListener('click', handleTournamentActionClick);
+      document.getElementById('admin-tournaments-list').addEventListener('click', handleTournamentActionClick);
+
+      const changePasswordForm = document.getElementById('change-password-form');
+      const changePasswordBtn = document.getElementById('change-password-btn');
+      changePasswordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdminAuthenticated() || !firebaseAuth.currentUser || changePasswordBtn.disabled) return;
+        const newPassInput = document.getElementById('new-admin-password');
+        const msgEl = document.getElementById('password-change-msg');
+        const newPass = newPassInput.value;
+
+        if (!newPass || newPass.length < 6) {
+          msgEl.textContent = 'Minim 6 caractere.';
+          return;
+        }
+
+        changePasswordBtn.disabled = true;
+        const originalBtnText = changePasswordBtn.textContent;
+        changePasswordBtn.textContent = 'Se salvează...';
+
+        try {
+          await updatePassword(firebaseAuth.currentUser, newPass);
+          newPassInput.value = '';
+          msgEl.textContent = 'Parola Firebase a fost actualizată.';
+        } catch (err) {
+          msgEl.textContent = translateFirebaseError(err.code);
+        } finally {
+          changePasswordBtn.disabled = false;
+          changePasswordBtn.textContent = originalBtnText;
+        }
+        setTimeout(() => { msgEl.textContent = ''; }, 4000);
+      });
+
+      let initialAuthChecked = false;
+      onAuthStateChanged(firebaseAuth, (user) => {
+        currentAdminUser = user;
+        syncAdminUI();
+        if (!initialAuthChecked) {
+          initialAuthChecked = true;
+          handleAdminUrlAccess();
+        }
+      });
+
+      onValue(
+        tournamentsRef,
+        (snapshot) => {
+          hasLoadedTournaments = true;
+          setFirebaseConnectionStatus(true);
+          const val = snapshot.val();
+          if (!val) {
+            tournamentsState = [];
+          } else {
+            tournamentsState = Object.keys(val).map((key) => ({
+              id: key,
+              ...val[key]
+            }));
+          }
+          renderTournaments();
+        },
+        (error) => {
+          hasLoadedTournaments = true;
+          console.error('Eroare citire Realtime Database:', error);
+          setFirebaseConnectionStatus(false, 'Eroare citire Realtime Database');
+          renderTournaments();
+        }
+      );
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAppUI);
+    } else {
+      initAppUI();
+    }
   </script>
 </body>
 </html>
