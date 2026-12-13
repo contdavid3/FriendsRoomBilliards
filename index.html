@@ -520,8 +520,7 @@
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      transition: transform 1050ms var(--ease-in-out);
-      will-change: transform;
+      transition: transform 700ms var(--ease-in-out);
     }
     .prism-face {
       position: absolute;
@@ -584,49 +583,12 @@
       background: #000;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 1050ms var(--ease-in-out);
+      transition: opacity 700ms var(--ease-in-out);
     }
     .prism-face.is-leaving .prism-shade { opacity: 0.65; }
     .prism-face.is-entering .prism-shade { opacity: 0; }
     .prism-face.is-waiting .prism-shade { opacity: 0.65; transition: none; }
 
-    .prism-pull {
-      position: fixed;
-      left: 50%;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(10, 15, 20, 0.85);
-      border: 1px solid #1E2B36;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      font-size: 13px;
-      color: #9AA9B6;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, 8px);
-      transition: opacity 160ms ease-out, transform 200ms var(--ease-out);
-    }
-    .prism-pull.is-down { bottom: 24px; }
-    .prism-pull.is-up { top: calc(var(--header-h, 64px) + 24px); transform: translate(-50%, -8px); }
-    .prism-pull.is-active { opacity: 1; transform: translate(-50%, 0); }
-    .prism-pull-track {
-      width: 140px;
-      height: 3px;
-      border-radius: 2px;
-      background: #1E2B36;
-      overflow: hidden;
-    }
-    .prism-pull-fill {
-      height: 100%;
-      background: #33A8DD;
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
     .prism-nav {
       position: fixed;
       right: 20px;
@@ -2620,34 +2582,48 @@
       var animating = false;
       var cooling = false;
       var lastWheel = 0;
-      var DURATION = 1050;
+      var DURATION = 700;
 
       function layout() {
         var headerH = header ? header.offsetHeight : 64;
         root.style.setProperty('--header-h', headerH + 'px');
         h = axis === 'x' ? stage.clientHeight : stage.clientWidth;
-        faces.forEach(function (f, i) {
-          f.el.style.transform = axis === 'x'
-            ? 'rotateX(' + (-90 * i) + 'deg) translateZ(' + (h / 2) + 'px)'
-            : 'rotateY(' + (90 * i) + 'deg) translateZ(' + (h / 2) + 'px)';
-        });
+        if (!animating && !(drag && drag.mode === 'h')) flatten();
+      }
+
+      // Fețele se așază în 3D doar cât timp se rotesc, și doar relativ la fața de pornire
+      // (vecina la ±90°). În repaus totul e plat, fără transformări, ca textul să rămână clar.
+      function faceT(rel) {
+        return axis === 'x'
+          ? 'rotateX(' + (-90 * rel) + 'deg) translateZ(' + (h / 2) + 'px)'
+          : 'rotateY(' + (90 * rel) + 'deg) translateZ(' + (h / 2) + 'px)';
+      }
+      // p poate fi și fracționar (în timpul glisării cu degetul)
+      function prismT(p) {
+        return axis === 'x'
+          ? 'translateZ(' + (-h / 2) + 'px) rotateX(' + (90 * p) + 'deg)'
+          : 'translateZ(' + (-h / 2) + 'px) rotateY(' + (-90 * p) + 'deg)';
+      }
+      function arm(base, lo, hi) {
         prism.style.transition = 'none';
-        setPrism(current);
+        faces.forEach(function (f, i) {
+          f.el.style.transform = (i >= lo && i <= hi) ? faceT(i - base) : 'none';
+        });
+        prism.style.transform = prismT(0);
+        prism.offsetHeight;
+        prism.style.transition = '';
+      }
+      function flatten() {
+        prism.style.transition = 'none';
+        prism.style.transform = 'none';
+        faces.forEach(function (f) { f.el.style.transform = 'none'; });
         prism.offsetHeight;
         prism.style.transition = '';
       }
 
-      // index poate fi și fracționar (în timpul glisării cu degetul)
-      function setPrism(index) {
-        prism.style.transform = axis === 'x'
-          ? 'translateZ(' + (-h / 2) + 'px) rotateX(' + (90 * index) + 'deg)'
-          : 'translateZ(' + (-h / 2) + 'px) rotateY(' + (-90 * index) + 'deg)';
-      }
-
-      function setVisible(from, to) {
-        var lo = Math.min(from, to), hi = Math.max(from, to);
+      function setVisible(a, b, c) {
         faces.forEach(function (f, i) {
-          f.el.style.visibility = (i >= lo && i <= hi) ? 'visible' : 'hidden';
+          f.el.style.visibility = (i === a || i === b || i === c) ? 'visible' : 'hidden';
         });
       }
 
@@ -2679,6 +2655,13 @@
         else if (axis === 'x') next.scroller.scrollTop = dir > 0 ? 0 : next.scroller.scrollHeight;
 
         animating = true;
+        // chiar și la un salt peste mai multe pagini, rotirea e un singur sfert de tură spre ținta
+        if (!opts.fromDrag) {
+          arm(from, from, from);
+          faces[index].el.style.transform = faceT(dir);
+        } else {
+          faces[index].el.style.transform = faceT(dir);
+        }
         setVisible(from, index);
         faces.forEach(function (f) { f.el.classList.remove('is-leaving', 'is-entering', 'is-waiting'); });
         next.el.classList.add('is-waiting');
@@ -2687,22 +2670,22 @@
         next.el.classList.add('is-entering');
         faces[from].el.classList.add('is-leaving');
 
-        var steps = Math.abs(index - from);
-        var duration = opts.fromDrag ? 520 : DURATION + (steps - 1) * 250;
+        var duration = opts.fromDrag ? 420 : DURATION;
         prism.style.transitionDuration = duration + 'ms';
         current = index;
-        setPrism(index);
+        prism.style.transform = prismT(dir);
         updateNav();
         history.replaceState(null, '', '#' + next.section.id);
-        setTimeout(function () { revealFace(next); }, 350);
+        setTimeout(function () { revealFace(next); }, 200);
 
         setTimeout(function () {
           animating = false;
           cooling = true;
-          setVisible(index, index);
+          prism.style.transitionDuration = '';
+          flatten();
+          setVisible(index);
           faces.forEach(function (f) { f.el.classList.remove('is-leaving', 'is-entering'); });
           if (opts.target) scrollToTarget(next, opts.target);
-          prism.style.transitionDuration = '';
         }, duration + 30);
       }
 
@@ -2715,36 +2698,13 @@
       function atBottom(f) { return f.scroller.scrollTop + f.scroller.clientHeight >= f.scroller.scrollHeight - 2; }
       function atTop(f) { return f.scroller.scrollTop <= 1; }
 
-      // Rotița: derulezi în față; la capăt, un nou gest rotește paralelipipedul
-      // Indicatorul care se umple cât ții scroll la capătul paginii
-      var pullEl = document.createElement('div');
-      pullEl.className = 'prism-pull is-down';
-      pullEl.setAttribute('aria-hidden', 'true');
-      pullEl.innerHTML = '<span class="prism-pull-text"></span><span class="prism-pull-track"><span class="prism-pull-fill" style="display:block"></span></span>';
-      document.body.appendChild(pullEl);
-      var pullText = pullEl.querySelector('.prism-pull-text');
-      var pullFill = pullEl.querySelector('.prism-pull-fill');
-
-      var PULL_TIME = 600;     // cât trebuie ținut scroll-ul la capăt (ms)
-      var PULL_DISTANCE = 500; // și cât trebuie „împins” în total
+      // Rotița: derulezi în față; la capăt, mai ții puțin scroll-ul și paralelipipedul se rotește
+      var PULL_TIME = 250;     // cât trebuie ținut scroll-ul la capăt (ms)
+      var PULL_DISTANCE = 220; // și cât trebuie „împins” în total
       var pull = null;
       var pullResetTimer = null;
 
-      function resetPull() {
-        pull = null;
-        pullEl.classList.remove('is-active');
-        pullFill.style.transform = 'scaleX(0)';
-      }
-
-      function showPull(dir, progress) {
-        var target = faces[current + dir];
-        if (!target) return;
-        pullEl.classList.toggle('is-down', dir > 0);
-        pullEl.classList.toggle('is-up', dir < 0);
-        pullText.textContent = (dir > 0 ? 'Derulează în continuare pentru ' : 'Derulează în sus pentru ') + (labels[current + dir] || '');
-        pullEl.classList.add('is-active');
-        pullFill.style.transform = 'scaleX(' + Math.min(1, progress) + ')';
-      }
+      function resetPull() { pull = null; }
 
       stage.addEventListener('wheel', function (e) {
         if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
@@ -2773,7 +2733,6 @@
         pull.total += Math.min(delta, 160);
 
         var progress = Math.min((now - pull.start) / PULL_TIME, pull.total / PULL_DISTANCE);
-        showPull(dir, progress);
 
         clearTimeout(pullResetTimer);
         pullResetTimer = setTimeout(resetPull, 300);
@@ -2803,8 +2762,9 @@
             if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
             drag.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v';
             if (drag.mode === 'h') {
+              arm(current, current - 1, current + 1);
               prism.style.transition = 'none';
-              setVisible(Math.max(0, current - 1), Math.min(faces.length - 1, current + 1));
+              setVisible(current - 1, current, current + 1);
             }
           }
           if (drag.mode !== 'h') return;
@@ -2813,7 +2773,7 @@
           var atEdge = (dx > 0 && current === 0) || (dx < 0 && current === faces.length - 1);
           var eff = atEdge ? dx * 0.25 : dx;
           drag.dx = dx;
-          setPrism(current - eff / h);
+          prism.style.transform = prismT(-eff / h);
         }, { passive: false });
 
         function endDrag() {
@@ -2828,9 +2788,12 @@
           else if (d.dx > h * 0.22 || velocity > 0.45) target = current - 1;
           target = Math.max(0, Math.min(faces.length - 1, target));
           if (target === current) {
-            prism.style.transitionDuration = '420ms';
-            setPrism(current);
-            setTimeout(function () { setVisible(current, current); prism.style.transitionDuration = ''; }, 440);
+            prism.style.transitionDuration = '360ms';
+            prism.style.transform = prismT(0);
+            setTimeout(function () {
+              prism.style.transitionDuration = '';
+              if (!drag && !animating) { flatten(); setVisible(current); }
+            }, 380);
           } else {
             goTo(target, { fromDrag: true });
           }
