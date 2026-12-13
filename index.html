@@ -2,6 +2,16 @@
 <html lang="ro" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('fr-intro-seen')) root.classList.add('intro-playing');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A0F14" />
   <title>Friends Room Billiards Club | Biliard &amp; Darts Ploiești</title>
@@ -238,6 +248,257 @@
       filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.92) contrast(0.95);
     }
 
+    /* ---------- Animații ---------- */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* Intrarea din hero, o singură dată la încărcare, în cascadă */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+    }
+    .enter {
+      animation: rise 700ms var(--ease-out) both;
+      animation-delay: calc(80ms + var(--i, 0) * 70ms);
+    }
+
+    /* Bilele din cardul hero se rostogolesc la locul lor */
+    @keyframes roll-in {
+      from { opacity: 0; transform: translateX(-16px) rotate(-140deg); }
+    }
+    .roll-in {
+      animation: roll-in 700ms var(--ease-out) both;
+      animation-delay: calc(520ms + var(--i, 0) * 80ms);
+    }
+
+    /* Lovitura din fundal: bila albă merge pe linia de ochire și lovește triunghiul */
+    .shot-cue {
+      animation: shot-cue 1500ms var(--ease-out) 700ms both;
+    }
+    @keyframes shot-cue {
+      from { transform: translate(0, 0); }
+      to { transform: translate(546px, -44px); }
+    }
+    .shot-aim {
+      animation: shot-aim 1500ms var(--ease-out) 700ms both;
+    }
+    @keyframes shot-aim {
+      to { opacity: 0.35; }
+    }
+    .shot-ghost {
+      animation: shot-fade 300ms ease-out 1700ms both;
+    }
+    @keyframes shot-fade {
+      to { opacity: 0; }
+    }
+    .shot-apex {
+      animation: shot-apex 900ms var(--ease-out) 1720ms both;
+    }
+    @keyframes shot-apex {
+      to { transform: translate(22px, -2px); }
+    }
+    .hero-bg::before {
+      animation: lamp-on 1200ms ease-out both;
+    }
+    @keyframes lamp-on {
+      from { opacity: 0; }
+    }
+
+    /* Secțiunile apar ușor la derulare (doar când rulează JavaScript) */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Cardurile de concurs intră în cascadă, iar la filtrare doar se estompează */
+    .card-in {
+      animation: rise 500ms var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 60ms);
+    }
+
+    /* Apăsare pe butoane */
+    .press {
+      transition-property: color, background-color, border-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+    .press:active {
+      transform: scale(0.97);
+    }
+
+    /* Imaginile se apropie puțin la hover (doar pe calculator) */
+    .zoom-img img {
+      transition: transform 600ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .zoom-img:hover img { transform: scale(1.03); }
+      .ball-hover:hover .ball { transform: rotate(360deg); }
+    }
+    .ball-hover .ball {
+      transition: transform 600ms var(--ease-out);
+    }
+
+    /* Fereastra cu detaliile concursului */
+    #event-modal {
+      transition: opacity 200ms ease-out;
+    }
+    #event-modal > div {
+      transition: transform 240ms var(--ease-out), opacity 200ms ease-out;
+    }
+    #event-modal[data-state="closed"] {
+      opacity: 0;
+    }
+    #event-modal[data-state="closed"] > div {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    @media (max-width: 639px) {
+      #event-modal > div {
+        transition: transform 320ms var(--ease-drawer);
+      }
+      #event-modal[data-state="closed"] > div {
+        opacity: 1;
+        transform: translateY(100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enter, .card-in { animation-name: fade-only; }
+      .roll-in { animation-name: fade-only; }
+      .shot-cue, .shot-apex, .shot-aim, .shot-ghost { animation: none; }
+      .js [data-reveal] { transform: none; }
+      .zoom-img img, .ball-hover .ball { transition: none; }
+      #event-modal > div, #event-modal[data-state="closed"] > div { transform: none; }
+    }
+    @keyframes fade-only {
+      from { opacity: 0; }
+    }
+
+    /* ---------- Intro: bila 2 se rostogolește, apoi dezvăluie site-ul ---------- */
+    #intro {
+      display: none;
+    }
+    .intro-playing #intro {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      cursor: pointer;
+      /* plasă de siguranță: dacă scriptul nu rulează, introul dispare singur */
+      animation: intro-failsafe 0s linear 6s forwards;
+    }
+    @keyframes intro-failsafe {
+      to { visibility: hidden; }
+    }
+    .intro-playing body {
+      overflow: hidden;
+    }
+    .intro-playing .enter,
+    .intro-playing .roll-in,
+    .intro-playing .shot-cue,
+    .intro-playing .shot-aim,
+    .intro-playing .shot-ghost,
+    .intro-playing .shot-apex,
+    .intro-playing .hero-bg::before {
+      animation-play-state: paused;
+    }
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(51, 168, 221, 0.10), transparent 70%),
+        #0A0F14;
+    }
+    .intro-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--ball-size);
+      height: var(--ball-size);
+      margin: calc(var(--ball-size) / -2) 0 0 calc(var(--ball-size) / -2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 150vmax #0A0F14;
+      visibility: hidden;
+      will-change: transform;
+    }
+    #intro {
+      --ball-size: 120px;
+    }
+    @media (max-width: 639px) {
+      #intro { --ball-size: 96px; }
+    }
+    .intro-ball-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--ball-size);
+      height: var(--ball-size);
+      margin: calc(var(--ball-size) / -2) 0 0 calc(var(--ball-size) / -2);
+      will-change: transform;
+    }
+    .intro-shadow {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -14%;
+      height: 16%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+    }
+    .intro-ball {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #3AB0E6 0%, #2A97CF 55%, #17628C 100%);
+      box-shadow: inset -10px -14px 24px rgba(4, 22, 34, 0.55), 0 0 60px rgba(51, 168, 221, 0.25);
+    }
+    .intro-spot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46%;
+      height: 46%;
+      margin: -23% 0 0 -23%;
+      border-radius: 50%;
+      background: #F4F2EC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    .intro-spot span {
+      font: 600 calc(var(--ball-size) * 0.26) / 1 'Instrument Sans', system-ui, sans-serif;
+      color: #0E1A24;
+      transform: translateY(-2%);
+    }
+    .intro-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 28%),
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(3, 15, 24, 0.45) 100%);
+      pointer-events: none;
+    }
+    .intro-word {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + var(--ball-size) / 2 + 36px);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0;
+    }
+
     /* Bilele de biliard folosite la formate și concursuri */
     .ball {
       position: relative;
@@ -268,6 +529,114 @@
   </style>
 </head>
 <body class="bg-canvas text-fg selection:bg-felt/30 selection:text-fg">
+  <!-- Intro: rulează o singură dată pe sesiune; click sau orice tastă îl sare -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <div class="intro-ring"></div>
+    <div class="intro-ball-wrap">
+      <div class="intro-shadow"></div>
+      <div class="intro-ball">
+        <div class="intro-spot"><span>2</span></div>
+        <div class="intro-shine"></div>
+      </div>
+    </div>
+    <p class="intro-word">
+      <span class="block text-base font-medium text-fg">Friends Room</span>
+      <span class="block text-sm text-fg3 mt-1">Billiards Club · Ploiești</span>
+    </p>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var intro = document.getElementById('intro');
+      if (!intro) return;
+      if (!root.classList.contains('intro-playing') || !intro.animate) {
+        root.classList.remove('intro-playing');
+        intro.remove();
+        return;
+      }
+
+      var EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+      var EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
+      var wrap = intro.querySelector('.intro-ball-wrap');
+      var spot = intro.querySelector('.intro-spot');
+      var ring = intro.querySelector('.intro-ring');
+      var bg = intro.querySelector('.intro-bg');
+      var word = intro.querySelector('.intro-word');
+      var running = [];
+      var unveiled = false;
+      var unveilTimer;
+
+      // Bila intră din stânga și încetinește
+      var startX = -(window.innerWidth / 2 + 160);
+      running.push(wrap.animate(
+        [{ transform: 'translateX(' + startX + 'px)' }, { transform: 'translateX(0)' }],
+        { duration: 1600, easing: EASE_OUT, fill: 'both' }
+      ));
+
+      // Cercul cu „2” trece de trei ori peste bilă și se oprește în față
+      var off = 'translateX(-135%) scaleX(0.25)';
+      var mid = 'translateX(0) scaleX(1)';
+      var end = 'translateX(135%) scaleX(0.25)';
+      running.push(spot.animate([
+        { transform: off, offset: 0 },
+        { transform: mid, offset: 0.2 },
+        { transform: end, offset: 0.4 },
+        { transform: off, offset: 0.4001 },
+        { transform: mid, offset: 0.6 },
+        { transform: end, offset: 0.8 },
+        { transform: off, offset: 0.8001 },
+        { transform: mid, offset: 1 }
+      ], { duration: 1600, easing: EASE_OUT, fill: 'both' }));
+
+      running.push(word.animate(
+        [{ opacity: 0, transform: 'translate(-50%, 8px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }],
+        { duration: 600, delay: 900, easing: EASE_OUT, fill: 'both' }
+      ));
+
+      function finish() {
+        intro.remove();
+        try { sessionStorage.setItem('fr-intro-seen', '1'); } catch (e) {}
+      }
+
+      function unveil() {
+        if (unveiled) return;
+        unveiled = true;
+        clearTimeout(unveilTimer);
+        running.forEach(function (a) { a.finish(); });
+
+        // Site-ul începe să-și ruleze animațiile chiar în timp ce se deschide cercul
+        root.classList.remove('intro-playing');
+        intro.style.animation = 'none';
+        intro.style.display = 'block';
+        intro.style.position = 'fixed';
+        intro.style.inset = '0';
+        intro.style.zIndex = '100';
+        intro.style.pointerEvents = 'none';
+
+        bg.style.visibility = 'hidden';
+        ring.style.visibility = 'visible';
+
+        var diag = Math.hypot(window.innerWidth, window.innerHeight);
+        var scale = (diag / ring.offsetWidth) * 1.1;
+        var open = ring.animate(
+          [{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
+          { duration: 1000, easing: EASE_IN_OUT, fill: 'both' }
+        );
+        wrap.animate(
+          [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.35)', opacity: 0 }],
+          { duration: 450, easing: EASE_OUT, fill: 'both' }
+        );
+        word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'both' });
+        open.onfinish = finish;
+        setTimeout(finish, 1300);
+      }
+
+      unveilTimer = setTimeout(unveil, 2100);
+      intro.addEventListener('click', unveil);
+      window.addEventListener('keydown', unveil, { once: true });
+    })();
+  </script>
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-line">
@@ -359,7 +728,7 @@
           <path d="M45 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
           <path d="M1155 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
           <line x1="335" y1="70" x2="335" y2="570" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 8" />
-          <circle cx="865" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
+          <circle class="shot-apex" cx="865" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
           <circle cx="886.4" cy="307.7" r="12" stroke="currentColor" stroke-opacity=".75" />
           <circle cx="886.4" cy="332.3" r="12" stroke="currentColor" stroke-opacity=".75" />
           <circle cx="907.8" cy="295.4" r="12" stroke="currentColor" stroke-opacity=".75" />
@@ -374,33 +743,33 @@
           <circle cx="950.5" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
           <circle cx="950.5" cy="344.6" r="12" stroke="currentColor" stroke-opacity=".75" />
           <circle cx="950.5" cy="369.2" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="295" cy="366" r="12" fill="currentColor" fill-opacity=".5" />
-          <line x1="307" y1="365" x2="829.1" y2="322.9" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="2 7" stroke-linecap="round" />
-          <circle cx="841.1" cy="321.9" r="12" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4" />
+          <circle class="shot-cue" cx="295" cy="366" r="12" fill="currentColor" fill-opacity=".5" />
+          <line class="shot-aim" x1="307" y1="365" x2="829.1" y2="322.9" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="2 7" stroke-linecap="round" />
+          <circle class="shot-ghost" cx="841.1" cy="321.9" r="12" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4" />
         </svg>
       </div>
 
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-20 lg:pt-28">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-7">
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-fg leading-[1.05] mb-6">
+            <h1 style="--i:0" class="enter font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-fg leading-[1.05] mb-6">
               Club de biliard și darts în Ploiești
             </h1>
 
-            <p class="text-base sm:text-lg text-fg2 leading-relaxed max-w-xl mb-8">
+            <p style="--i:1" class="enter text-base sm:text-lg text-fg2 leading-relaxed max-w-xl mb-8">
               La <span class="text-fg">Friends Room</span> poți veni la joc liber cu prietenii, la antrenament sau la concursurile periodice de Bila 7, Bila 8, Bila 9 și Bila 10.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div style="--i:2" class="enter flex flex-wrap items-center gap-3">
               <a
                 href="#concursuri"
-                class="inline-flex items-center justify-center h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold transition-colors active:scale-[0.98]"
+                class="press inline-flex items-center justify-center h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold press"
               >
                 Concursuri programate
               </a>
               <a
                 href="#contact"
-                class="inline-flex items-center justify-center h-11 px-5 rounded-lg text-fg text-sm font-medium border border-line2 bg-canvas/60 hover:border-felt/60 hover:bg-felt/10 transition-colors"
+                class="press inline-flex items-center justify-center h-11 px-5 rounded-lg text-fg text-sm font-medium border border-line2 bg-canvas/60 hover:border-felt/60 hover:bg-felt/10 transition-colors"
               >
                 Cum ajungi la club
               </a>
@@ -408,7 +777,7 @@
           </div>
 
           <!-- Card „azi la club”: program live + următorul concurs din baza de date -->
-          <aside class="lg:col-span-5" aria-label="Azi la Friends Room">
+          <aside style="--i:3" class="enter lg:col-span-5" aria-label="Azi la Friends Room">
             <div class="rounded-2xl border border-line bg-panel/85 backdrop-blur-md overflow-hidden shadow-[0_24px_64px_rgba(2,8,14,0.5)]">
               <div class="px-5 pt-5 pb-4 flex items-center gap-3 border-b border-line">
                 <div class="w-9 h-9 rounded-lg overflow-hidden bg-black shrink-0">
@@ -437,10 +806,10 @@
                 <div class="px-5 py-4 flex items-center justify-between gap-4">
                   <dt class="text-sm text-fg2">Joc liber &amp; turnee</dt>
                   <dd class="flex items-center gap-1.5" aria-label="Bila 7, 8, 9 și 10">
-                    <span class="ball" style="--ball:#7A2430"><span>7</span></span>
-                    <span class="ball" style="--ball:#0B0C0D"><span>8</span></span>
-                    <span class="ball is-striped" style="--ball:#E0AE36"><span>9</span></span>
-                    <span class="ball is-striped" style="--ball:#2C5BA6"><span>10</span></span>
+                    <span class="roll-in inline-flex" style="--i:0"><span class="ball" style="--ball:#7A2430"><span>7</span></span></span>
+                    <span class="roll-in inline-flex" style="--i:1"><span class="ball" style="--ball:#0B0C0D"><span>8</span></span></span>
+                    <span class="roll-in inline-flex" style="--i:2"><span class="ball is-striped" style="--ball:#E0AE36"><span>9</span></span></span>
+                    <span class="roll-in inline-flex" style="--i:3"><span class="ball is-striped" style="--ball:#2C5BA6"><span>10</span></span></span>
                   </dd>
                 </div>
               </dl>
@@ -448,7 +817,7 @@
           </aside>
         </div>
 
-        <dl class="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-8 border-t border-line">
+        <dl style="--i:5" class="enter mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-8 border-t border-line">
           <div>
             <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Mese &amp; echipament</dt>
             <dd class="text-sm text-fg2 leading-relaxed">Postav schimbat periodic, bile de turneu și tacuri la dispoziție</dd>
@@ -472,7 +841,7 @@
     <!-- Club & Facilități -->
     <section id="club" class="py-16 sm:py-24 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
           <div>
             <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
               <span class="sight" aria-hidden="true"></span>
@@ -487,8 +856,8 @@
           </p>
         </div>
 
-        <div class="mt-8">
-          <div class="w-full h-[240px] sm:h-[400px] lg:h-[460px] rounded-xl overflow-hidden border border-line bg-panel">
+        <div data-reveal class="mt-8">
+          <div class="zoom-img w-full h-[240px] sm:h-[400px] lg:h-[460px] rounded-xl overflow-hidden border border-line bg-panel">
             <img
               src="imaginelounge.jpeg"
               data-base="imaginelounge"
@@ -501,7 +870,7 @@
         </div>
 
         <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-panel border border-line">
+          <div data-reveal class="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-panel border border-line">
             <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
               Mesele de biliard și condițiile de joc
             </h3>
@@ -513,7 +882,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-5 p-6 sm:p-8 rounded-xl bg-panel border border-line flex flex-col justify-between">
+          <div data-reveal style="--i:1" class="lg:col-span-5 p-6 sm:p-8 rounded-xl bg-panel border border-line flex flex-col justify-between">
             <div>
               <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
                 Bar, lounge și acces
@@ -535,8 +904,8 @@
     <section id="comunitate" class="py-16 sm:py-24 border-b border-line bg-canvas2">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-6">
-            <div class="w-full h-[240px] sm:h-[360px] rounded-xl overflow-hidden border border-line bg-panel">
+          <div data-reveal class="lg:col-span-6">
+            <div class="zoom-img w-full h-[240px] sm:h-[360px] rounded-xl overflow-hidden border border-line bg-panel">
               <img
                 src="masa10.jpeg"
                 data-base="masa10"
@@ -548,7 +917,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div data-reveal style="--i:1" class="lg:col-span-6">
             <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
               <span class="sight" aria-hidden="true"></span>
               Jucători &amp; turnee
@@ -596,7 +965,7 @@
     <section id="concursuri" class="py-16 sm:py-24 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div class="lg:col-span-4">
+          <div data-reveal class="lg:col-span-4">
             <div class="lg:sticky lg:top-24">
               <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
                 <span class="sight" aria-hidden="true"></span>
@@ -626,7 +995,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-8 flex flex-col">
+          <div data-reveal style="--i:1" class="lg:col-span-8 flex flex-col">
             <div id="tournaments-loading" class="p-8 rounded-xl bg-panel border border-line text-center">
               <p class="text-sm text-fg2">Se încarcă lista concursurilor…</p>
             </div>
@@ -843,7 +1212,7 @@
     <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-5">
+          <div data-reveal class="lg:col-span-5">
             <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
               <span class="sight" aria-hidden="true"></span>
               Unde ne găsești
@@ -893,7 +1262,7 @@
                   href="https://www.google.com/maps/place/Friends+Room+Billiards/@44.9406617,25.6789825,10z/data=!4m10!1m2!2m1!1sbilliards!3m6!1s0x40b249ded848c84d:0x36b24d03ace5e5cd!8m2!3d44.9406617!4d26.0248011!15sCgliaWxsaWFyZHNaCyIJYmlsbGlhcmRzkgEJcG9vbF9oYWxsmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJreFJsVXdUazFpUmxKTFdUQjRWR1Z1UlhkTVdFSlNWakJzZVV4VlJSQULgAQD6AQQIABBG!16s%2Fg%2F11z18h4gb7?hl=en_gb&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold transition-colors active:scale-[0.98]"
+                  class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold press"
                 >
                   <span>Deschide în Google Maps</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -904,7 +1273,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7">
+          <div data-reveal style="--i:1" class="lg:col-span-7">
             <div class="relative w-full h-[320px] sm:h-[420px] rounded-xl overflow-hidden border border-line bg-panel">
               <div class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-fg3" aria-hidden="true">
                 <span class="sight text-felt"></span>
@@ -976,6 +1345,7 @@
   <!-- Fereastră cu detaliile unui concurs -->
   <div
     id="event-modal"
+    data-state="closed"
     class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
@@ -1398,7 +1768,7 @@
       } else {
         emptyBox.classList.add('hidden');
         grid.classList.remove('hidden');
-        grid.innerHTML = filtered.map((ev) => {
+        grid.innerHTML = filtered.map((ev, index) => {
           const gameType = ev.gameType || 'Bila 8';
           const title = ev.title || 'Concurs Friends Room';
           const safeLink = normalizeExternalUrl(ev.externalLink);
@@ -1406,7 +1776,7 @@
 
 
           return `
-            <article class="p-5 sm:p-6 rounded-xl bg-panel border border-line hover:border-felt/40 transition-colors flex flex-col justify-between">
+            <article style="--i:${Math.min(index, 8)}" class="card-in ball-hover p-5 sm:p-6 rounded-xl bg-panel border border-line hover:border-felt/40 transition-colors flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-3 mb-4">
                   <div class="inline-flex items-center gap-2">
@@ -1556,8 +1926,8 @@
           activeFilter = btn.getAttribute('data-filter') || 'Toate';
           document.querySelectorAll('.filter-btn').forEach((b) => {
             b.className = b === btn
-              ? 'filter-btn h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors'
-              : 'filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors';
+              ? 'filter-btn press h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors'
+              : 'filter-btn press h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors';
           });
           renderTournaments();
         });
@@ -1849,15 +2219,24 @@
         }
 
         lastFocusBeforeEventModal = document.activeElement;
+        clearTimeout(eventModalTimer);
+        eventModal.dataset.state = 'closed';
         eventModal.classList.remove('hidden');
+        // pornește tranziția în cadrul următor, ca să aibă de unde să plece
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          eventModal.dataset.state = 'open';
+        }));
         document.body.style.overflow = 'hidden';
         document.getElementById('event-modal-close').focus();
       }
 
+      let eventModalTimer = null;
       function closeEventModal() {
-        if (!eventModal || eventModal.classList.contains('hidden')) return;
-        eventModal.classList.add('hidden');
+        if (!eventModal || eventModal.classList.contains('hidden') || eventModal.dataset.state === 'closed') return;
+        eventModal.dataset.state = 'closed';
         document.body.style.overflow = '';
+        clearTimeout(eventModalTimer);
+        eventModalTimer = setTimeout(() => eventModal.classList.add('hidden'), 320);
         if (lastFocusBeforeEventModal) lastFocusBeforeEventModal.focus();
       }
 
@@ -2000,6 +2379,27 @@
     } else {
       initAppUI();
     }
+  </script>
+  <!-- Apariția secțiunilor la derulare (separat de Firebase, ca să meargă oricum) -->
+  <script>
+    (function () {
+      function initReveal() {
+        const items = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        items.forEach((el) => observer.observe(el));
+      }
+      initReveal();
+    })();
   </script>
 </body>
 </html>
