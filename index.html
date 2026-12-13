@@ -499,6 +499,147 @@
       opacity: 0;
     }
 
+    /* ---------- Modul „paralelipiped”: fiecare secțiune e o față, scroll-ul rotește ---------- */
+    .prism-mode,
+    .prism-mode body {
+      height: 100%;
+      overflow: hidden;
+    }
+    .prism-stage {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: var(--header-h, 64px);
+      bottom: 0;
+      z-index: 10;
+      overflow: hidden;
+      perspective: 2000px;
+      background: #04070A;
+    }
+    .prism {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 1050ms var(--ease-in-out);
+      will-change: transform;
+    }
+    .prism-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #0A0F14;
+    }
+    .prism-scroll {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+    }
+    .prism-horizontal .prism-scroll {
+      touch-action: pan-y;
+    }
+    .prism-horizontal .prism-stage {
+      perspective: 1200px;
+    }
+    .prism-horizontal .prism-nav {
+      top: auto;
+      right: auto;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      flex-direction: row;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      background: rgba(10, 15, 20, 0.8);
+      border: 1px solid #1E2B36;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .prism-horizontal .prism-nav button {
+      height: 24px;
+      padding: 0 5px;
+    }
+    .prism-horizontal .prism-nav .label {
+      display: none;
+    }
+    .prism-horizontal .prism-inner {
+      padding-bottom: 56px;
+    }
+    .prism-inner {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .prism-inner > section {
+      border-bottom: 0;
+    }
+    .prism-inner > footer {
+      margin-top: auto;
+    }
+    /* umbra de pe fața care se întoarce, pentru adâncime */
+    .prism-shade {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1050ms var(--ease-in-out);
+    }
+    .prism-face.is-leaving .prism-shade { opacity: 0.65; }
+    .prism-face.is-entering .prism-shade { opacity: 0; }
+    .prism-face.is-waiting .prism-shade { opacity: 0.65; transition: none; }
+
+    .prism-nav {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      z-index: 30;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prism-nav button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      height: 28px;
+      padding: 0 6px;
+      color: #637382;
+      transition: color 160ms ease;
+    }
+    .prism-nav button .sight {
+      width: 8px;
+      height: 8px;
+      transition: transform 240ms var(--ease-out), background-color 160ms ease;
+    }
+    .prism-nav button[aria-current="true"] {
+      color: #33A8DD;
+    }
+    .prism-nav button[aria-current="true"] .sight {
+      transform: rotate(45deg) scale(1.35);
+    }
+    .prism-nav .label {
+      font-size: 13px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 160ms ease, transform 200ms var(--ease-out);
+    }
+    .prism-nav button:hover .label,
+    .prism-nav button:focus-visible .label {
+      opacity: 1;
+      transform: none;
+    }
+    .prism-nav button:hover { color: #EAF1F6; }
+
     /* Bilele de biliard folosite la formate și concursuri */
     .ball {
       position: relative;
@@ -2380,6 +2521,295 @@
       initAppUI();
     }
   </script>
+  <!-- Modul „paralelipiped”: pe calculator se rotește în jos (scroll), pe telefon spre stânga (glisare) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var ok = !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+               CSS.supports('transform-style', 'preserve-3d');
+      if (!ok) return;
+      // calculator cu mouse: axa X (sus/jos); telefon și tabletă: axa Y (dreapta/stânga)
+      var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
+      var axis = desktop ? 'x' : 'y';
+
+      var main = document.querySelector('main');
+      var footer = document.querySelector('body > footer');
+      var header = document.querySelector('body > header');
+      var sections = Array.prototype.filter.call(main.children, function (el) {
+        return el.tagName === 'SECTION' && el.id !== 'admin-panel';
+      });
+      if (sections.length < 2) return;
+
+      root.classList.add('prism-mode');
+      if (axis === 'y') root.classList.add('prism-horizontal');
+
+      var stage = document.createElement('div');
+      stage.className = 'prism-stage';
+      var prism = document.createElement('div');
+      prism.className = 'prism';
+      stage.appendChild(prism);
+
+      var faces = sections.map(function (section, i) {
+        var face = document.createElement('div');
+        face.className = 'prism-face';
+        face.dataset.face = i;
+        var scroller = document.createElement('div');
+        scroller.className = 'prism-scroll';
+        var inner = document.createElement('div');
+        inner.className = 'prism-inner';
+        inner.appendChild(section);
+        if (i === sections.length - 1 && footer) inner.appendChild(footer);
+        scroller.appendChild(inner);
+        var shade = document.createElement('div');
+        shade.className = 'prism-shade';
+        face.appendChild(scroller);
+        face.appendChild(shade);
+        prism.appendChild(face);
+        return { el: face, scroller: scroller, section: section };
+      });
+      main.appendChild(stage);
+
+      var labels = ['Acasă', 'Club', 'Comunitate', 'Concursuri', 'Contact'];
+      var nav = document.createElement('nav');
+      nav.className = 'prism-nav';
+      nav.setAttribute('aria-label', 'Secțiuni');
+      faces.forEach(function (f, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<span class="label">' + (labels[i] || f.section.id) + '</span><span class="sight" aria-hidden="true"></span>';
+        b.addEventListener('click', function () { goTo(i); });
+        nav.appendChild(b);
+      });
+      document.body.appendChild(nav);
+
+      var current = 0;
+      var h = 0;
+      var animating = false;
+      var cooling = false;
+      var lastWheel = 0;
+      var gesture = null;
+      var DURATION = 1050;
+
+      function layout() {
+        var headerH = header ? header.offsetHeight : 64;
+        root.style.setProperty('--header-h', headerH + 'px');
+        h = axis === 'x' ? stage.clientHeight : stage.clientWidth;
+        faces.forEach(function (f, i) {
+          f.el.style.transform = axis === 'x'
+            ? 'rotateX(' + (-90 * i) + 'deg) translateZ(' + (h / 2) + 'px)'
+            : 'rotateY(' + (90 * i) + 'deg) translateZ(' + (h / 2) + 'px)';
+        });
+        prism.style.transition = 'none';
+        setPrism(current);
+        prism.offsetHeight;
+        prism.style.transition = '';
+      }
+
+      // index poate fi și fracționar (în timpul glisării cu degetul)
+      function setPrism(index) {
+        prism.style.transform = axis === 'x'
+          ? 'translateZ(' + (-h / 2) + 'px) rotateX(' + (90 * index) + 'deg)'
+          : 'translateZ(' + (-h / 2) + 'px) rotateY(' + (-90 * index) + 'deg)';
+      }
+
+      function setVisible(from, to) {
+        var lo = Math.min(from, to), hi = Math.max(from, to);
+        faces.forEach(function (f, i) {
+          f.el.style.visibility = (i >= lo && i <= hi) ? 'visible' : 'hidden';
+        });
+      }
+
+      function revealFace(f) {
+        var items = f.el.querySelectorAll('[data-reveal]');
+        Array.prototype.forEach.call(items, function (el) { el.classList.add('is-visible'); });
+      }
+
+      function updateNav() {
+        Array.prototype.forEach.call(nav.children, function (b, i) {
+          b.setAttribute('aria-current', i === current ? 'true' : 'false');
+        });
+      }
+
+      function goTo(index, opts) {
+        opts = opts || {};
+        index = Math.max(0, Math.min(faces.length - 1, index));
+        if (index === current || animating) {
+          if (opts.target) scrollToTarget(faces[index], opts.target);
+          return;
+        }
+        var from = current;
+        var dir = index > from ? 1 : -1;
+        var next = faces[index];
+
+        // la coborâre intri în noua față de sus, la urcare de jos
+        // pe telefon fiecare față își păstrează poziția; pe calculator intri de sus sau de jos
+        if (opts.target) next.scroller.scrollTop = 0;
+        else if (axis === 'x') next.scroller.scrollTop = dir > 0 ? 0 : next.scroller.scrollHeight;
+
+        animating = true;
+        setVisible(from, index);
+        faces.forEach(function (f) { f.el.classList.remove('is-leaving', 'is-entering', 'is-waiting'); });
+        next.el.classList.add('is-waiting');
+        next.el.offsetHeight;
+        next.el.classList.remove('is-waiting');
+        next.el.classList.add('is-entering');
+        faces[from].el.classList.add('is-leaving');
+
+        var steps = Math.abs(index - from);
+        var duration = opts.fromDrag ? 520 : DURATION + (steps - 1) * 250;
+        prism.style.transitionDuration = duration + 'ms';
+        current = index;
+        setPrism(index);
+        updateNav();
+        history.replaceState(null, '', '#' + next.section.id);
+        setTimeout(function () { revealFace(next); }, 350);
+
+        setTimeout(function () {
+          animating = false;
+          cooling = true;
+          gesture = null;
+          setVisible(index, index);
+          faces.forEach(function (f) { f.el.classList.remove('is-leaving', 'is-entering'); });
+          if (opts.target) scrollToTarget(next, opts.target);
+          prism.style.transitionDuration = '';
+        }, duration + 30);
+      }
+
+      function scrollToTarget(face, target) {
+        if (target === face.section) return;
+        var top = target.getBoundingClientRect().top - face.scroller.getBoundingClientRect().top + face.scroller.scrollTop - 16;
+        face.scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+
+      function atBottom(f) { return f.scroller.scrollTop + f.scroller.clientHeight >= f.scroller.scrollHeight - 2; }
+      function atTop(f) { return f.scroller.scrollTop <= 1; }
+
+      // Rotița: derulezi în față; la capăt, un nou gest rotește paralelipipedul
+      stage.addEventListener('wheel', function (e) {
+        var now = performance.now();
+        var gap = now - lastWheel;
+        lastWheel = now;
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+
+        if (animating) { e.preventDefault(); return; }
+        if (cooling) {
+          if (gap < 200) { e.preventDefault(); return; }
+          cooling = false;
+        }
+
+        var f = faces[current];
+        // un gest nou începe după o pauză; rotim doar dacă gestul a început deja la capătul feței
+        if (gap >= 200 || !gesture) gesture = { bottom: atBottom(f), top: atTop(f) };
+        if (e.deltaY > 0 && atBottom(f)) {
+          e.preventDefault();
+          if (gesture.bottom) goTo(current + 1);
+        } else if (e.deltaY < 0 && atTop(f)) {
+          e.preventDefault();
+          if (gesture.top) goTo(current - 1);
+        }
+      }, { passive: false });
+
+      // Glisarea pe telefon: paralelipipedul urmează degetul, la eliberare se așază pe o față
+      if (axis === 'y') {
+        var drag = null;
+        stage.addEventListener('touchstart', function (e) {
+          if (animating || e.touches.length !== 1) return;
+          var t = e.touches[0];
+          drag = { x: t.clientX, y: t.clientY, t: performance.now(), dx: 0, mode: null };
+        }, { passive: true });
+
+        stage.addEventListener('touchmove', function (e) {
+          if (!drag) return;
+          var t = e.touches[0];
+          var dx = t.clientX - drag.x;
+          var dy = t.clientY - drag.y;
+          if (!drag.mode) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            drag.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v';
+            if (drag.mode === 'h') {
+              prism.style.transition = 'none';
+              setVisible(Math.max(0, current - 1), Math.min(faces.length - 1, current + 1));
+            }
+          }
+          if (drag.mode !== 'h') return;
+          e.preventDefault();
+          // la prima și la ultima față, rezistență (efect de elastic)
+          var atEdge = (dx > 0 && current === 0) || (dx < 0 && current === faces.length - 1);
+          var eff = atEdge ? dx * 0.25 : dx;
+          drag.dx = dx;
+          setPrism(current - eff / h);
+        }, { passive: false });
+
+        function endDrag() {
+          if (!drag) return;
+          var d = drag;
+          drag = null;
+          if (d.mode !== 'h') return;
+          prism.style.transition = '';
+          var velocity = d.dx / Math.max(1, performance.now() - d.t);
+          var target = current;
+          if (d.dx < -h * 0.22 || velocity < -0.45) target = current + 1;
+          else if (d.dx > h * 0.22 || velocity > 0.45) target = current - 1;
+          target = Math.max(0, Math.min(faces.length - 1, target));
+          if (target === current) {
+            prism.style.transitionDuration = '420ms';
+            setPrism(current);
+            setTimeout(function () { setVisible(current, current); prism.style.transitionDuration = ''; }, 440);
+          } else {
+            goTo(target, { fromDrag: true });
+          }
+        }
+        stage.addEventListener('touchend', endDrag);
+        stage.addEventListener('touchcancel', endDrag);
+      }
+
+      // Tastatura
+      window.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        if (document.querySelector('#event-modal:not(.hidden), #admin-login-modal:not(.hidden)')) return;
+        var f = faces[current];
+        var down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
+        var up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+        if (animating && (down || up)) { e.preventDefault(); return; }
+        if (down && atBottom(f)) { e.preventDefault(); goTo(current + 1); }
+        else if (up && atTop(f)) { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home' && e.ctrlKey) { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End' && e.ctrlKey) { e.preventDefault(); goTo(faces.length - 1); }
+      });
+
+      // Linkurile #ancoră (meniu, butoane, subsol) rotesc spre fața potrivită
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        var faceEl = target.closest('.prism-face');
+        if (!faceEl) return;
+        e.preventDefault();
+        goTo(Number(faceEl.dataset.face), { target: target });
+      });
+
+      window.addEventListener('resize', layout);
+
+      // Pornire: dacă adresa are #sectiune, începe direct de acolo
+      var start = 0;
+      var hash = decodeURIComponent((location.hash || '').slice(1));
+      if (hash) {
+        var el = document.getElementById(hash);
+        var fe = el && el.closest('.prism-face');
+        if (fe) start = Number(fe.dataset.face);
+      }
+      current = start;
+      layout();
+      setVisible(start, start);
+      updateNav();
+      revealFace(faces[start]);
+    })();
+  </script>
+
   <!-- Apariția secțiunilor la derulare (separat de Firebase, ca să meargă oricum) -->
   <script>
     (function () {
@@ -2398,6 +2828,7 @@
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
         items.forEach((el) => observer.observe(el));
       }
+      if (document.documentElement.classList.contains('prism-mode')) return;
       initReveal();
     })();
   </script>
