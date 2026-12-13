@@ -573,13 +573,9 @@
       min-height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
     .prism-inner > section {
-      border-bottom: 0;
-    }
-    .prism-inner > footer {
-      margin-top: auto;
+      flex: 1 0 auto;
     }
     /* umbra de pe fața care se întoarce, pentru adâncime */
     .prism-shade {
@@ -594,6 +590,43 @@
     .prism-face.is-entering .prism-shade { opacity: 0; }
     .prism-face.is-waiting .prism-shade { opacity: 0.65; transition: none; }
 
+    .prism-pull {
+      position: fixed;
+      left: 50%;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(10, 15, 20, 0.85);
+      border: 1px solid #1E2B36;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      color: #9AA9B6;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity 160ms ease-out, transform 200ms var(--ease-out);
+    }
+    .prism-pull.is-down { bottom: 24px; }
+    .prism-pull.is-up { top: calc(var(--header-h, 64px) + 24px); transform: translate(-50%, -8px); }
+    .prism-pull.is-active { opacity: 1; transform: translate(-50%, 0); }
+    .prism-pull-track {
+      width: 140px;
+      height: 3px;
+      border-radius: 2px;
+      background: #1E2B36;
+      overflow: hidden;
+    }
+    .prism-pull-fill {
+      height: 100%;
+      background: #33A8DD;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
     .prism-nav {
       position: fixed;
       right: 20px;
@@ -2529,7 +2562,7 @@
                CSS.supports('transform-style', 'preserve-3d');
       if (!ok) return;
       // calculator cu mouse: axa X (sus/jos); telefon și tabletă: axa Y (dreapta/stânga)
-      var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
+      var desktop = window.matchMedia('(min-width: 1024px) and (any-hover: hover)').matches;
       var axis = desktop ? 'x' : 'y';
 
       var main = document.querySelector('main');
@@ -2587,7 +2620,6 @@
       var animating = false;
       var cooling = false;
       var lastWheel = 0;
-      var gesture = null;
       var DURATION = 1050;
 
       function layout() {
@@ -2667,7 +2699,6 @@
         setTimeout(function () {
           animating = false;
           cooling = true;
-          gesture = null;
           setVisible(index, index);
           faces.forEach(function (f) { f.el.classList.remove('is-leaving', 'is-entering'); });
           if (opts.target) scrollToTarget(next, opts.target);
@@ -2685,27 +2716,72 @@
       function atTop(f) { return f.scroller.scrollTop <= 1; }
 
       // Rotița: derulezi în față; la capăt, un nou gest rotește paralelipipedul
+      // Indicatorul care se umple cât ții scroll la capătul paginii
+      var pullEl = document.createElement('div');
+      pullEl.className = 'prism-pull is-down';
+      pullEl.setAttribute('aria-hidden', 'true');
+      pullEl.innerHTML = '<span class="prism-pull-text"></span><span class="prism-pull-track"><span class="prism-pull-fill" style="display:block"></span></span>';
+      document.body.appendChild(pullEl);
+      var pullText = pullEl.querySelector('.prism-pull-text');
+      var pullFill = pullEl.querySelector('.prism-pull-fill');
+
+      var PULL_TIME = 600;     // cât trebuie ținut scroll-ul la capăt (ms)
+      var PULL_DISTANCE = 500; // și cât trebuie „împins” în total
+      var pull = null;
+      var pullResetTimer = null;
+
+      function resetPull() {
+        pull = null;
+        pullEl.classList.remove('is-active');
+        pullFill.style.transform = 'scaleX(0)';
+      }
+
+      function showPull(dir, progress) {
+        var target = faces[current + dir];
+        if (!target) return;
+        pullEl.classList.toggle('is-down', dir > 0);
+        pullEl.classList.toggle('is-up', dir < 0);
+        pullText.textContent = (dir > 0 ? 'Derulează în continuare pentru ' : 'Derulează în sus pentru ') + (labels[current + dir] || '');
+        pullEl.classList.add('is-active');
+        pullFill.style.transform = 'scaleX(' + Math.min(1, progress) + ')';
+      }
+
       stage.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
         var now = performance.now();
         var gap = now - lastWheel;
         lastWheel = now;
-        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
 
         if (animating) { e.preventDefault(); return; }
+        // după o rotație, ignor restul gestului (inerția touchpad-ului)
         if (cooling) {
-          if (gap < 200) { e.preventDefault(); return; }
+          if (gap < 250) { e.preventDefault(); return; }
           cooling = false;
         }
 
         var f = faces[current];
-        // un gest nou începe după o pauză; rotim doar dacă gestul a început deja la capătul feței
-        if (gap >= 200 || !gesture) gesture = { bottom: atBottom(f), top: atTop(f) };
-        if (e.deltaY > 0 && atBottom(f)) {
-          e.preventDefault();
-          if (gesture.bottom) goTo(current + 1);
-        } else if (e.deltaY < 0 && atTop(f)) {
-          e.preventDefault();
-          if (gesture.top) goTo(current - 1);
+        var dir = e.deltaY > 0 ? 1 : -1;
+        var atEdge = dir > 0 ? atBottom(f) : atTop(f);
+        if (!atEdge || !faces[current + dir]) {
+          if (pull) resetPull();
+          return; // derulare normală în pagină
+        }
+
+        e.preventDefault();
+        var delta = e.deltaMode === 1 ? Math.abs(e.deltaY) * 40 : Math.abs(e.deltaY);
+        if (!pull || pull.dir !== dir || gap > 260) pull = { dir: dir, start: now, total: 0 };
+        pull.total += Math.min(delta, 160);
+
+        var progress = Math.min((now - pull.start) / PULL_TIME, pull.total / PULL_DISTANCE);
+        showPull(dir, progress);
+
+        clearTimeout(pullResetTimer);
+        pullResetTimer = setTimeout(resetPull, 300);
+
+        if (progress >= 1) {
+          clearTimeout(pullResetTimer);
+          resetPull();
+          goTo(current + dir);
         }
       }, { passive: false });
 
