@@ -451,15 +451,14 @@
       bottom: -14%;
       height: 16%;
       border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+      display: none;
     }
     .intro-ball {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #3AB0E6 0%, #2A97CF 55%, #17628C 100%);
-      box-shadow: inset -10px -14px 24px rgba(4, 22, 34, 0.55), 0 0 60px rgba(51, 168, 221, 0.25);
+      background: #2A97CF;
     }
     .intro-spot {
       position: absolute;
@@ -480,15 +479,7 @@
       color: #0E1A24;
       transform: translateY(-2%);
     }
-    .intro-shine {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 28%),
-        radial-gradient(circle at 50% 50%, transparent 58%, rgba(3, 15, 24, 0.45) 100%);
-      pointer-events: none;
-    }
+    .intro-shine { display: none; }
     .intro-word {
       position: absolute;
       left: 50%;
@@ -647,18 +638,17 @@
       overflow: hidden;
       flex-shrink: 0;
       background: var(--ball);
-      box-shadow: inset -3px -4px 6px rgba(0, 0, 0, 0.35), inset 2px 2px 4px rgba(255, 255, 255, 0.18);
     }
     .ball.is-striped {
       background: linear-gradient(to bottom, #EDEAE2 0 22%, var(--ball) 22% 78%, #EDEAE2 78% 100%);
     }
     .ball > span {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 9999px;
       background: #F4F2EC;
       color: #111315;
-      font: 600 9px/15px 'Instrument Sans', system-ui, sans-serif;
+      font: 500 8px/14px 'Instrument Sans', system-ui, sans-serif;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
