@@ -13,7 +13,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A0F14" />
+  <meta name="theme-color" content="#0B0C0D" />
   <title>Friends Room Billiards Club | Biliard &amp; Darts Ploiești</title>
   <meta name="description" content="Club de biliard și darts în Ploiești. Mese de joc pentru Bila 7, Bila 8, Bila 9 și Bila 10, antrenament liber, bar și concursuri locale." />
   <meta name="robots" content="index, follow" />
@@ -59,31 +59,33 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
+        // fără colțuri rotunjite pe site; doar punctele de stare rămân rotunde
+        borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', full: '9999px' },
         extend: {
           colors: {
-            canvas: '#0A0F14',
-            canvas2: '#0D141B',
-            panel: '#111A22',
-            panel2: '#17222C',
-            line: '#1E2B36',
-            line2: '#2E4050',
-            fg: '#EAF1F6',
-            fg2: '#9AA9B6',
-            fg3: '#637382',
-            felt: '#33A8DD',
-            'felt-hi': '#5BBDEA',
+            canvas: '#111213',
+            canvas2: '#17181A',
+            panel: '#17181A',
+            panel2: '#202224',
+            line: '#2C2E31',
+            line2: '#45484B',
+            fg: '#F3F3F0',
+            fg2: '#B2B4B6',
+            fg3: '#8A8D90',
+            felt: '#1FB2FA',
+            'felt-hi': '#63C9FC',
             'felt-deep': '#0E3550',
             ok: '#3FA56F'
           },
           fontFamily: {
-            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Instrument Sans"', 'system-ui', 'sans-serif']
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            display: ['Archivo', 'system-ui', 'sans-serif']
           },
           transitionTimingFunction: {
             DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)'
@@ -133,24 +135,36 @@
   </script>
 
   <style>
+    /* ---------- Baza ---------- */
     :root {
       color-scheme: dark;
+      --bg: #111213;
+      --bg2: #17181A;
+      --linie: #2C2E31;
+      --text: #F3F3F0;
+      --text2: #B2B4B6;
+      --text3: #8A8D90;
+      --postav: #1FB2FA;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --margine: 20px;
     }
+    @media (min-width: 640px) { :root { --margine: 32px; } }
+    @media (min-width: 1024px) { :root { --margine: max(48px, calc((100vw - 1280px) / 2)); } }
 
     body {
-      background-color: #0A0F14;
-      color: #EAF1F6;
-      font-family: 'Instrument Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Archivo', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
     :focus-visible {
-      outline: 2px solid #33A8DD;
+      outline: 2px solid var(--postav);
       outline-offset: 2px;
     }
 
@@ -160,222 +174,589 @@
       position: relative;
     }
 
-    input[type="date"]::-webkit-calendar-picker-indicator,
-    input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-      opacity: 0.6;
-      cursor: pointer;
-      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #3A3C3F; }
+
+    /* ---------- Text ---------- */
+    .titlu-mare,
+    .titlu {
+      font-stretch: 116%;
+      font-weight: 600;
+      text-wrap: balance;
+      margin: 0;
+    }
+    .titlu-mare {
+      font-size: clamp(38px, 5vw, 76px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .titlu {
+      font-size: clamp(32px, 3.6vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+    }
+    .supratitlu {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text2);
+    }
+    .subtitlu {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .paragraf {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--text2);
+      max-width: 60ch;
+      margin: 0;
+    }
+    .paragraf + .paragraf { margin-top: 16px; }
+    .nota { font-size: 14px; line-height: 22px; color: var(--text2); }
+
+    /* Numărul formatului, ca numerele vopsite pe colțul meselor din club */
+    .numar {
+      font-stretch: 100%;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.8;
+      font-variant-numeric: lining-nums;
+      color: var(--text);
     }
 
-    input[type="date"]::-webkit-calendar-picker-indicator:hover,
-    input[type="time"]::-webkit-calendar-picker-indicator:hover {
-      opacity: 1;
+    /* ---------- Butoane și linkuri ---------- */
+    .buton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 24px;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--postav);
+      color: #0B0C0D;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0A0F14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E2B36;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2E4050;
-    }
-
-    /* Fundal hero: lumina lămpii peste o masă văzută de sus */
-    .hero-bg {
+    .buton { position: relative; isolation: isolate; overflow: hidden; }
+    .buton::before {
+      content: '';
       position: absolute;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-      color: #33A8DD;
+      background: #F3F3F0;
+      transform: translateY(101%);
+      transition: transform 260ms var(--ease-out);
     }
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: -360px;
-      width: 1280px;
-      height: 820px;
-      transform: translateX(-50%);
-      background: radial-gradient(closest-side, rgba(51, 168, 221, 0.17), rgba(51, 168, 221, 0.05) 60%, transparent);
-    }
-    .hero-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(154, 211, 240, 0.09) 1px, transparent 1px);
-      background-size: 24px 24px;
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
-    }
-    .hero-table {
-      position: absolute;
-      left: 50%;
-      top: 40px;
-      width: max(1240px, 100%);
-      transform: translateX(-50%);
-      opacity: 0.2;
-      stroke-width: 1.25;
-      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-      mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-    }
-    @media (max-width: 767px) {
-      .hero-table { width: 980px; top: 24px; opacity: 0.16; }
-    }
-
-    /* Reperul în formă de romb de pe manta, folosit ca marcaj */
-    .sight {
+    .buton:active { transform: scale(0.97); }
+    .link {
       display: inline-block;
-      width: 0.4em;
-      height: 0.4em;
-      min-width: 6px;
-      min-height: 6px;
-      border-radius: 1px;
-      background: currentColor;
-      transform: rotate(45deg);
-      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text);
+      position: relative;
+      padding-bottom: 4px;
     }
-
-    /* Harta în ton cu site-ul (inversare care păstrează culorile reperelor) */
-    .map-dark {
-      filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.92) contrast(0.95);
+    .link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--postav);
     }
-
-    /* ---------- Animații ---------- */
-    :root {
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
-    /* Intrarea din hero, o singură dată la încărcare, în cascadă */
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
-    }
-    .enter {
-      animation: rise 700ms var(--ease-out) both;
-      animation-delay: calc(80ms + var(--i, 0) * 70ms);
-    }
-
-    /* Bilele din cardul hero se rostogolesc la locul lor */
-    @keyframes roll-in {
-      from { opacity: 0; transform: translateX(-16px) rotate(-140deg); }
-    }
-    .roll-in {
-      animation: roll-in 700ms var(--ease-out) both;
-      animation-delay: calc(520ms + var(--i, 0) * 80ms);
-    }
-
-    /* Lovitura din fundal: bila albă merge pe linia de ochire și lovește triunghiul */
-    .shot-cue {
-      animation: shot-cue 1500ms var(--ease-out) 700ms both;
-    }
-    @keyframes shot-cue {
-      from { transform: translate(0, 0); }
-      to { transform: translate(546px, -44px); }
-    }
-    .shot-aim {
-      animation: shot-aim 1500ms var(--ease-out) 700ms both;
-    }
-    @keyframes shot-aim {
-      to { opacity: 0.35; }
-    }
-    .shot-ghost {
-      animation: shot-fade 300ms ease-out 1700ms both;
-    }
-    @keyframes shot-fade {
-      to { opacity: 0; }
-    }
-    .shot-apex {
-      animation: shot-apex 900ms var(--ease-out) 1720ms both;
-    }
-    @keyframes shot-apex {
-      to { transform: translate(22px, -2px); }
-    }
-    .hero-bg::before {
-      animation: lamp-on 1200ms ease-out both;
-    }
-    @keyframes lamp-on {
-      from { opacity: 0; }
-    }
-
-    /* Secțiunile apar ușor la derulare (doar când rulează JavaScript) */
-    .js [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-      transition-delay: calc(var(--i, 0) * 80ms);
-    }
-    .js [data-reveal].is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Cardurile de concurs intră în cascadă, iar la filtrare doar se estompează */
-    .card-in {
-      animation: rise 500ms var(--ease-out) both;
-      animation-delay: calc(var(--i, 0) * 60ms);
-    }
-
-    /* Apăsare pe butoane */
-    .press {
-      transition-property: color, background-color, border-color, transform;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-    .press:active {
-      transform: scale(0.97);
-    }
-
-    /* Imaginile se apropie puțin la hover (doar pe calculator) */
-    .zoom-img img {
-      transition: transform 600ms var(--ease-out);
+    @keyframes linie-noua {
+      0% { transform: scaleX(1); transform-origin: 100% 50%; }
+      45% { transform: scaleX(0); transform-origin: 100% 50%; }
+      46% { transform: scaleX(0); transform-origin: 0 50%; }
+      100% { transform: scaleX(1); transform-origin: 0 50%; }
     }
     @media (hover: hover) and (pointer: fine) {
-      .zoom-img:hover img { transform: scale(1.03); }
-      .ball-hover:hover .ball { transform: rotate(360deg); }
+      .buton:hover::before { transform: none; }
+      .link:hover::after { animation: linie-noua 520ms var(--ease-in-out); }
     }
-    .ball-hover .ball {
-      transition: transform 600ms var(--ease-out);
+
+    /* ---------- Antet ---------- */
+    .antet {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0B0C0D;
+    }
+    .antet-rand {
+      height: 64px;
+      padding: 0 var(--margine);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .sigla { display: flex; align-items: center; gap: 12px; }
+    .sigla-semn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+      flex-shrink: 0;
+      mix-blend-mode: screen;
+    }
+    /* din logo.jpeg se vede doar triunghiul */
+    .sigla-semn img {
+      position: absolute;
+      max-width: none;
+      width: 120px;
+      height: 120px;
+      left: -41.5px;
+      top: -27.5px;
+    }
+    .sigla-nume { display: block; font-size: 16px; line-height: 20px; font-weight: 600; }
+    .sigla-loc { display: block; font-size: 13px; line-height: 16px; color: var(--text3); }
+    .meniu { position: relative; display: none; gap: 32px; }
+    .meniu a {
+      position: relative;
+      font-size: 15px;
+      line-height: 64px;
+      color: var(--text2);
+      transition: color 160ms var(--ease-out);
+    }
+    .meniu a:hover,
+    .meniu a[aria-current="true"] { color: var(--text); }
+    .meniu-linie {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100px;
+      height: 3px;
+      background: var(--postav);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-in-out);
+    }
+    .meniu-buton {
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .meniu-mobil { padding: 8px var(--margine) 20px; border-top: 1px solid var(--linie); }
+    .meniu-mobil a {
+      display: block;
+      padding: 12px 0;
+      font-size: 18px;
+      line-height: 24px;
+      border-bottom: 1px solid var(--linie);
+    }
+    .meniu-mobil a:last-child { border-bottom: 0; }
+    @media (min-width: 860px) {
+      .meniu { display: flex; }
+      .meniu-buton, .meniu-mobil { display: none; }
+    }
+
+    /* ---------- Acasă: colțul unei mese din club ---------- */
+    #acasa { display: flex; flex-direction: column; }
+    .masa { position: relative; }
+    .masa-foto {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+    }
+    .masa-scena { position: relative; height: 240px; overflow: hidden; }
+    .masa-bile,
+    .masa-tac { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .masa-maner {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      visibility: hidden;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .masa-maner.gata { visibility: visible; }
+    .masa-maner:active { cursor: grabbing; }
+    .masa-indiciu {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 14px;
+      line-height: 24px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #0B0C0D;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease-out;
+    }
+    .masa-indiciu.arata { opacity: 1; transition-delay: 500ms; }
+    .masa-text { padding: 32px var(--margine) 40px; }
+    .masa-text .paragraf { margin: 20px 0 28px; }
+    .masa-butoane { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+    @media (hover: hover) and (pointer: fine) { .masa-text .buton:hover { color: #0B0C0D; } }
+    @media (min-width: 860px) {
+      .masa {
+        flex: 1 0 auto;
+        min-height: clamp(440px, 58vh, 720px);
+        display: flex;
+        align-items: center;
+        background: var(--postav);
+        overflow: hidden;
+      }
+      .masa-scena { position: absolute; inset: 0; height: auto; overflow: visible; }
+      .masa-text {
+        position: relative;
+        width: 100%;
+        padding: 116px var(--margine) 48px 42%;
+        color: #0B0C0D;
+      }
+      .masa-text .paragraf { color: #0B0C0D; font-size: 18px; line-height: 28px; max-width: 48ch; font-weight: 500; }
+      .masa-text .buton { background: #0B0C0D; color: var(--text); }
+      .masa-text .link { color: #0B0C0D; }
+      .masa-text .link::after { background: currentColor; }
+      .masa-text h1, .masa-text .paragraf { position: relative; z-index: 1; }
+      .masa-butoane { position: relative; z-index: 3; width: fit-content; }
+      .masa-text :focus-visible { outline-color: #0B0C0D; }
+    }
+
+    .azi {
+      display: grid;
+      grid-template-columns: 1fr;
+      padding: 0 var(--margine);
+      background: #0B0C0D;
+    }
+    .azi > div { padding: 16px 0; border-top: 1px solid var(--linie); }
+    .azi dt { font-size: 14px; line-height: 20px; color: var(--text3); margin-bottom: 4px; }
+    .azi dd { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--text); margin: 0; }
+    .azi a:hover { color: var(--postav); }
+    .azi a span { display: block; }
+    .azi .azi-data { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text2); }
+    @media (min-width: 640px) { .azi { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+    @media (min-width: 860px) {
+      .azi { grid-template-columns: 1.2fr 0.8fr 1.4fr 1fr; padding-block: 24px; }
+      .azi > div { padding: 0; border-top: 0; }
+    }
+
+    .pe-scurt {
+      display: grid;
+      gap: 20px 32px;
+      padding: 32px var(--margine) 40px;
+    }
+    .pe-scurt dt { font-size: 15px; line-height: 24px; font-weight: 600; }
+    .pe-scurt dd { margin: 0; font-size: 14px; line-height: 22px; color: var(--text2); max-width: 34ch; text-wrap: balance; }
+    @media (min-width: 640px) { .pe-scurt { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 860px) { .pe-scurt { grid-template-columns: 1.2fr 0.8fr 1.4fr 1fr; } }
+
+    /* ---------- Club ---------- */
+    #club { display: flex; flex-direction: column; }
+    .foto-lata {
+      position: relative;
+      flex: 1 0 clamp(240px, 50vh, 640px);
+      min-height: 240px;
+      overflow: hidden;
+      background: #0B0C0D;
+    }
+    .foto-lata img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+    }
+    /* lămpile: aceeași poză, luminată doar în jurul mesei */
+    .intuneric,
+    .lampa { position: absolute; inset: 0; }
+    .intuneric { background: #050607; opacity: 0; }
+    .lampa { background: url('imaginelounge.jpeg') 50% 45% / cover; opacity: 0; }
+    .lampa-1 {
+      -webkit-mask-image: radial-gradient(ellipse 48% 78% at 54% 58%, #000 45%, transparent);
+      mask-image: radial-gradient(ellipse 48% 78% at 54% 58%, #000 45%, transparent);
+    }
+    .lampa-2 {
+      -webkit-mask-image: radial-gradient(ellipse 30% 46% at 84% 36%, #000 40%, transparent);
+      mask-image: radial-gradient(ellipse 30% 46% at 84% 36%, #000 40%, transparent);
+    }
+    .club-text {
+      display: grid;
+      gap: 32px 48px;
+      padding: 40px var(--margine) 64px;
+    }
+    .club-text .paragraf { font-size: 15px; line-height: 24px; }
+    .club-program { margin-top: 16px; font-size: 15px; line-height: 24px; color: var(--text2); }
+    .club-program span { color: var(--text); font-weight: 500; }
+    @media (min-width: 860px) {
+      .club-text { grid-template-columns: 1.15fr 1fr 1fr; padding-top: 48px; }
+    }
+
+    /* ---------- Secțiuni cu imaginea sau harta până în margine ---------- */
+    .jumatati { display: grid; }
+    .jumatati-text { padding: 40px var(--margine) 56px; }
+    .jumatati-media { position: relative; min-height: 280px; background: var(--bg2); }
+    .jumatati-media img,
+    .jumatati-media iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (min-width: 860px) {
+      .jumatati { grid-template-columns: 1fr 1fr; min-height: min(100vh, 720px); }
+      .jumatati-text { align-self: center; padding: 72px 64px; }
+      .jumatati.media-stanga .jumatati-text { padding-right: var(--margine); }
+      .jumatati.media-dreapta .jumatati-text { padding-left: var(--margine); }
+      .prism-inner > .jumatati { min-height: 0; }
+    }
+
+    .doua {
+      display: grid;
+      gap: 24px 32px;
+      margin: 40px 0 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--linie);
+    }
+    .doua dt { font-size: 20px; line-height: 28px; font-weight: 600; }
+    .doua dd { margin: 4px 0 0; font-size: 14px; line-height: 22px; color: var(--text2); }
+    @media (min-width: 480px) { .doua { grid-template-columns: 1fr 1fr; } }
+
+    .contact-lista { margin: 32px 0; border-bottom: 1px solid var(--linie); }
+    .contact-lista > div {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--linie);
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .contact-lista dt { color: var(--text3); }
+    .contact-lista dd { margin: 0; }
+
+    .harta-asteapta {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text3);
+    }
+    .map-dark { filter: invert(0.92) hue-rotate(180deg) saturate(0.6) brightness(0.92) contrast(0.95); border: 0; }
+
+    /* ---------- Concursuri ---------- */
+    .concursuri { padding: 56px var(--margine) 72px; }
+    .concursuri-sus {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px 48px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 860px) { .concursuri { padding-top: 80px; } .concursuri-sus { margin-bottom: 40px; } }
+    .filtre { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+    .filter-btn {
+      height: 40px;
+      font-size: 15px;
+      color: var(--text2);
+      border-bottom: 2px solid transparent;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.activ { color: var(--text); font-weight: 600; border-color: var(--postav); }
+
+    .lista { border-bottom: 1px solid var(--linie); }
+    .concurs {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 8px 16px;
+      padding: 28px 0;
+      border-top: 1px solid var(--linie);
+    }
+    .concurs .numar { font-size: 56px; grid-row: 1 / span 4; padding-top: 6px; }
+    .concurs h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
+    .concurs-detalii {
+      margin: 4px 0 0;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--text2);
+      max-width: 60ch;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .concurs-cand { font-size: 16px; line-height: 24px; font-weight: 500; }
+    .concurs-cand span { display: block; color: var(--text2); font-weight: 400; }
+    .concurs .link { justify-self: start; }
+    /* numărul se derulează până la formatul corect */
+    .numar { overflow: hidden; }
+    .rola { display: block; height: 0.8em; }
+    .rola > span { display: block; animation: rola 900ms var(--ease-in-out) both; animation-delay: calc(150ms + var(--i, 0) * 110ms); }
+    .rola i { display: block; height: 0.8em; font-style: normal; }
+    .js [data-reveal]:not(.is-visible) .rola > span,
+    .js [data-reveal]:not(.is-visible) .card-in { animation-play-state: paused; }
+    @keyframes rola {
+      from { transform: translateY(0); }
+      to { transform: translateY(-75%); }
+    }
+    /* postavul se întinde sub rândul ales */
+    .concurs { position: relative; isolation: isolate; }
+    .concurs::before {
+      content: '';
+      position: absolute;
+      inset: -1px calc(var(--margine) * -0.5);
+      z-index: -1;
+      background: var(--postav);
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+      transition: transform 380ms var(--ease-out);
+    }
+    .concurs * { transition: color 200ms ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .concurs:hover::before { transform: none; transform-origin: 0 50%; }
+      .concurs:hover, .concurs:hover * { color: #0B0C0D; }
+      .concurs:hover .link::after { background: #0B0C0D; }
+    }
+    @media (min-width: 860px) {
+      .concurs { grid-template-columns: 136px 1fr 160px 176px; gap: 32px; align-items: start; padding: 32px 0; }
+      .concurs .numar { font-size: 88px; grid-row: auto; padding-top: 2px; }
+      .concurs .link { justify-self: end; }
+    }
+
+    .fara-concursuri { display: grid; gap: 32px; padding: 48px 0; border-top: 1px solid var(--linie); }
+    .fara-concursuri .fata {
+      font-size: clamp(96px, 14vw, 208px);
+      line-height: 0.8;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--postav);
+      user-select: none;
+    }
+    .fara-concursuri .fata { width: fit-content; cursor: pointer; }
+    .fara-concursuri .fata span { display: inline-block; transform: perspective(600px) rotateY(0deg); transition: transform 600ms var(--ease-in-out); }
+    .fara-concursuri .fata.vesela span { transform: perspective(600px) rotateY(180deg); }
+    .fara-concursuri .titlu-gol { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+    .fara-concursuri .paragraf { margin-bottom: 24px; }
+    @media (min-width: 860px) { .fara-concursuri { grid-template-columns: 1fr 1.4fr; align-items: center; padding: 72px 0; } }
+
+    /* ---------- Subsol ---------- */
+    .subsol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+      padding: 24px var(--margine);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text2);
+      background: #0B0C0D;
+    }
+    .subsol a { transition: color 160ms var(--ease-out); }
+    .subsol a:hover { color: var(--text); }
+    .subsol-linkuri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+
+    /* ---------- Animații ---------- */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+    }
+    .enter {
+      animation: rise 600ms var(--ease-out) both;
+      animation-delay: calc(80ms + var(--i, 0) * 70ms);
+    }
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* Titlul mare: cuvintele urcă pe rând de sub linie */
+    .cuvant { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.12em 0.04em 0.3em; margin: -0.12em -0.04em -0.3em; }
+    .cuvant > span { display: inline-block; animation: urca 800ms var(--ease-out) both; animation-delay: calc(120ms + var(--i) * 60ms); }
+    @keyframes urca { from { transform: translateY(135%); } }
+
+    /* Textul din secțiuni intră pe rând, nu tot odată */
+    .js .trepte[data-reveal] { opacity: 1; transform: none; }
+    .js .trepte > * { opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+    .js .trepte.is-visible > * { opacity: 1; transform: none; }
+    .trepte > :nth-child(1) { transition-delay: 200ms !important; }
+    .trepte > :nth-child(2) { transition-delay: 260ms !important; }
+    .trepte > :nth-child(3) { transition-delay: 320ms !important; }
+    .trepte > :nth-child(4) { transition-delay: 380ms !important; }
+    .trepte > :nth-child(5) { transition-delay: 440ms !important; }
+    .trepte > :nth-child(6) { transition-delay: 500ms !important; }
+
+    /* Pozele și harta se descoperă dintr-o margine */
+    .js .dezvaluie[data-reveal] { opacity: 1; transform: none; overflow: hidden; background: transparent; }
+    .js .dezvaluie > * { clip-path: inset(0 100% 0 0); transition: clip-path 1000ms var(--ease-in-out), transform 1400ms var(--ease-out); }
+    .js .dezvaluie > img { transform: scale(1.14); }
+    .js .dezvaluie.din-dreapta > * { clip-path: inset(0 0 0 100%); }
+    .js .dezvaluie.is-visible > * { clip-path: inset(0); transform: none; }
+
+    /* Lămpile din sală */
+    .js .lumini[data-reveal] { opacity: 1; transform: none; }
+    .js .lumini .intuneric { opacity: 0.86; }
+    .js .lumini.is-visible .intuneric { opacity: 0; transition: opacity 900ms ease-out 1500ms; }
+    .js .lumini.is-visible .lampa-1 { animation: aprinde 420ms linear 550ms both; }
+    .js .lumini.is-visible .lampa-2 { animation: aprinde 420ms linear 1050ms both; }
+    @keyframes aprinde {
+      0% { opacity: 0; }
+      18% { opacity: 0.75; }
+      40% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .meniu-mobil a { animation: rise 320ms var(--ease-out) both; }
+    .meniu-mobil a:nth-child(2) { animation-delay: 40ms; }
+    .meniu-mobil a:nth-child(3) { animation-delay: 80ms; }
+    .meniu-mobil a:nth-child(4) { animation-delay: 120ms; }
+    .meniu-mobil a:nth-child(5) { animation-delay: 160ms; }
+    .card-in {
+      animation: rise 400ms var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 50ms);
     }
 
     /* Fereastra cu detaliile concursului */
-    #event-modal {
-      transition: opacity 200ms ease-out;
-    }
-    #event-modal > div {
-      transition: transform 240ms var(--ease-out), opacity 200ms ease-out;
-    }
-    #event-modal[data-state="closed"] {
-      opacity: 0;
-    }
-    #event-modal[data-state="closed"] > div {
-      opacity: 0;
-      transform: scale(0.96);
-    }
+    #event-modal { transition: opacity 200ms ease-out; }
+    #event-modal > div { transition: transform 240ms var(--ease-out), opacity 200ms ease-out; }
+    #event-modal[data-state="closed"] { opacity: 0; }
+    #event-modal[data-state="closed"] > div { opacity: 0; transform: scale(0.97); }
     @media (max-width: 639px) {
-      #event-modal > div {
-        transition: transform 320ms var(--ease-drawer);
-      }
-      #event-modal[data-state="closed"] > div {
-        opacity: 1;
-        transform: translateY(100%);
-      }
+      #event-modal > div { transition: transform 320ms var(--ease-drawer); }
+      #event-modal[data-state="closed"] > div { opacity: 1; transform: translateY(100%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .enter, .card-in { animation-name: fade-only; }
-      .roll-in { animation-name: fade-only; }
-      .shot-cue, .shot-apex, .shot-aim, .shot-ghost { animation: none; }
-      .js [data-reveal] { transform: none; }
-      .zoom-img img, .ball-hover .ball { transition: none; }
+      .js [data-reveal], .js .trepte > * { transform: none; }
+      .cuvant > span, .meniu-mobil a { animation-name: fade-only; }
+      .rola > span { animation: none; transform: translateY(-75%); }
+      .js .dezvaluie > *, .js .dezvaluie.din-dreapta > * { clip-path: none; transform: none; transition: none; }
+      .js .lumini .intuneric, .js .lumini .lampa { display: none; }
+      .meniu-linie, .buton::before, .concurs::before, .fara-concursuri .fata span { transition: none; }
+      .link:hover::after { animation: none; }
       #event-modal > div, #event-modal[data-state="closed"] > div { transform: none; }
     }
     @keyframes fade-only {
@@ -402,20 +783,13 @@
       overflow: hidden;
     }
     .intro-playing .enter,
-    .intro-playing .roll-in,
-    .intro-playing .shot-cue,
-    .intro-playing .shot-aim,
-    .intro-playing .shot-ghost,
-    .intro-playing .shot-apex,
-    .intro-playing .hero-bg::before {
+    .intro-playing .cuvant > span {
       animation-play-state: paused;
     }
     .intro-bg {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(51, 168, 221, 0.10), transparent 70%),
-        #0A0F14;
+      background: #111213;
     }
     .intro-ring {
       position: absolute;
@@ -425,7 +799,7 @@
       height: var(--ball-size);
       margin: calc(var(--ball-size) / -2) 0 0 calc(var(--ball-size) / -2);
       border-radius: 50%;
-      box-shadow: 0 0 0 150vmax #0A0F14;
+      box-shadow: 0 0 0 150vmax #111213;
       visibility: hidden;
       will-change: transform;
     }
@@ -458,7 +832,7 @@
       inset: 0;
       border-radius: 50%;
       overflow: hidden;
-      background: #2A97CF;
+      background: #1FB2FA;
     }
     .intro-spot {
       position: absolute;
@@ -475,7 +849,7 @@
       will-change: transform;
     }
     .intro-spot span {
-      font: 600 calc(var(--ball-size) * 0.26) / 1 'Instrument Sans', system-ui, sans-serif;
+      font: 600 calc(var(--ball-size) * 0.26) / 1 'Archivo', system-ui, sans-serif;
       color: #0E1A24;
       transform: translateY(-2%);
     }
@@ -505,7 +879,7 @@
       z-index: 10;
       overflow: hidden;
       perspective: 2000px;
-      background: #04070A;
+      background: #070808;
     }
     .prism {
       position: absolute;
@@ -519,7 +893,7 @@
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: #0A0F14;
+      background: var(--bg);
     }
     .prism-scroll {
       position: absolute;
@@ -536,28 +910,25 @@
     }
     .prism-horizontal .prism-nav {
       top: auto;
-      right: auto;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      right: 0;
+      bottom: 0;
+      left: 0;
+      transform: none;
       flex-direction: row;
-      gap: 2px;
-      padding: 4px 8px;
-      border-radius: 9999px;
-      background: rgba(10, 15, 20, 0.8);
-      border: 1px solid #1E2B36;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      justify-content: center;
+      padding: 0 12px;
     }
     .prism-horizontal .prism-nav button {
-      height: 24px;
-      padding: 0 5px;
+      width: 44px;
+      height: 32px;
+      justify-content: center;
+      padding: 0;
     }
-    .prism-horizontal .prism-nav .label {
-      display: none;
-    }
+    .prism-horizontal .prism-nav .reper { width: 28px; }
+    .prism-horizontal .prism-nav button[aria-current="true"] .reper { transform: none; }
+    .prism-horizontal .prism-nav .label { display: none; }
     .prism-horizontal .prism-inner {
-      padding-bottom: 56px;
+      padding-bottom: 32px;
     }
     .prism-inner {
       min-height: 100%;
@@ -582,76 +953,51 @@
 
     .prism-nav {
       position: fixed;
-      right: 20px;
+      right: 0;
       top: 50%;
       z-index: 30;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      padding: 8px 0;
+      background: #0B0C0D;
     }
     .prism-nav button {
       position: relative;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      height: 28px;
-      padding: 0 6px;
-      color: #637382;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: #85888B;
       transition: color 160ms ease;
     }
-    .prism-nav button .sight {
-      width: 8px;
-      height: 8px;
-      transition: transform 240ms var(--ease-out), background-color 160ms ease;
+    .prism-nav .reper {
+      width: 16px;
+      height: 3px;
+      background: currentColor;
+      transform: scaleX(0.6);
+      transition: transform 240ms var(--ease-out);
     }
-    .prism-nav button[aria-current="true"] {
-      color: #33A8DD;
-    }
-    .prism-nav button[aria-current="true"] .sight {
-      transform: rotate(45deg) scale(1.35);
-    }
+    .prism-nav button:hover { color: #F3F3F0; }
+    .prism-nav button[aria-current="true"] { color: var(--postav); }
+    .prism-nav button[aria-current="true"] .reper { transform: none; }
     .prism-nav .label {
-      font-size: 13px;
+      position: absolute;
+      right: 32px;
+      top: 0;
+      padding: 0 12px;
+      font-size: 14px;
+      line-height: 32px;
       white-space: nowrap;
+      color: #F3F3F0;
+      background: #0B0C0D;
       opacity: 0;
-      transform: translateX(6px);
-      transition: opacity 160ms ease, transform 200ms var(--ease-out);
+      pointer-events: none;
+      transition: opacity 160ms ease;
     }
     .prism-nav button:hover .label,
-    .prism-nav button:focus-visible .label {
-      opacity: 1;
-      transform: none;
-    }
-    .prism-nav button:hover { color: #EAF1F6; }
-
-    /* Bilele de biliard folosite la formate și concursuri */
-    .ball {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--ball);
-    }
-    .ball.is-striped {
-      background: linear-gradient(to bottom, #EDEAE2 0 22%, var(--ball) 22% 78%, #EDEAE2 78% 100%);
-    }
-    .ball > span {
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: #F4F2EC;
-      color: #111315;
-      font: 500 8px/14px 'Instrument Sans', system-ui, sans-serif;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
+    .prism-nav button:focus-visible .label { opacity: 1; }
   </style>
 </head>
 <body class="bg-canvas text-fg selection:bg-felt/30 selection:text-fg">
@@ -764,389 +1110,224 @@
     })();
   </script>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#acasa" class="flex items-center gap-3 group rounded-lg">
-        <div class="w-10 h-10 rounded-lg overflow-hidden border border-line bg-black flex items-center justify-center shrink-0">
+  <!-- Antet -->
+  <header class="antet">
+    <div class="antet-rand">
+      <a href="#acasa" class="sigla">
+        <div class="sigla-semn">
           <img
             src="logo.jpeg"
             data-base="logo"
             data-attempt="0"
             data-compact="true"
             alt="Friends Room Logo"
-            class="w-full h-full object-cover"
             onerror="window.handleClubImageFallback(this, 'FR')"
           />
         </div>
-        <div class="leading-tight">
-          <span class="block text-[15px] font-semibold text-fg">Friends Room</span>
-          <span class="block text-xs text-fg3">Billiards Club · Ploiești</span>
+        <div>
+          <span class="sigla-nume">Friends Room</span>
+          <span class="sigla-loc">Billiards Club · Ploiești</span>
         </div>
       </a>
 
-      <nav aria-label="Meniu principal" class="hidden md:flex items-center gap-7">
-        <a href="#acasa" class="text-sm text-fg2 hover:text-fg transition-colors">Acasă</a>
-        <a href="#club" class="text-sm text-fg2 hover:text-fg transition-colors">Club &amp; Facilități</a>
-        <a href="#comunitate" class="text-sm text-fg2 hover:text-fg transition-colors">Comunitate</a>
-        <a href="#concursuri" class="text-sm text-fg2 hover:text-fg transition-colors">Concursuri</a>
-        <a href="#contact" class="text-sm text-fg2 hover:text-fg transition-colors">Contact</a>
+      <nav aria-label="Meniu principal" class="meniu">
+        <a href="#acasa">Acasă</a>
+        <a href="#club">Club &amp; Facilități</a>
+        <a href="#comunitate">Comunitate</a>
+        <a href="#concursuri">Concursuri</a>
+        <a href="#contact">Contact</a>
+        <span class="meniu-linie" aria-hidden="true"></span>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          aria-label="Deschide meniul"
-          aria-expanded="false"
-          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-panel text-fg hover:border-line2 transition-colors"
-        >
-          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+      <button id="mobile-menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" class="meniu-buton">
+        <svg id="icon-menu-open" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M3 8h18M3 16h18" />
+        </svg>
+        <svg id="icon-menu-close" class="hidden" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M5 19L19 5M5 5l14 14" />
+        </svg>
+      </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-canvas">
-      <nav aria-label="Meniu mobil" class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
-        <a href="#acasa" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Acasă</a>
-        <a href="#club" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Club &amp; Facilități</a>
-        <a href="#comunitate" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Comunitate</a>
-        <a href="#concursuri" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Concursuri</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-fg2 hover:text-fg hover:bg-panel transition-colors">Contact</a>
+    <div id="mobile-menu" class="hidden meniu-mobil">
+      <nav aria-label="Meniu mobil">
+        <a href="#acasa" class="mobile-nav-link">Acasă</a>
+        <a href="#club" class="mobile-nav-link">Club &amp; Facilități</a>
+        <a href="#comunitate" class="mobile-nav-link">Comunitate</a>
+        <a href="#concursuri" class="mobile-nav-link">Concursuri</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero / Acasă -->
-    <section id="acasa" class="relative isolate overflow-hidden border-b border-line">
-      <div class="hero-bg" aria-hidden="true">
-        <svg class="hero-table" viewBox="0 0 1200 640" fill="none" aria-hidden="true" focusable="false">
-          <rect x="20" y="20" width="1160" height="600" rx="44" stroke="currentColor" stroke-opacity=".55" />
-          <rect x="70" y="70" width="1060" height="500" rx="6" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="70" cy="70" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="600" cy="66" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="1130" cy="70" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="70" cy="570" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="600" cy="574" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <circle cx="1130" cy="570" r="21" fill="#0A0F14" stroke="currentColor" stroke-opacity=".7" />
-          <path d="M202.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M202.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M732.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M732.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M45 190l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M1155 190l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M335 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M335 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M865 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M865 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M45 315l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M1155 315l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M467.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M467.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M997.5 40l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M997.5 590l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M45 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <path d="M1155 440l5 5-5 5-5-5z" fill="currentColor" fill-opacity=".8" />
-          <line x1="335" y1="70" x2="335" y2="570" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 8" />
-          <circle class="shot-apex" cx="865" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="886.4" cy="307.7" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="886.4" cy="332.3" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="907.8" cy="295.4" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="907.8" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="907.8" cy="344.6" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="929.2" cy="283.1" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="929.2" cy="307.7" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="929.2" cy="332.3" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="929.2" cy="356.9" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="950.5" cy="270.8" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="950.5" cy="295.4" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="950.5" cy="320" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="950.5" cy="344.6" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle cx="950.5" cy="369.2" r="12" stroke="currentColor" stroke-opacity=".75" />
-          <circle class="shot-cue" cx="295" cy="366" r="12" fill="currentColor" fill-opacity=".5" />
-          <line class="shot-aim" x1="307" y1="365" x2="829.1" y2="322.9" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="2 7" stroke-linecap="round" />
-          <circle class="shot-ghost" cx="841.1" cy="321.9" r="12" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4" />
-        </svg>
-      </div>
-
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-20 lg:pt-28">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7">
-            <h1 style="--i:0" class="enter font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-fg leading-[1.05] mb-6">
-              Club de biliard și darts în Ploiești
-            </h1>
-
-            <p style="--i:1" class="enter text-base sm:text-lg text-fg2 leading-relaxed max-w-xl mb-8">
-              La <span class="text-fg">Friends Room</span> poți veni la joc liber cu prietenii, la antrenament sau la concursurile periodice de Bila 7, Bila 8, Bila 9 și Bila 10.
-            </p>
-
-            <div style="--i:2" class="enter flex flex-wrap items-center gap-3">
-              <a
-                href="#concursuri"
-                class="press inline-flex items-center justify-center h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold press"
-              >
-                Concursuri programate
-              </a>
-              <a
-                href="#contact"
-                class="press inline-flex items-center justify-center h-11 px-5 rounded-lg text-fg text-sm font-medium border border-line2 bg-canvas/60 hover:border-felt/60 hover:bg-felt/10 transition-colors"
-              >
-                Cum ajungi la club
-              </a>
-            </div>
-          </div>
-
-          <!-- Card „azi la club”: program live + următorul concurs din baza de date -->
-          <aside style="--i:3" class="enter lg:col-span-5" aria-label="Azi la Friends Room">
-            <div class="rounded-2xl border border-line bg-panel/85 backdrop-blur-md overflow-hidden shadow-[0_24px_64px_rgba(2,8,14,0.5)]">
-              <div class="px-5 pt-5 pb-4 flex items-center gap-3 border-b border-line">
-                <div class="w-9 h-9 rounded-lg overflow-hidden bg-black shrink-0">
-                  <img src="logo.jpeg" alt="" class="w-full h-full object-cover" />
-                </div>
-                <div class="leading-tight">
-                  <p class="text-sm font-medium text-fg">Azi la Friends Room</p>
-                  <p class="flex items-center gap-1.5 text-xs text-fg3">
-                    <span data-open-dot class="w-1.5 h-1.5 rounded-full bg-fg3"></span>
-                    <span data-open-status>Program 11:00 – 02:00</span>
-                  </p>
-                </div>
-              </div>
-
-              <dl class="divide-y divide-line">
-                <div class="px-5 py-4 flex items-center justify-between gap-4">
-                  <dt class="text-sm text-fg2">Program azi</dt>
-                  <dd class="text-sm text-fg tabular">11:00 – 02:00</dd>
-                </div>
-                <div class="px-5 py-4">
-                  <dt class="text-sm text-fg2 mb-3">Următorul concurs</dt>
-                  <dd id="hero-next-event" class="flex items-center gap-3 min-h-[28px]">
-                    <span class="text-sm text-fg3">Se încarcă…</span>
-                  </dd>
-                </div>
-                <div class="px-5 py-4 flex items-center justify-between gap-4">
-                  <dt class="text-sm text-fg2">Joc liber &amp; turnee</dt>
-                  <dd class="flex items-center gap-1.5" aria-label="Bila 7, 8, 9 și 10">
-                    <span class="roll-in inline-flex" style="--i:0"><span class="ball" style="--ball:#7A2430"><span>7</span></span></span>
-                    <span class="roll-in inline-flex" style="--i:1"><span class="ball" style="--ball:#0B0C0D"><span>8</span></span></span>
-                    <span class="roll-in inline-flex" style="--i:2"><span class="ball is-striped" style="--ball:#E0AE36"><span>9</span></span></span>
-                    <span class="roll-in inline-flex" style="--i:3"><span class="ball is-striped" style="--ball:#2C5BA6"><span>10</span></span></span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </aside>
+    <!-- Acasă -->
+    <section id="acasa">
+      <div class="masa">
+        <div id="masa-scena" class="masa-scena">
+          <img class="masa-foto" src="masa-colt.jpeg" width="2400" height="960" alt="Colțul unei mese de biliard cu postav albastru din Friends Room" />
+          <canvas class="masa-bile" aria-hidden="true"></canvas>
+          <canvas class="masa-tac" aria-hidden="true"></canvas>
+          <button id="masa-maner" type="button" tabindex="-1" class="masa-maner" aria-label="Lovește bila albă"></button>
+          <span id="masa-indiciu" class="masa-indiciu" aria-hidden="true">Trage de bila albă și dă-i drumul</span>
         </div>
-
-        <dl style="--i:5" class="enter mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-8 border-t border-line">
-          <div>
-            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Mese &amp; echipament</dt>
-            <dd class="text-sm text-fg2 leading-relaxed">Postav schimbat periodic, bile de turneu și tacuri la dispoziție</dd>
+        <div class="masa-text">
+          <h1 class="titlu-mare" aria-label="Club de biliard și darts în Ploiești"><span class="cuvant" aria-hidden="true"><span style="--i:0">Club</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:1">de</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:2">biliard</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:3">și</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:4">darts</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:5">în</span></span> <span class="cuvant" aria-hidden="true"><span style="--i:6">Ploiești</span></span></h1>
+          <p style="--i:6" class="enter paragraf">
+            La Friends Room poți veni la joc liber cu prietenii, la antrenament sau la concursurile periodice de Bila 7, Bila 8, Bila 9 și Bila 10.
+          </p>
+          <div style="--i:8" class="enter masa-butoane">
+            <a href="#concursuri" class="buton">Concursuri programate</a>
+            <a href="#contact" class="link">Cum ajungi la club</a>
           </div>
-          <div>
-            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Turnee locale</dt>
-            <dd class="text-sm text-fg2 leading-relaxed">Ediții regulate de Bila 7, 8, 9 și 10 cu înscriere la bar sau online</dd>
-          </div>
-          <div>
-            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Zonă lounge</dt>
-            <dd class="text-sm text-fg2 leading-relaxed">Mese pentru însoțitori, cafea, băuturi reci și gustări</dd>
-          </div>
-          <div>
-            <dt class="flex items-center gap-2 text-sm font-medium text-fg mb-1"><span class="sight text-felt" aria-hidden="true"></span>Program</dt>
-            <dd class="text-sm text-fg2 leading-relaxed">Deschis în fiecare zi, de la 11:00 până la 02:00</dd>
-          </div>
-        </dl>
+        </div>
       </div>
+
+      <!-- Azi la club: program live + următorul concurs din baza de date -->
+      <dl class="azi" aria-label="Azi la Friends Room">
+        <div>
+          <dt>Azi la Friends Room</dt>
+          <dd data-open-status>Program 11:00 – 02:00</dd>
+        </div>
+        <div>
+          <dt>Program azi</dt>
+          <dd class="tabular">11:00 – 02:00</dd>
+        </div>
+        <div>
+          <dt>Următorul concurs</dt>
+          <dd id="hero-next-event">Se încarcă…</dd>
+        </div>
+        <div>
+          <dt>Joc liber &amp; turnee</dt>
+          <dd>Bila 7, 8, 9 și 10</dd>
+        </div>
+      </dl>
+
+      <dl class="pe-scurt">
+        <div>
+          <dt>Mese &amp; echipament</dt>
+          <dd>Postav schimbat periodic, bile de turneu și tacuri la dispoziție</dd>
+        </div>
+        <div>
+          <dt>Zonă lounge</dt>
+          <dd>Mese pentru însoțitori, cafea, băuturi reci și gustări</dd>
+        </div>
+        <div>
+          <dt>Turnee locale</dt>
+          <dd>Ediții regulate de Bila 7, 8, 9 și 10 cu înscriere la bar sau online</dd>
+        </div>
+        <div>
+          <dt>Program</dt>
+          <dd>Deschis în fiecare zi, de la 11:00 până la 02:00</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Club & Facilități -->
-    <section id="club" class="py-16 sm:py-24 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
-          <div>
-            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
-              <span class="sight" aria-hidden="true"></span>
-              Sala de joc
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em]">
-              Club &amp; Facilități
-            </h2>
-          </div>
-          <p class="text-sm sm:text-base text-fg2 max-w-xl">
+    <section id="club">
+      <!-- La intrare sala e pe întuneric, apoi se aprind lămpile pe rând -->
+      <div data-reveal class="foto-lata lumini">
+        <img
+          src="imaginelounge.jpeg"
+          data-base="imaginelounge"
+          data-attempt="0"
+          alt="Friends Room Lounge și mese de biliard"
+          onerror="window.handleClubImageFallback(this, 'Friends Room - imaginelounge.jpeg')"
+        />
+        <span class="intuneric" aria-hidden="true"></span>
+        <span class="lampa lampa-1" aria-hidden="true"></span>
+        <span class="lampa lampa-2" aria-hidden="true"></span>
+      </div>
+      <div class="club-text">
+        <div data-reveal style="--i:3">
+          <span class="supratitlu">Sala de joc</span>
+          <h2 class="titlu">Club &amp; Facilități</h2>
+          <p class="paragraf" style="margin-top:16px">
             Spațiu aerisit, distanță bună între mese și o zonă separată unde poți sta între partide.
           </p>
         </div>
-
-        <div data-reveal class="mt-8">
-          <div class="zoom-img w-full h-[240px] sm:h-[400px] lg:h-[460px] rounded-xl overflow-hidden border border-line bg-panel">
-            <img
-              src="imaginelounge.jpeg"
-              data-base="imaginelounge"
-              data-attempt="0"
-              alt="Friends Room Lounge și mese de biliard"
-              class="w-full h-full object-cover"
-              onerror="window.handleClubImageFallback(this, 'Friends Room - imaginelounge.jpeg')"
-            />
-          </div>
+        <div data-reveal style="--i:5">
+          <h3 class="subtitlu">Mesele de biliard și condițiile de joc</h3>
+          <p class="paragraf">
+            Fiecare masă are lumină dedicată deasupra suprafeței de joc și loc suficient pe margini pentru loviturile din mantă, fără să te încurci cu jucătorii de la masa vecină.
+          </p>
+          <p class="paragraf">
+            Dacă nu ai tacul tău la tine, găsești tacuri drepte la rastel, cretă și triunghiuri pregătite la fiecare masă.
+          </p>
         </div>
-
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div data-reveal class="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-panel border border-line">
-            <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
-              Mesele de biliard și condițiile de joc
-            </h3>
-            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-4">
-              Fiecare masă are lumină dedicată deasupra suprafeței de joc și loc suficient pe margini pentru loviturile din mantă, fără să te încurci cu jucătorii de la masa vecină.
-            </p>
-            <p class="text-sm text-fg2 leading-relaxed">
-              Dacă nu ai tacul tău la tine, găsești tacuri drepte la rastel, cretă și triunghiuri pregătite la fiecare masă.
-            </p>
-          </div>
-
-          <div data-reveal style="--i:1" class="lg:col-span-5 p-6 sm:p-8 rounded-xl bg-panel border border-line flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-lg sm:text-xl font-medium text-fg mb-3">
-                Bar, lounge și acces
-              </h3>
-              <p class="text-sm text-fg2 leading-relaxed mb-4">
-                Poți veni singur pentru antrenament sau cu grupul de prieteni. Nu este nevoie de abonament: plătești doar timpul jucat la masă.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-line flex items-center justify-between text-sm">
-              <span class="text-fg2">Program zilnic</span>
-              <span class="text-fg tabular">11:00 – 02:00</span>
-            </div>
-          </div>
+        <div data-reveal style="--i:7">
+          <h3 class="subtitlu">Bar, lounge și acces</h3>
+          <p class="paragraf">
+            Poți veni singur pentru antrenament sau cu grupul de prieteni. Nu este nevoie de abonament: plătești doar timpul jucat la masă.
+          </p>
+          <p class="club-program">Program zilnic <span class="tabular">11:00 – 02:00</span></p>
         </div>
       </div>
     </section>
 
     <!-- Comunitate -->
-    <section id="comunitate" class="py-16 sm:py-24 border-b border-line bg-canvas2">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div data-reveal class="lg:col-span-6">
-            <div class="zoom-img w-full h-[240px] sm:h-[360px] rounded-xl overflow-hidden border border-line bg-panel">
-              <img
-                src="masa10.jpeg"
-                data-base="masa10"
-                data-attempt="0"
-                alt="Jucători la masa de biliard în Friends Room"
-                class="w-full h-full object-cover"
-                onerror="window.handleClubImageFallback(this, 'Friends Room - masa10.jpeg')"
-              />
-            </div>
+    <section id="comunitate" class="jumatati media-stanga">
+      <div data-reveal class="jumatati-media dezvaluie">
+        <img
+          src="masa10.jpeg"
+          data-base="masa10"
+          data-attempt="0"
+          alt="Masa 10 din Friends Room"
+          onerror="window.handleClubImageFallback(this, 'Friends Room - masa10.jpeg')"
+        />
+      </div>
+      <div data-reveal class="jumatati-text trepte">
+        <span class="supratitlu">Jucători &amp; turnee</span>
+        <h2 class="titlu" style="margin-bottom:24px">Comunitate</h2>
+        <p class="paragraf">
+          La Friends Room se strâng atât jucători care joacă de plăcere după muncă sau facultate, cât și pasionați din Ploiești care participă regulat la turnee locale.
+        </p>
+        <p class="paragraf">
+          Concursurile sunt deschise oricui vrea să își testeze jocul în format de competiție, iar înscrierile se fac simplu, direct la bar sau prin linkul afișat la fiecare eveniment.
+        </p>
+        <p style="margin-top:24px">
+          <a href="https://www.facebook.com/p/Friends-Room-61579668841613/" target="_blank" rel="noopener noreferrer" class="link">Fotografii și noutăți pe Facebook</a>
+        </p>
+        <dl class="doua">
+          <div>
+            <dt>Bila 7, 8, 9 &amp; 10</dt>
+            <dd>Toate cele 4 formate jucate în club</dd>
           </div>
-
-          <div data-reveal style="--i:1" class="lg:col-span-6">
-            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
-              <span class="sight" aria-hidden="true"></span>
-              Jucători &amp; turnee
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-5">
-              Comunitate
-            </h2>
-            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-4">
-              La Friends Room se strâng atât jucători care joacă de plăcere după muncă sau facultate, cât și pasionați din Ploiești care participă regulat la turnee locale.
-            </p>
-            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-6">
-              Concursurile sunt deschise oricui vrea să își testeze jocul în format de competiție, iar înscrierile se fac simplu, direct la bar sau prin linkul afișat la fiecare eveniment.
-            </p>
-
-            <div class="mb-7">
-              <a
-                href="https://www.facebook.com/p/Friends-Room-61579668841613/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2.5 h-10 px-4 rounded-lg bg-panel hover:bg-panel2 border border-line text-sm font-medium text-fg transition-colors"
-              >
-                <svg class="w-4 h-4 text-fg2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                </svg>
-                <span>Fotografii și noutăți pe Facebook</span>
-              </a>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 pt-5 border-t border-line">
-              <div>
-                <span class="block text-lg font-medium text-fg">Bila 7, 8, 9 &amp; 10</span>
-                <span class="text-sm text-fg2">Toate cele 4 formate jucate în club</span>
-              </div>
-              <div>
-                <span class="block text-lg font-medium text-fg">Tablou deschis</span>
-                <span class="text-sm text-fg2">Înscrieri libere pentru amatori și avansați</span>
-              </div>
-            </div>
+          <div>
+            <dt>Tablou deschis</dt>
+            <dd>Înscrieri libere pentru amatori și avansați</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
 
     <!-- Concursuri -->
-    <section id="concursuri" class="py-16 sm:py-24 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div data-reveal class="lg:col-span-4">
-            <div class="lg:sticky lg:top-24">
-              <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
-                <span class="sight" aria-hidden="true"></span>
-                Program competiții
-              </span>
-              <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-6">
-                Concursuri
-              </h2>
+    <section id="concursuri" class="concursuri">
+      <div data-reveal class="concursuri-sus">
+        <div>
+          <span class="supratitlu">Program competiții</span>
+          <h2 class="titlu">Concursuri</h2>
+        </div>
+        <div id="tournament-filters" class="filtre" role="group" aria-label="Filtrează concursurile">
+          <button type="button" data-filter="Toate" aria-pressed="true" class="filter-btn activ">Toate</button>
+          <button type="button" data-filter="Bila 7" aria-pressed="false" class="filter-btn">Bila 7</button>
+          <button type="button" data-filter="Bila 8" aria-pressed="false" class="filter-btn">Bila 8</button>
+          <button type="button" data-filter="Bila 9" aria-pressed="false" class="filter-btn">Bila 9</button>
+          <button type="button" data-filter="Bila 10" aria-pressed="false" class="filter-btn">Bila 10</button>
+        </div>
+      </div>
 
-              <div id="tournament-filters" class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filtrează concursurile">
-                <button type="button" data-filter="Toate" class="filter-btn h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors">
-                  Toate
-                </button>
-                <button type="button" data-filter="Bila 7" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
-                  Bila 7
-                </button>
-                <button type="button" data-filter="Bila 8" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
-                  Bila 8
-                </button>
-                <button type="button" data-filter="Bila 9" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
-                  Bila 9
-                </button>
-                <button type="button" data-filter="Bila 10" class="filter-btn h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors">
-                  Bila 10
-                </button>
-              </div>
-            </div>
-          </div>
+      <div data-reveal style="--i:1">
+        <p id="tournaments-loading" class="paragraf">Se încarcă lista concursurilor…</p>
 
-          <div data-reveal style="--i:1" class="lg:col-span-8 flex flex-col">
-            <div id="tournaments-loading" class="p-8 rounded-xl bg-panel border border-line text-center">
-              <p class="text-sm text-fg2">Se încarcă lista concursurilor…</p>
-            </div>
+        <div id="tournaments-grid" class="hidden lista"></div>
 
-            <div id="tournaments-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-            <div id="tournaments-empty" class="hidden lg:h-full rounded-xl border border-line bg-panel overflow-hidden flex flex-col">
-              <div class="flex-1 flex items-center justify-center px-6 py-16 sm:py-20 bg-[radial-gradient(ellipse_at_50%_45%,rgba(51,168,221,0.12),transparent_65%)]">
-                <span class="text-7xl sm:text-8xl font-medium text-felt leading-none select-none" aria-hidden="true">:(</span>
-              </div>
-              <div class="px-6 py-5 sm:px-8 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p id="tournaments-empty-title" class="text-base font-medium text-fg">Nu sunt concursuri programate momentan</p>
-                  <p class="text-sm text-fg2 mt-1">Revino în curând sau întreabă la bar.</p>
-                </div>
-                <a
-                  href="https://www.facebook.com/p/Friends-Room-61579668841613/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-line2 text-sm text-fg hover:border-felt/60 hover:bg-felt/10 transition-colors shrink-0 self-start sm:self-auto"
-                >
-                  Anunțuri pe Facebook
-                </a>
-              </div>
-            </div>
+        <div id="tournaments-empty" class="hidden fara-concursuri">
+          <span id="fata-trista" class="fata" aria-hidden="true">:<span>(</span></span>
+          <div>
+            <p id="tournaments-empty-title" class="titlu-gol">Nu sunt concursuri programate momentan</p>
+            <p class="paragraf">Revino în curând sau întreabă la bar.</p>
+            <a href="https://www.facebook.com/p/Friends-Room-61579668841613/" target="_blank" rel="noopener noreferrer" class="link">Anunțuri pe Facebook</a>
           </div>
         </div>
       </div>
@@ -1335,117 +1516,52 @@
     </section>
 
     <!-- Contact și locație -->
-    <section id="contact" class="py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div data-reveal class="lg:col-span-5">
-            <span class="flex items-center gap-2.5 text-lg font-medium text-felt mb-3">
-              <span class="sight" aria-hidden="true"></span>
-              Unde ne găsești
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-medium text-fg tracking-[-0.02em] mb-5">
-              Contact și locație
-            </h2>
-            <p class="text-sm sm:text-base text-fg2 leading-relaxed mb-8">
-              Ne găsești în Ploiești. Poți veni direct în programul de funcționare pentru o masă liberă sau pentru înscrierea la concursurile anunțate.
-            </p>
-
-            <div class="space-y-5 border-t border-line pt-6">
-              <div>
-                <span class="block text-sm text-fg3 mb-1">Locație</span>
-                <p class="text-sm sm:text-base font-medium text-fg">
-                  Friends Room Billiards, Ploiești, Prahova
-                </p>
-              </div>
-
-              <div>
-                <span class="block text-sm text-fg3 mb-1">Program</span>
-                <p class="text-sm sm:text-base text-fg">
-                  Luni – duminică, <span class="tabular">11:00 – 02:00</span>
-                </p>
-              </div>
-
-              <div>
-                <span class="block text-sm text-fg3 mb-1.5">Social media</span>
-                <a
-                  href="https://www.facebook.com/p/Friends-Room-61579668841613/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2.5 text-sm font-medium text-fg hover:text-fg2 transition-colors"
-                >
-                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                  </svg>
-                  <span>Friends Room pe Facebook</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-              </div>
-
-              <div class="pt-2">
-                <a
-                  href="https://www.google.com/maps/place/Friends+Room+Billiards/@44.9406617,25.6789825,10z/data=!4m10!1m2!2m1!1sbilliards!3m6!1s0x40b249ded848c84d:0x36b24d03ace5e5cd!8m2!3d44.9406617!4d26.0248011!15sCgliaWxsaWFyZHNaCyIJYmlsbGlhcmRzkgEJcG9vbF9oYWxsmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJreFJsVXdUazFpUmxKTFdUQjRWR1Z1UlhkTVdFSlNWakJzZVV4VlJSQULgAQD6AQQIABBG!16s%2Fg%2F11z18h4gb7?hl=en_gb&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-felt hover:bg-felt-hi text-canvas text-sm font-semibold press"
-                >
-                  <span>Deschide în Google Maps</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+    <section id="contact" class="jumatati media-dreapta">
+      <div data-reveal class="jumatati-text trepte">
+        <span class="supratitlu">Unde ne găsești</span>
+        <h2 class="titlu" style="margin-bottom:24px">Contact și locație</h2>
+        <p class="paragraf">
+          Ne găsești în Ploiești. Poți veni direct în programul de funcționare pentru o masă liberă sau pentru înscrierea la concursurile anunțate.
+        </p>
+        <dl class="contact-lista">
+          <div>
+            <dt>Locație</dt>
+            <dd>Friends Room Billiards, Ploiești, Prahova</dd>
           </div>
-
-          <div data-reveal style="--i:1" class="lg:col-span-7">
-            <div class="relative w-full h-[320px] sm:h-[420px] rounded-xl overflow-hidden border border-line bg-panel">
-              <div class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-fg3" aria-hidden="true">
-                <span class="sight text-felt"></span>
-                Harta se încarcă…
-              </div>
-              <iframe
-                title="Harta Friends Room Billiards Club Ploiești"
-                src="https://maps.google.com/maps?q=Friends+Room+Billiards,+Ploie%C8%99ti&ftid=0x40b249ded848c84d:0x36b24d03ace5e5cd&z=17&output=embed"
-                class="map-dark relative w-full h-full border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
+          <div>
+            <dt>Program</dt>
+            <dd>Luni – duminică, <span class="tabular">11:00 – 02:00</span></dd>
           </div>
-        </div>
+          <div>
+            <dt>Social media</dt>
+            <dd><a href="https://www.facebook.com/p/Friends-Room-61579668841613/" target="_blank" rel="noopener noreferrer" class="link">Friends Room pe Facebook</a></dd>
+          </div>
+        </dl>
+        <a href="https://www.google.com/maps/place/Friends+Room+Billiards/@44.9406617,25.6789825,10z/data=!4m10!1m2!2m1!1sbilliards!3m6!1s0x40b249ded848c84d:0x36b24d03ace5e5cd!8m2!3d44.9406617!4d26.0248011!15sCgliaWxsaWFyZHNaCyIJYmlsbGlhcmRzkgEJcG9vbF9oYWxsmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJreFJsVXdUazFpUmxKTFdUQjRWR1Z1UlhkTVdFSlNWakJzZVV4VlJSQULgAQD6AQQIABBG!16s%2Fg%2F11z18h4gb7?hl=en_gb&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="buton">Deschide în Google Maps</a>
+      </div>
+      <div data-reveal class="jumatati-media dezvaluie din-dreapta">
+        <div class="harta-asteapta" aria-hidden="true">Harta se încarcă…</div>
+        <iframe
+          title="Harta Friends Room Billiards Club Ploiești"
+          src="https://maps.google.com/maps?q=Friends+Room+Billiards,+Ploie%C8%99ti&ftid=0x40b249ded848c84d:0x36b24d03ace5e5cd&z=17&output=embed"
+          class="map-dark"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
     </section>
   </main>
 
-  <!-- Footer (Fără buton Admin pentru vizitatori; controalele apar doar când ești autentificat) -->
-  <footer class="border-t border-line bg-canvas">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fg2">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <span class="font-medium text-fg">
-          Friends Room Billiards Club
-        </span>
-        <span class="text-fg3">·</span>
-        <span>Ploiești</span>
-        <span class="text-fg3">·</span>
-        <span>© <span id="current-year"></span></span>
-      </div>
-
-      <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
-        <a href="#acasa" class="hover:text-fg transition-colors">Acasă</a>
-        <a href="#club" class="hover:text-fg transition-colors">Club</a>
-        <a href="#comunitate" class="hover:text-fg transition-colors">Comunitate</a>
-        <a href="#concursuri" class="hover:text-fg transition-colors">Concursuri</a>
-        <a href="#contact" class="hover:text-fg transition-colors">Contact</a>
-        <a
-          href="https://www.facebook.com/p/Friends-Room-61579668841613/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-fg transition-colors"
-        >
-          Facebook
-        </a>
+  <!-- Subsol (fără buton Admin pentru vizitatori; controalele apar doar când ești autentificat) -->
+  <footer class="subsol">
+    <div>Friends Room Billiards Club, Ploiești · © <span id="current-year"></span></div>
+    <div class="subsol-linkuri">
+      <a href="#acasa">Acasă</a>
+      <a href="#club">Club</a>
+      <a href="#comunitate">Comunitate</a>
+      <a href="#concursuri">Concursuri</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.facebook.com/p/Friends-Room-61579668841613/" target="_blank" rel="noopener noreferrer">Facebook</a>
 
         <div id="footer-admin-controls" class="hidden inline-flex items-center gap-2">
           <a
@@ -1464,7 +1580,6 @@
             Ieșire
           </button>
         </div>
-      </div>
     </div>
   </footer>
 
@@ -1728,16 +1843,16 @@
     // dar pe site nu se afișează până când acest comutator devine true.
     const SHOW_PUBLIC_TOURNAMENTS = true;
 
-    const BALL_STYLES = {
-      'Bila 7': { num: '7', color: '#7A2430', striped: false },
-      'Bila 8': { num: '8', color: '#0B0C0D', striped: false },
-      'Bila 9': { num: '9', color: '#E0AE36', striped: true },
-      'Bila 10': { num: '10', color: '#2C5BA6', striped: true }
-    };
-
-    function renderBallGraphic(gameType) {
-      const ball = BALL_STYLES[String(gameType || 'Bila 8')] || BALL_STYLES['Bila 8'];
-      return `<span class="ball${ball.striped ? ' is-striped' : ''}" style="--ball:${ball.color}" aria-hidden="true"><span>${ball.num}</span></span>`;
+    // Numărul formatului (7, 8, 9 sau 10), scris ca numerele de pe mese
+    function formatNumber(gameType) {
+      const found = String(gameType || 'Bila 8').match(/\d+/);
+      return found ? found[0] : '8';
+    }
+    // Trei numere trec prin fața celui corect
+    function formatReel(gameType) {
+      const n = Number(formatNumber(gameType));
+      const cifre = [n - 3, n - 2, n - 1, n].map((x) => `<i>${x}</i>`).join('');
+      return `<span class="numar" role="img" aria-label="${escapeHtml(gameType)}"><span class="rola"><span>${cifre}</span></span></span>`;
     }
 
     function todayIsoBucharest() {
@@ -1752,9 +1867,6 @@
       const isOpen = hour >= 11 || hour < 2;
       const label = isOpen ? 'Deschis acum · închide la 02:00' : 'Închis acum · deschide la 11:00';
 
-      document.querySelectorAll('[data-open-dot]').forEach((dot) => {
-        dot.className = 'w-1.5 h-1.5 rounded-full ' + (isOpen ? 'bg-felt' : 'bg-fg3');
-      });
       document.querySelectorAll('[data-open-status]').forEach((el) => {
         el.textContent = label;
       });
@@ -1767,15 +1879,14 @@
       const next = sortedAll.find((ev) => (ev.date || '') >= today);
 
       if (!next) {
-        box.innerHTML = '<span class="text-sm text-fg2">Niciun concurs anunțat încă. Întreabă la bar.</span>';
+        box.innerHTML = 'Niciun concurs anunțat încă. Întreabă la bar.';
         return;
       }
 
       box.innerHTML = `
-        ${renderBallGraphic(next.gameType)}
-        <a href="#concursuri" class="min-w-0 group">
-          <span class="block text-sm font-medium text-fg truncate group-hover:text-felt transition-colors">${escapeHtml(next.title || 'Concurs Friends Room')}</span>
-          <span class="block text-xs text-fg2 tabular">${escapeHtml(formatDateRo(next.date))}${next.time ? ' · ' + escapeHtml(next.time) : ''}</span>
+        <a href="#concursuri">
+          <span>${escapeHtml(next.title || 'Concurs Friends Room')}</span>
+          <span class="azi-data tabular">${escapeHtml(formatDateRo(next.date))}${next.time ? ' · ' + escapeHtml(next.time) : ''}</span>
         </a>`;
     }
 
@@ -1902,34 +2013,19 @@
 
 
           return `
-            <article style="--i:${Math.min(index, 8)}" class="card-in ball-hover p-5 sm:p-6 rounded-xl bg-panel border border-line hover:border-felt/40 transition-colors flex flex-col justify-between">
+            <article style="--i:${Math.min(index, 8)}" class="card-in concurs">
+              ${formatReel(gameType)}
               <div>
-                <div class="flex items-center justify-between gap-3 mb-4">
-                  <div class="inline-flex items-center gap-2">
-                    ${renderBallGraphic(gameType)}
-                    <span class="text-sm text-fg2">${escapeHtml(gameType)}</span>
-                  </div>
-                  <span class="text-xs text-fg2 tabular">
-                    ${escapeHtml(formatDateRo(ev.date))}${ev.time ? ' · ' + escapeHtml(ev.time) : ''}
-                  </span>
-                </div>
-
-                <h3 class="text-lg font-medium text-fg leading-snug mb-2">
-                  ${escapeHtml(title)}
-                </h3>
-
-                ${ev.description
-                  ? `<p class="text-sm text-fg2 leading-relaxed mb-5 line-clamp-3">${escapeHtml(ev.description)}</p>`
-                  : `<p class="text-sm text-fg3 mb-5">Detalii disponibile la bar</p>`}
+                <h3>${escapeHtml(title)}</h3>
+                <p class="concurs-detalii">${ev.description ? escapeHtml(ev.description) : 'Detalii disponibile la bar'}</p>
               </div>
-
-              <div>
-                <div class="pt-4 border-t border-line flex items-center justify-end">
-                  <button type="button" data-details-id="${escapeHtml(ev.id)}" class="text-sm font-medium text-felt hover:text-felt-hi transition-colors">
-                    ${safeLink ? 'Înscriere și detalii →' : 'Detalii →'}
-                  </button>
-                </div>
+              <div class="concurs-cand tabular">
+                ${escapeHtml(formatDateRo(ev.date))}
+                ${ev.time ? `<span>${escapeHtml(ev.time)}</span>` : ''}
               </div>
+              <button type="button" data-details-id="${escapeHtml(ev.id)}" class="link">
+                ${safeLink ? 'Înscriere și detalii' : 'Detalii'}
+              </button>
             </article>`;
         }).join('');
       }
@@ -2051,9 +2147,8 @@
         btn.addEventListener('click', () => {
           activeFilter = btn.getAttribute('data-filter') || 'Toate';
           document.querySelectorAll('.filter-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'filter-btn press h-8 px-3 rounded-lg text-sm bg-felt/15 text-fg border border-felt/50 transition-colors'
-              : 'filter-btn press h-8 px-3 rounded-lg text-sm bg-panel text-fg2 border border-line hover:text-fg transition-colors';
+            b.classList.toggle('activ', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
           });
           renderTournaments();
         });
@@ -2323,7 +2418,7 @@
         const gameType = ev.gameType || 'Bila 8';
         const safeLink = normalizeExternalUrl(ev.externalLink);
 
-        document.getElementById('event-modal-type').innerHTML = `${renderBallGraphic(gameType)}<span>${escapeHtml(gameType)}</span>`;
+        document.getElementById('event-modal-type').innerHTML = escapeHtml(gameType);
         document.getElementById('event-modal-title').textContent = ev.title || 'Concurs Friends Room';
         document.getElementById('event-modal-date').textContent = formatDateRo(ev.date);
         document.getElementById('event-modal-time').textContent = ev.time || '—';
@@ -2506,6 +2601,512 @@
       initAppUI();
     }
   </script>
+  <!-- Masa din prima pagină: bile 3D cu fizică reală, așezate în perspectiva fotografiei -->
+  <script>
+    (function () {
+      var scena = document.getElementById('masa-scena');
+      if (!scena) return;
+      var foto = scena.querySelector('.masa-foto');
+      var cBile = scena.querySelector('.masa-bile');
+      var cTac = scena.querySelector('.masa-tac');
+      var maner = document.getElementById('masa-maner');
+      var indiciu = document.getElementById('masa-indiciu');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /*FIZICA*/
+      // Camera fotografiei: [u, v, z, 1] în metri pe masă -> pixeli în masa-colt.jpeg (2400 x 960).
+      // u merge spre dreapta de-a lungul mantei de sus, v vine spre privitor, z e înălțimea.
+      var CAM = [[2514.9214, 267.888, -196.3628, 526.8226], [-157.3815, 946.3333, -2516.0329, 256.6833], [-0.0363, -0.9993, 0.0131, 1.4395]];
+      var FOTO_W = 2400, FOTO_H = 960, FOCAL = 2510.856;
+      var R = 0.0286;                         // raza bilei
+      var LAT = 1.27, LUNG = 2.54;            // suprafața de joc
+      var GURA = 0.085;                       // unde se termină manta lângă buzunar
+      var BUZ = { x: -0.03, y: -0.03, r: 0.062 };
+      var FRANARE = 0.42, ALUNECARE = 2.0;    // m/s²
+      var PAS = 1 / 480;
+
+      function bila(tip) {
+        return { tip: tip, x: 9, y: 9, z: R, vx: 0, vy: 0, wx: 0, wy: 0, vz: 0, cade: false, afara: true, rot: [1, 0, 0, 0, 1, 0, 0, 0, 1] };
+      }
+      function misca(b) { return !b.afara && (b.cade || b.vx || b.vy || b.wx || b.wy); }
+
+      function roteste(b, dt) {
+        // rostogolire: axa e perpendiculară pe direcția de mers
+        var w = Math.hypot(b.wx, b.wy);
+        if (w < 1e-6) return;
+        var a = w * dt / R, kx = -b.wy / w, ky = b.wx / w, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+        var q = [t * kx * kx + c, t * kx * ky, s * ky, t * kx * ky, t * ky * ky + c, -s * kx, -s * ky, s * kx, c];
+        var m = b.rot, o = [];
+        for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) o[i * 3 + j] = q[i * 3] * m[j] + q[i * 3 + 1] * m[3 + j] + q[i * 3 + 2] * m[6 + j];
+        b.rot = o;
+      }
+
+      function pas(bile, dt) {
+        bile.forEach(function (b) {
+          if (b.afara) return;
+          if (b.cade) {
+            b.vz -= 7 * dt;
+            b.z += b.vz * dt;
+            b.vx += (BUZ.x - b.x) * 160 * dt - b.vx * 9 * dt;
+            b.vy += (BUZ.y - b.y) * 160 * dt - b.vy * 9 * dt;
+            b.x += b.vx * dt; b.y += b.vy * dt;
+            roteste(b, dt);
+            if (b.z < -0.16) { b.afara = true; b.cazuta = true; b.vx = b.vy = b.wx = b.wy = 0; }
+            return;
+          }
+          var sx = b.vx - b.wx, sy = b.vy - b.wy, s = Math.hypot(sx, sy);
+          if (s > 0.012) {
+            var f = Math.min(ALUNECARE * dt, s / 3.5) / s;
+            b.vx -= sx * f; b.vy -= sy * f;
+            b.wx += sx * f * 2.5; b.wy += sy * f * 2.5;
+          } else {
+            var v = Math.hypot(b.vx, b.vy);
+            if (v <= FRANARE * dt) { b.vx = b.vy = 0; }
+            else { b.vx *= 1 - FRANARE * dt / v; b.vy *= 1 - FRANARE * dt / v; }
+            b.wx = b.vx; b.wy = b.vy;
+          }
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          roteste(b, dt);
+
+          if (Math.hypot(b.x - BUZ.x, b.y - BUZ.y) < BUZ.r) { b.cade = true; b.vz = 0; return; }
+          // mantele
+          if (b.x < R && b.y > GURA && b.vx < 0) { b.x = R; b.vx *= -0.78; b.wx *= -0.3; }
+          if (b.y < R && b.x > GURA && b.vy < 0) { b.y = R; b.vy *= -0.78; b.wy *= -0.3; }
+          if (b.x > LAT - R && b.vx > 0) { b.x = LAT - R; b.vx *= -0.78; b.wx *= -0.3; }
+          if (b.y > LUNG - R && b.vy > 0 && !b.intra) { b.y = LUNG - R; b.vy *= -0.78; b.wy *= -0.3; }
+          // colțurile mantei, la gura buzunarului
+          [[0, GURA], [GURA, 0]].forEach(function (c) {
+            var dx = b.x - c[0], dy = b.y - c[1], d = Math.hypot(dx, dy);
+            if (d < R && d > 0) {
+              dx /= d; dy /= d;
+              var vn = b.vx * dx + b.vy * dy;
+              b.x = c[0] + dx * R; b.y = c[1] + dy * R;
+              if (vn < 0) { b.vx -= 1.6 * vn * dx; b.vy -= 1.6 * vn * dy; }
+            }
+          });
+        });
+        var a = bile[0], b = bile[1];
+        if (a.afara || b.afara || a.cade || b.cade) return;
+        var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d < 2 * R && d > 0) {
+          dx /= d; dy /= d;
+          var m = (2 * R - d) / 2;
+          a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m;
+          var vr = (a.vx - b.vx) * dx + (a.vy - b.vy) * dy;
+          if (vr > 0) {
+            var j = vr * 0.97;
+            a.vx -= j * dx; a.vy -= j * dy; b.vx += j * dx; b.vy += j * dy;
+          }
+        }
+      }
+      /*SFARSIT*/
+
+      var S = 1;       // cât e micșorată poza pe ecran
+      var W = 0, H = 0, DPR = 1;
+      function proj(x, y, z) {
+        var p = CAM.map(function (r) { return r[0] * x + r[1] * y + r[2] * z + r[3]; });
+        return { x: p[0] / p[2] * S, y: p[1] / p[2] * S, d: p[2] };
+      }
+      function raza(b) { return FOCAL * R / proj(b.x, b.y, b.z).d * S; }
+
+      // ---------- Desenul bilelor (WebGL) ----------
+      var gl = cBile.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+      if (!gl) { maner.remove(); indiciu.remove(); return; }
+
+      var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+      var FS = [
+        'precision highp float;',
+        'uniform vec3 C,B;uniform mat3 Mi,Rot;uniform float k,hRes;uniform vec3 loc;uniform int tip;uniform vec3 cul;uniform sampler2D nr;',
+        'const float R=0.0286;const vec3 ALB=vec3(.90,.87,.78);const vec3 POSTAV=vec3(.012,.44,.95);',
+        'float zona(vec3 D,float z){', // 1 = se vede, 0 = ascuns de mantă sau de marginea buzunarului
+        '  vec3 q=C+D*((.036-C.z)/D.z);float a=1.;',
+        '  if(z<.036&&q.y>.075)a*=smoothstep(-.0006,.0006,q.x);',
+        '  vec3 g=C+D*(-C.z/D.z);',
+        '  if(z<-.0005)a*=smoothstep(.0705,.069,distance(g.xy,vec2(-.032,-.030)));',
+        '  return a;}',
+        'vec3 mediu(vec3 P,vec3 r){',
+        '  if(r.z>0.){vec3 h=P+r*((1.05-P.z)/r.z);vec2 e=abs(h.xy-vec2(.55,.62));',
+        '    float l=smoothstep(.36,.32,e.x)*smoothstep(1.02,.96,e.y);',
+        '    l*=1.-.75*smoothstep(.03,.0,abs(e.y-.32));',
+        '    return vec3(.05,.055,.06)*(1.+r.z)+l*vec3(15.,15.6,16.);}',
+        '  vec3 h=P+r*(P.z/-r.z);float d=distance(h.xy,B.xy);',
+        '  float in_=smoothstep(-.004,.004,h.x)*smoothstep(-.004,.004,h.y);',
+        '  return mix(vec3(.01),POSTAV*.75*(1.-.8*exp(-pow(d/(R*1.1),2.))),in_);}',
+        'void main(){',
+        '  vec2 p=vec2(gl_FragCoord.x,hRes-gl_FragCoord.y)*k;vec3 D=normalize(Mi*vec3(p,1.));',
+        '  if(tip<0){', // umbra
+        '    vec3 q=C+D*(-C.z/D.z);float d=distance(q.xy,B.xy+vec2(.002,.003));',
+        '    float a=.60*exp(-pow(d/(R*.62),2.))+.26*exp(-pow(d/(R*1.35),2.));',
+        '    a*=zona(D,0.)*smoothstep(.066,.072,distance(q.xy,vec2(-.032,-.030)))*smoothstep(-.03,R,B.z);',
+        '    gl_FragColor=vec4(vec3(.0,.055,.16)*a,a);return;}',
+        '  vec2 e=(p-loc.xy)/loc.z;float rr=length(e);float w=1./(loc.z/k);', // bila e desenată rotundă, fără deformarea de la marginea pozei
+        '  float al=clamp((1.-rr)/w+.5,0.,1.);if(al<=0.)discard;if(rr>.999)e*=.999/rr;',
+        '  D=normalize(B-C);vec3 X=Mi*vec3(1.,0.,0.);X=normalize(X-D*dot(X,D));vec3 Y=Mi*vec3(0.,1.,0.);Y=normalize(Y-D*dot(Y,D)-X*dot(Y,X));',
+        '  vec3 N=normalize(X*e.x+Y*e.y-D*sqrt(1.-dot(e,e)));vec3 P=B+N*R;',
+        '  al*=zona(normalize(P-C),P.z);w*=1.2;',
+        '  vec3 L=N*Rot;vec3 A=ALB;',
+        '  if(tip==0){vec3 m=abs(L);float t=max(m.x,max(m.y,m.z));A=mix(A,vec3(.62,.02,.03),smoothstep(.988-w*.15,.988+w*.15,t));}',
+        '  else{A=mix(cul,ALB,smoothstep(.56-w,.56+w,abs(L.y)));',
+        '    float g=length(L.yz);if(g<.46+w){vec2 uv=vec2(L.z*sign(L.x),L.y)/.92+.5;',
+        '      float c=texture2D(nr,uv).r;A=mix(mix(vec3(.012),ALB,c),A,smoothstep(.44-w,.44+w,g));}}',
+        '  float sus=N.z*.5+.5;',
+        '  vec3 lum=vec3(.10,.11,.12)+vec3(1.02,1.,.97)*pow(max(sus,0.),1.7)+POSTAV*.34*pow(1.-sus,1.5);',
+        '  lum*=mix(.35,1.,smoothstep(-1.,-.45,N.z));',
+        '  vec3 r=reflect(D,N);float F=.04+.96*pow(1.-max(dot(-D,N),0.),5.);',
+        '  vec3 c=A*lum+F*mediu(P,r);',
+        '  c*=smoothstep(-.075,.004,P.z)*.98+.02;',
+        '  c=pow(clamp(c,0.,1.),vec3(1./2.2));gl_FragColor=vec4(c*al,al);}'
+      ].join('\n');
+      function shader(t, src) {
+        var s = gl.createShader(t);
+        gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      var prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
+      gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      var U = {};
+      ['C', 'B', 'Mi', 'Rot', 'loc', 'k', 'hRes', 'tip', 'cul', 'nr'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+      // inversa camerei, pentru razele fiecărui pixel
+      var a = CAM, det = a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0]) + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]);
+      var I = [
+        [(a[1][1] * a[2][2] - a[1][2] * a[2][1]) / det, (a[0][2] * a[2][1] - a[0][1] * a[2][2]) / det, (a[0][1] * a[1][2] - a[0][2] * a[1][1]) / det],
+        [(a[1][2] * a[2][0] - a[1][0] * a[2][2]) / det, (a[0][0] * a[2][2] - a[0][2] * a[2][0]) / det, (a[0][2] * a[1][0] - a[0][0] * a[1][2]) / det],
+        [(a[1][0] * a[2][1] - a[1][1] * a[2][0]) / det, (a[0][1] * a[2][0] - a[0][0] * a[2][1]) / det, (a[0][0] * a[1][1] - a[0][1] * a[1][0]) / det]
+      ];
+      var OCHI = I.map(function (r) { return -(r[0] * a[0][3] + r[1] * a[1][3] + r[2] * a[2][3]); });
+      gl.uniform3fv(U.C, OCHI);
+      gl.uniformMatrix3fv(U.Mi, false, [I[0][0], I[1][0], I[2][0], I[0][1], I[1][1], I[2][1], I[0][2], I[1][2], I[2][2]]);
+
+      var CULORI = { 9: [0.86, 0.48, 0.02], 10: [0.015, 0.075, 0.36] };
+      var texturi = {};
+      function textura(n) {
+        if (texturi[n]) return texturi[n];
+        var c = document.createElement('canvas');
+        c.width = c.height = 256;
+        var x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+        x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+        x.font = '700 ' + (n > 9 ? 130 : 158) + 'px Archivo, Arial, sans-serif';
+        x.fillText(String(n), 128, n > 9 ? 174 : 183);
+        if (n === 9) x.fillRect(92, 196, 72, 11);
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        return (texturi[n] = t);
+      }
+
+      function cadru(b, extra) {
+        var p = proj(b.x, b.y, b.z), r = raza(b) * extra + 3;
+        var x = Math.floor((p.x - r) * DPR), y = Math.floor((H - p.y - r) * DPR), l = Math.ceil(2 * r * DPR);
+        if (x > W * DPR || y > H * DPR || x + l < 0 || y + l < 0) return false;
+        gl.scissor(x, y, l, l);
+        gl.uniform3f(U.B, b.x, b.y, b.z);
+        gl.uniform3f(U.loc, p.x / S, p.y / S, FOCAL * R / p.d);
+        return true;
+      }
+      function deseneazaBile() {
+        gl.disable(gl.SCISSOR_TEST);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.enable(gl.SCISSOR_TEST);
+        var vazute = bile.filter(function (b) { return !b.afara; }).sort(function (p, q) { return p.y - q.y; });
+        gl.uniform1i(U.tip, -1);
+        vazute.forEach(function (b) { if (cadru(b, 4.4)) gl.drawArrays(gl.TRIANGLES, 0, 3); });
+        vazute.forEach(function (b) {
+          if (!cadru(b, 1.12)) return;
+          gl.uniform1i(U.tip, b.tip);
+          if (b.tip) { gl.bindTexture(gl.TEXTURE_2D, textura(b.tip)); gl.uniform3fv(U.cul, CULORI[b.tip]); }
+          var m = b.rot;
+          gl.uniformMatrix3fv(U.Rot, false, [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]]);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        });
+      }
+
+      // ---------- Tacul și linia de ochire ----------
+      var ctx = cTac.getContext('2d');
+      var tac = null; // { dx, dy, tras, alfa }
+      function banda(p, dx, dy, d0, d1, l0, l1, z0, z1, culoare) {
+        var A = proj(p.x - dx * d0, p.y - dy * d0, z0), Bb = proj(p.x - dx * d1, p.y - dy * d1, z1);
+        var nx = A.y - Bb.y, ny = Bb.x - A.x, n = Math.hypot(nx, ny) || 1;
+        var ra = FOCAL * l0 / 2 / A.d * S / n, rb = FOCAL * l1 / 2 / Bb.d * S / n;
+        function forma(f0, f1) {
+          ctx.beginPath();
+          ctx.moveTo(A.x + nx * ra * f0, A.y + ny * ra * f0); ctx.lineTo(Bb.x + nx * rb * f0, Bb.y + ny * rb * f0);
+          ctx.lineTo(Bb.x + nx * rb * f1, Bb.y + ny * rb * f1); ctx.lineTo(A.x + nx * ra * f1, A.y + ny * ra * f1);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = culoare; forma(-1, 1);
+        if (culoare.charAt(0) !== '#') return;
+        ctx.fillStyle = 'rgba(0,0,0,.22)'; forma(ny * -1 > 0 ? -1 : 0.35, ny * -1 > 0 ? -0.35 : 1);
+        ctx.fillStyle = 'rgba(255,255,255,.35)'; forma(-0.05, 0.22);
+      }
+      function linie(x0, y0, x1, y1) {
+        var p = proj(x0, y0, 0.001), q = proj(x1, y1, 0.001);
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      }
+      function primaLovire(dx, dy) {
+        var alba = bile[0], b = bile[1], t = 9, lov = false;
+        if (dx < 0) t = Math.min(t, (R - alba.x) / dx); else if (dx > 0) t = Math.min(t, (LAT - R - alba.x) / dx);
+        if (dy < 0) t = Math.min(t, (R - alba.y) / dy); else if (dy > 0) t = Math.min(t, (LUNG - R - alba.y) / dy);
+        if (!b.afara) {
+          var ox = b.x - alba.x, oy = b.y - alba.y, pr = ox * dx + oy * dy, h = 4 * R * R - (ox * ox + oy * oy - pr * pr);
+          if (pr > 0 && h > 0 && pr - Math.sqrt(h) < t) { t = pr - Math.sqrt(h); lov = true; }
+        }
+        return { t: Math.max(t, 0), lov: lov };
+      }
+      function deseneazaTac() {
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        if (!tac) return;
+        var p = bile[0], dx = tac.dx, dy = tac.dy;
+        if (tac.ochire) {
+          var l = primaLovire(dx, dy), gx = p.x + dx * l.t, gy = p.y + dy * l.t;
+          ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(1.5, 3.2 * S); ctx.setLineDash([2, 8]); ctx.lineCap = 'round';
+          linie(p.x + dx * R, p.y + dy * R, gx, gy);
+          ctx.setLineDash([]);
+          if (l.lov) {
+            var c = proj(gx, gy, R);
+            ctx.beginPath(); ctx.arc(c.x, c.y, FOCAL * R / c.d * S, 0, 7); ctx.stroke();
+            var ox = (bile[1].x - gx) / (2 * R), oy = (bile[1].y - gy) / (2 * R);
+            linie(bile[1].x + ox * R, bile[1].y + oy * R, bile[1].x + ox * R * 5, bile[1].y + oy * R * 5);
+          }
+        }
+        var o = tac.pornire, d = R * 1.05 + tac.tras;
+        ctx.globalAlpha = tac.alfa;
+        banda(o, dx, dy, d, d + 1.4, 0.014, 0.03, 0, 0, 'rgba(0,40,95,.18)');
+        banda(o, dx, dy, d, d + 0.007, 0.0125, 0.013, 0.030, 0.0305, '#1F6FC4');
+        banda(o, dx, dy, d + 0.007, d + 0.03, 0.013, 0.0133, 0.0305, 0.032, '#F6F3EA');
+        banda(o, dx, dy, d + 0.03, d + 0.72, 0.0133, 0.021, 0.032, 0.085, '#E3BE86');
+        banda(o, dx, dy, d + 0.72, d + 0.74, 0.021, 0.0212, 0.085, 0.0865, '#D8D9DB');
+        banda(o, dx, dy, d + 0.74, d + 1.42, 0.0212, 0.03, 0.0865, 0.14, '#17181A');
+        ctx.globalAlpha = 1;
+      }
+
+      // ---------- Jocul ----------
+      var alba = bila(0), numar = bila(9), bile = [alba, numar];
+      // locuri de pe postavul liber, din afara titlului
+      var LOCURI = [[0.16, 0.20], [0.12, 0.30], [0.08, 0.38], [0.10, 0.22]];
+      var LOCURI_ALBA = [[0.30, 0.09], [0.32, 0.06], [0.08, 0.38]];
+      var pornit = false, ultim = 0, rest = 0, raf = 0, disparuta = 0, jucat = false;
+
+      function aseaza(b, x, y) { b.x = x; b.y = y; b.z = R; b.vx = b.vy = b.wx = b.wy = b.vz = 0; b.cade = b.afara = b.cazuta = b.intra = false; }
+      function orienteaza(b) {
+        // numărul privește spre cel care stă la masă
+        var f = [OCHI[0] - b.x, OCHI[1] - b.y, OCHI[2] - b.z], n = Math.hypot(f[0], f[1], f[2]);
+        f = f.map(function (v) { return v / n; });
+        var su = [-f[0] * f[2], -f[1] * f[2], 1 - f[2] * f[2]], m = Math.hypot(su[0], su[1], su[2]);
+        su = su.map(function (v) { return v / m; });
+        var dr = [f[1] * su[2] - f[2] * su[1], f[2] * su[0] - f[0] * su[2], f[0] * su[1] - f[1] * su[0]];
+        b.rot = [f[0], su[0], dr[0], f[1], su[1], dr[1], f[2], su[2], dr[2]];
+      }
+      // o bilă vine de pe marginea de jos și se oprește exact la locul ei
+      function trimite(b, tx, ty) {
+        var x0 = tx + 0.10, y0 = 0.92, dx = tx - x0, dy = ty - y0, d = Math.hypot(dx, dy), v = Math.sqrt(2 * FRANARE * d);
+        orienteaza(aseazaLa(b, tx, ty));
+        // o derulez invers, ca să ajungă cu numărul în față
+        b.wx = -dx / d; b.wy = -dy / d; roteste(b, d);
+        aseazaLa(b, x0, y0);
+        b.vx = b.wx = dx / d * v; b.vy = b.wy = dy / d * v;
+        if (reduce) { aseazaLa(b, tx, ty); orienteaza(b); }
+      }
+      function aseazaLa(b, x, y) { aseaza(b, x, y); return b; }
+      function locLiber(altul, locuri) {
+        var l = locuri.filter(function (p) {
+          if (altul.afara) return true;
+          // drumul de intrare trebuie să treacă pe lângă cealaltă bilă
+          var x0 = p[0] + 0.10, y0 = 0.92, dx = p[0] - x0, dy = p[1] - y0, d = Math.hypot(dx, dy);
+          var ox = altul.x - x0, oy = altul.y - y0, t = Math.max(0, Math.min(d, (ox * dx + oy * dy) / d));
+          return Math.hypot(x0 + dx * t / d - altul.x, y0 + dy * t / d - altul.y) > 3 * R;
+        });
+        return l.length ? l[Math.floor(Math.random() * l.length)] : locuri[0];
+      }
+      function peEcran(b) {
+        var p = proj(b.x, b.y, b.z), r = raza(b);
+        return p.x > r * 0.4 && p.x < W - r * 0.6 && p.y > 0 && p.y < H - r * 0.4;
+      }
+
+      function porneste() { if (!raf) { ultim = 0; raf = requestAnimationFrame(tic); } }
+      function tic(t) {
+        raf = 0;
+        var dt = ultim ? Math.min((t - ultim) / 1000, 0.05) : 1 / 60;
+        ultim = t;
+        rest += dt;
+        while (rest >= PAS) { pas(bile, PAS); rest -= PAS; }
+        if (tac && tac.anim) tac.anim(t);
+        deseneazaBile(); deseneazaTac();
+
+        var mobil = bile.some(misca);
+        if (mobil) {
+          // nu așteptăm o bilă plecată mult timp din cadru
+          var nevazute = bile.filter(misca).every(function (b) { return !b.cade && !peEcran(b); });
+          disparuta = nevazute ? disparuta + dt : 0;
+          if (disparuta > 1.3) bile.forEach(function (b) { if (misca(b)) b.afara = true; });
+          pozitioneaza(false);
+        }
+        if (mobil || (tac && tac.anim)) { raf = requestAnimationFrame(tic); return; }
+        disparuta = 0;
+        if (tac) return;
+        linisteste();
+      }
+      // după ce s-au oprit toate: aduce înapoi ce lipsește, apoi e rândul vizitatorului
+      function linisteste() {
+        if (alba.afara || !peEcran(alba)) { alba.afara = true; var a = locLiber(numar, LOCURI_ALBA); trimite(alba, a[0], a[1]); porneste(); return; }
+        if (numar.afara || !peEcran(numar)) {
+          if (numar.cazuta) numar.tip = numar.tip === 9 ? 10 : 9;
+          numar.afara = true;
+          var n = locLiber(alba, LOCURI); trimite(numar, n[0], n[1]); porneste(); return;
+        }
+        pozitioneaza(true);
+      }
+      function pozitioneaza(gata) {
+        maner.classList.toggle('gata', gata);
+        maner.tabIndex = gata ? 0 : -1;
+        var p = proj(alba.x, alba.y, alba.z), r = raza(alba);
+        maner.style.transform = 'translate(' + (p.x - 32) + 'px,' + (p.y - 32) + 'px)';
+        indiciu.classList.toggle('arata', gata && !jucat);
+        if (gata) {
+          // pe telefon stă jos, pe postav; pe calculator, lângă bilă
+          var mic = W < 700, st = mic || p.x > W - 280;
+          var ix = mic ? W - 16 : st ? p.x - r - 12 : p.x + r + 12, iy = mic ? H - 36 : p.y - 12;
+          indiciu.style.transform = 'translate(' + ix + 'px,' + iy + 'px)' + (st ? ' translateX(-100%)' : '');
+        }
+      }
+
+      function loveste(dx, dy, v) {
+        jucat = true;
+        pozitioneaza(false);
+        tac.ochire = false;
+        var t0 = 0, de = tac.tras, lovit = false;
+        tac.anim = function (t) {
+          if (!t0) t0 = t;
+          var e = t - t0;
+          if (!lovit) {
+            tac.tras = de * (1 - Math.min(e / 90, 1));
+            if (e >= 90) { lovit = true; t0 = t; alba.vx = dx * v; alba.vy = dy * v; alba.wx = alba.vx * 0.4; alba.wy = alba.vy * 0.4; }
+          } else {
+            tac.tras = -0.03 * Math.max(0, 1 - e / 260) + 0.02;
+            tac.alfa = Math.max(0, 1 - Math.max(0, e - 80) / 220);
+            if (e > 300) tac = null;
+          }
+        };
+        if (reduce) { tac = null; alba.vx = dx * v; alba.vy = dy * v; }
+        porneste();
+      }
+
+      // direcția de pe ecran, trecută în planul mesei
+      function peMasa(sx, sy) {
+        var p = proj(alba.x, alba.y, R), e = 0.001, q = proj(alba.x + e, alba.y, R), w = proj(alba.x, alba.y + e, R);
+        var a11 = (q.x - p.x) / e, a21 = (q.y - p.y) / e, a12 = (w.x - p.x) / e, a22 = (w.y - p.y) / e, dd = a11 * a22 - a12 * a21;
+        var x = (a22 * sx - a12 * sy) / dd, y = (-a21 * sx + a11 * sy) / dd, n = Math.hypot(x, y) || 1;
+        return { x: x / n, y: y / n };
+      }
+      function spreBuzunar() {
+        var px = numar.x - 0.004, py = numar.y - 0.004, n = Math.hypot(px, py);
+        var gx = numar.x + px / n * 2 * R - alba.x, gy = numar.y + py / n * 2 * R - alba.y, g = Math.hypot(gx, gy);
+        return { x: gx / g, y: gy / g, taiere: -(gx * px + gy * py) / g / n };
+      }
+
+      var tragere = null;
+      maner.addEventListener('pointerdown', function (e) {
+        if (!maner.classList.contains('gata') || e.button) return;
+        maner.setPointerCapture(e.pointerId);
+        tragere = { x: e.clientX, y: e.clientY, id: e.pointerId };
+        indiciu.classList.remove('arata');
+      });
+      maner.addEventListener('pointermove', function (e) {
+        if (!tragere || e.pointerId !== tragere.id) return;
+        var sx = tragere.x - e.clientX, sy = tragere.y - e.clientY, l = Math.hypot(sx, sy);
+        if (l < 10) { tac = null; tragere.p = 0; deseneazaTac(); return; }
+        var d = peMasa(sx, sy), b = spreBuzunar();
+        // un mic ajutor: aproape de lovitura bună, direcția se prinde singură
+        if (b.taiere > 0.25 && d.x * b.x + d.y * b.y > Math.cos(0.055)) d = b;
+        var p = Math.min(l / (W < 700 ? 110 : 180), 1);
+        tragere.p = p; tragere.d = d;
+        tac = { dx: d.x, dy: d.y, tras: 0.012 + p * 0.16, alfa: 1, ochire: true, pornire: { x: alba.x, y: alba.y } };
+        deseneazaTac();
+      });
+      function gataTras(e) {
+        if (!tragere) return;
+        var t = tragere; tragere = null;
+        if (e.type === 'pointercancel' || !t.p) { tac = null; deseneazaTac(); pozitioneaza(true); return; }
+        loveste(t.d.x, t.d.y, 0.5 + 2.1 * t.p);
+      }
+      maner.addEventListener('pointerup', gataTras);
+      maner.addEventListener('pointercancel', gataTras);
+      // glisarea bilei nu trebuie să întoarcă pagina
+      ['touchstart', 'touchmove'].forEach(function (n) { maner.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+      // cu tastatura: Enter lovește singur spre buzunar
+      maner.addEventListener('keydown', function (e) {
+        if ((e.key !== 'Enter' && e.key !== ' ') || !maner.classList.contains('gata')) return;
+        e.preventDefault(); e.stopPropagation();
+        var b = spreBuzunar();
+        tac = { dx: b.x, dy: b.y, tras: 0.09, alfa: 1, pornire: { x: alba.x, y: alba.y } };
+        loveste(b.x, b.y, 1.5);
+      });
+
+      function masoara() {
+        W = scena.clientWidth; H = scena.clientHeight;
+        if (!W || !H) return;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        S = Math.max(W / FOTO_W, H / FOTO_H);
+        [cBile, cTac].forEach(function (c) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); });
+        gl.viewport(0, 0, cBile.width, cBile.height);
+        gl.uniform1f(U.k, 1 / (S * DPR));
+        gl.uniform1f(U.hRes, cBile.height);
+        deseneazaBile(); deseneazaTac();
+        if (pornit && !raf && !tragere) linisteste();
+      }
+      new ResizeObserver(masoara).observe(scena);
+
+      // Deschiderea: bila albă intră din josul ecranului și bagă bila 9 în buzunar
+      aseaza(numar, 0.16, 0.20); orienteaza(numar);
+      masoara();
+      function deschidere() {
+        if (pornit) return;
+        pornit = true;
+        if (reduce) { aseaza(alba, 0.32, 0.06); deseneazaBile(); linisteste(); return; }
+        aseaza(alba, START[0], START[1]);
+        alba.vx = alba.wx = START[2]; alba.vy = alba.wy = START[3];
+        porneste();
+      }
+      var START = [0.29, 0.92, -0.2343, -1.4816];
+
+      function candEGata() {
+        if (document.documentElement.classList.contains('intro-playing')) { setTimeout(candEGata, 150); return; }
+        var f = document.fonts && document.fonts.load ? document.fonts.load('700 40px Archivo', '9') : Promise.resolve();
+        f.catch(function () {}).then(function () { texturi = {}; deseneazaBile(); setTimeout(deschidere, 950); });
+      }
+      document.addEventListener('fata-vizibila', function (e) { if (e.detail === 'acasa') candEGata(); });
+      if (!document.documentElement.classList.contains('prism-mode')) {
+        setTimeout(function () { if (!document.documentElement.classList.contains('prism-mode')) candEGata(); }, 0);
+      }
+    })();
+  </script>
+
+  <!-- Fața tristă se înveselește când treci peste ea -->
+  <script>
+    (function () {
+      var f = document.getElementById('fata-trista');
+      if (!f) return;
+      f.addEventListener('mouseenter', function () { f.classList.add('vesela'); });
+      f.addEventListener('mouseleave', function () { f.classList.remove('vesela'); });
+      f.addEventListener('touchend', function (e) { e.preventDefault(); f.classList.toggle('vesela'); });
+    })();
+  </script>
+
   <!-- Modul „paralelipiped”: pe calculator se rotește în jos (scroll), pe telefon spre stânga (glisare) -->
   <script>
     (function () {
@@ -2561,7 +3162,7 @@
       faces.forEach(function (f, i) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.innerHTML = '<span class="label">' + (labels[i] || f.section.id) + '</span><span class="sight" aria-hidden="true"></span>';
+        b.innerHTML = '<span class="label">' + (labels[i] || f.section.id) + '</span><span class="reper" aria-hidden="true"></span>';
         b.addEventListener('click', function () { goTo(i); });
         nav.appendChild(b);
       });
@@ -2620,13 +3221,26 @@
       function revealFace(f) {
         var items = f.el.querySelectorAll('[data-reveal]');
         Array.prototype.forEach.call(items, function (el) { el.classList.add('is-visible'); });
+        document.dispatchEvent(new CustomEvent('fata-vizibila', { detail: f.section.id }));
       }
 
       function updateNav() {
         Array.prototype.forEach.call(nav.children, function (b, i) {
           b.setAttribute('aria-current', i === current ? 'true' : 'false');
         });
+        Array.prototype.forEach.call(document.querySelectorAll('.meniu a'), function (a) {
+          a.setAttribute('aria-current', a.getAttribute('href') === '#' + faces[current].section.id ? 'true' : 'false');
+        });
+        mutaLinia();
       }
+
+      // Linia din meniu alunecă la pagina curentă, odată cu rotirea
+      function mutaLinia() {
+        var linie = document.querySelector('.meniu-linie');
+        var a = document.querySelector('.meniu a[aria-current="true"]');
+        if (linie && a) linie.style.transform = 'translateX(' + a.offsetLeft + 'px) scaleX(' + a.offsetWidth / 100 + ')';
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(mutaLinia);
 
       function goTo(index, opts) {
         opts = opts || {};
@@ -2822,6 +3436,7 @@
       });
 
       window.addEventListener('resize', layout);
+      window.addEventListener('resize', mutaLinia);
 
       // Pornire: dacă adresa are #sectiune, începe direct de acolo
       var start = 0;
