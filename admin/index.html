@@ -3,37 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A0F14" />
+  <meta name="theme-color" content="#111213" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin | Friends Room Billiards Club</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
+        borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', full: '9999px' },
         extend: {
           colors: {
-            canvas: '#0A0F14',
-            canvas2: '#0D141B',
-            panel: '#111A22',
-            panel2: '#17222C',
-            line: '#1E2B36',
-            line2: '#2E4050',
-            fg: '#EAF1F6',
-            fg2: '#9AA9B6',
-            fg3: '#637382',
-            felt: '#33A8DD',
-            'felt-hi': '#5BBDEA',
+            canvas: '#111213',
+            canvas2: '#17181A',
+            panel: '#17181A',
+            panel2: '#202224',
+            line: '#2C2E31',
+            line2: '#45484B',
+            fg: '#F3F3F0',
+            fg2: '#B2B4B6',
+            fg3: '#8A8D90',
+            felt: '#1FB2FA',
+            'felt-hi': '#63C9FC',
             'felt-deep': '#0E3550',
             ok: '#3FA56F'
           },
           fontFamily: {
-            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Instrument Sans"', 'system-ui', 'sans-serif']
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            display: ['Archivo', 'system-ui', 'sans-serif']
           },
           transitionTimingFunction: {
             DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)'
@@ -49,9 +50,9 @@
   <style>
     :root { color-scheme: dark; }
     body {
-      background-color: #0A0F14;
-      color: #EAF1F6;
-      font-family: 'Instrument Sans', system-ui, sans-serif;
+      background-color: #111213;
+      color: #F3F3F0;
+      font-family: 'Archivo', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     input[type="date"],
